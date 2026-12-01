@@ -95,7 +95,7 @@ const LOGO_TOP = 163 - 10 * LOGO_SCALE
 // The scroll transform and the tile loop stay on the original SVG. Direct
 // manipulation drives a separate parent, so grabbing can interrupt a spring
 // without restarting either of the existing animations.
-function useEmblemDrag(reduced: boolean) {
+function useEmblemDrag(reduced: boolean, onActivate: () => void) {
   const dx = useMotionValue(0)
   const dy = useMotionValue(0)
   const rotateY = useTransform(dx, (value) => value * 0.22)
@@ -207,7 +207,9 @@ function useEmblemDrag(reduced: boolean) {
       dy.set(tilted ? 0 : -24)
       return
     }
-    // A simple tap or keyboard activation is an alternative to dragging.
+    // Keep the logo itself as the play/pause affordance, with the original
+    // tilt feedback on a tap or keyboard activation.
+    onActivate()
     animate(dy, -24, { type: 'spring', stiffness: 340, damping: 22 })
     animate(dx, 58, {
       type: 'spring',
@@ -271,8 +273,8 @@ function useEmblemDrag(reduced: boolean) {
 export function AboutEmblem() {
   const stage = useRef<HTMLElement>(null)
   const reduced = useReduced()
-  const drag = useEmblemDrag(reduced)
   const [paused, setPaused] = useState(false)
+  const drag = useEmblemDrag(reduced, () => setPaused((value) => !value))
   const [visible, setVisible] = useState(true)
   const [pageVisible, setPageVisible] = useState(() => !document.hidden)
   const { scrollYProgress } = useScroll({
@@ -406,33 +408,20 @@ export function AboutEmblem() {
       <button
         type="button"
         className="about-emblem-drag"
-        aria-label="Rotate Soup logo"
-        title="Drag or use arrow keys to rotate"
+        aria-label={
+          reduced
+            ? 'Rotate Soup logo'
+            : paused
+              ? 'Play logo animation'
+              : 'Pause logo animation'
+        }
+        title={
+          reduced
+            ? 'Drag or use arrow keys to rotate'
+            : 'Click to play or pause; drag or use arrow keys to rotate'
+        }
         {...drag.handlers}
       />
-      {!reduced && (
-        <button
-          type="button"
-          className="about-logo-control"
-          aria-label={paused ? 'Play logo animation' : 'Pause logo animation'}
-          title={paused ? 'Play logo animation' : 'Pause logo animation'}
-          onClick={() => setPaused((value) => !value)}
-        >
-          <svg
-            viewBox="0 0 16 16"
-            width="16"
-            height="16"
-            aria-hidden="true"
-            fill="currentColor"
-          >
-            {paused ? (
-              <path d="M5 3h2v1h2v2h2v1h2v2h-2v1H9v2H7v1H5z" />
-            ) : (
-              <path d="M4 3h3v10H4zM9 3h3v10H9z" />
-            )}
-          </svg>
-        </button>
-      )}
     </figure>
   )
 }

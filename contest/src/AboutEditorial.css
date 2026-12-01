@@ -122,29 +122,6 @@
 .about-logo-complete {
   opacity: 0;
 }
-.about-logo-control {
-  z-index: 2;
-  pointer-events: auto;
-  display: grid;
-  place-items: center;
-  position: absolute;
-  right: 2px;
-  bottom: 12px;
-  width: 44px;
-  height: 44px;
-  border: 1px solid transparent;
-  color: #b99b87;
-  background: transparent;
-  cursor: pointer;
-  transition:
-    color 180ms ease,
-    border-color 180ms ease;
-}
-.about-logo-control:hover,
-.about-logo-control:focus-visible {
-  color: #f7d4c4;
-  border-color: #574135;
-}
 @media (prefers-reduced-motion: no-preference) {
   .about-logo-tile {
     animation: soup-logo-assemble 7.4s var(--ease-in-out) var(--tile-delay)

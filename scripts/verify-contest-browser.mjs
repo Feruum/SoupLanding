@@ -546,6 +546,13 @@ async function checkAboutSections(label) {
   await until(`!!document.querySelector('.about-emblem')`)
   assert.equal(
     await evaluate(
+      `document.querySelectorAll('.about-emblem button:not(.about-emblem-drag)').length`,
+    ),
+    0,
+    `${label}: no separate animation player button`,
+  )
+  assert.equal(
+    await evaluate(
       `document.querySelector('.about-emblem-logo').getAttribute('aria-hidden')`,
     ),
     'true',
@@ -3275,6 +3282,29 @@ try {
       await until(
         `getComputedStyle(document.querySelector('.about-emblem-tilt')).transform === ${JSON.stringify(rest)}`,
       )
+      await until(
+        `document.querySelector('.about-emblem').dataset.playing==='false' && document.querySelector('.about-emblem-drag').getAttribute('aria-label')==='Play logo animation'`,
+      )
+      if (!touch) {
+        await evaluate(
+          `document.querySelector('.about-emblem-drag').focus();true`,
+        )
+        await command('Input.dispatchKeyEvent', {
+          type: 'keyDown',
+          key: ' ',
+          code: 'Space',
+          windowsVirtualKeyCode: 32,
+        })
+        await command('Input.dispatchKeyEvent', {
+          type: 'keyUp',
+          key: ' ',
+          code: 'Space',
+          windowsVirtualKeyCode: 32,
+        })
+        await until(
+          `document.querySelector('.about-emblem').dataset.playing==='true'`,
+        )
+      }
       await checkPage(`About logo interaction ${width}`)
       console.log(
         `About logo ${touch ? 'touch' : 'pointer and keyboard'}: ${width}px passed`,
@@ -3312,6 +3342,13 @@ try {
     await until(
       `document.querySelector('.about-emblem')?.dataset.playing === 'true'`,
     )
+    assert.equal(
+      await evaluate(
+        `document.querySelectorAll('.about-emblem button').length`,
+      ),
+      1,
+      'In normal motion, only the interactive logo remains',
+    )
     const firstTile = "document.querySelector('.about-logo-tile')"
     const initialTileTransform = await evaluate(
       `getComputedStyle(${firstTile}).transform`,
@@ -3342,7 +3379,7 @@ try {
       `[...document.querySelectorAll('.about-logo-tile, .about-logo-complete')].forEach(el=>el.getAnimations().forEach(a=>a.currentTime=6850));true`,
     )
     await screenshot('about-logo-expanded')
-    await evaluate(`document.querySelector('.about-logo-control').click();true`)
+    await evaluate(`document.querySelector('.about-emblem-drag').click();true`)
     await until(
       `document.querySelector('.about-emblem').dataset.playing === 'false'`,
     )
@@ -3354,7 +3391,7 @@ try {
       await evaluate(`getComputedStyle(${firstTile}).transform`),
       pausedTransform,
     )
-    await evaluate(`document.querySelector('.about-logo-control').click();true`)
+    await evaluate(`document.querySelector('.about-emblem-drag').click();true`)
     await until(
       `document.querySelector('.about-emblem').dataset.playing === 'true'`,
     )
