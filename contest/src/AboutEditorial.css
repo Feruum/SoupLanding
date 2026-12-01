@@ -196,12 +196,16 @@
   font-family: var(--font-mono);
   font-size: clamp(13px, 1.15vw, 16px);
 }
+.soup-about-editorial .company-mission--soup > :is(div:first-child, .prose) {
+  position: relative;
+  z-index: 1;
+}
 .about-mission-wave {
   width: calc(100% - 2 * var(--site-content-inset));
   height: clamp(95px, 14vw, 200px);
   position: absolute;
   inset: auto var(--site-content-inset) 0;
-  z-index: -1;
+  z-index: 0;
   color: #d3b9a8;
   opacity: 0.74;
   mask-image: linear-gradient(
@@ -211,7 +215,16 @@
     #000 74%,
     transparent
   );
-  pointer-events: none;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-mission-wave {
+    cursor: grab;
+  }
+  .about-mission-wave[data-wave-pressed='true'] {
+    cursor: grabbing;
+  }
 }
 .about-mission-wave > svg {
   display: block;
@@ -382,5 +395,9 @@
   }
   .about-wave-glyphs {
     opacity: 1 !important;
+  }
+  .about-mission-wave {
+    pointer-events: none;
+    cursor: auto;
   }
 }

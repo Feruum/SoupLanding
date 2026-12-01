@@ -44,10 +44,16 @@ function noise(x: number, y: number) {
   return a - Math.floor(a)
 }
 
-export function asciiArtwork(kind: AsciiKind) {
+export type AsciiGlyph = {
+  x: number
+  y: number
+  type: 'dot' | 'colon' | 'plus' | 'slash'
+}
+
+export function asciiGlyphs(kind: AsciiKind): AsciiGlyph[] {
   const [width, height] = artSize[kind]
   const step = kind === 'mission' ? 9 : 10
-  const fragments: string[] = []
+  const glyphs: AsciiGlyph[] = []
   for (let y = 5; y < height; y += step) {
     for (let x = 5; x < width; x += step) {
       const r = noise(x, y)
@@ -70,16 +76,39 @@ export function asciiArtwork(kind: AsciiKind) {
       }
       if (r > density) continue
       const type = noise(y, x)
-      if (type < 0.6) fragments.push(`M${x} ${y}h1.5v1.5h-1.5z`)
-      else if (type < 0.84)
-        fragments.push(`M${x} ${y - 2}h1v1h-1zM${x} ${y + 2}h1v1h-1z`)
-      else if (type < 0.95)
-        fragments.push(`M${x - 2} ${y}h5v1h-5zM${x} ${y - 2}h1v5h-1z`)
-      else
-        fragments.push(
-          `M${x - 1} ${y + 2}h1v1h-1zM${x} ${y}h1v2h-1zM${x + 1} ${y - 2}h1v2h-1z`,
-        )
+      glyphs.push({
+        x,
+        y,
+        type:
+          type < 0.6
+            ? 'dot'
+            : type < 0.84
+              ? 'colon'
+              : type < 0.95
+                ? 'plus'
+                : 'slash',
+      })
     }
   }
-  return fragments.join('')
+  return glyphs
+}
+
+/** Translate the original glyph without changing its miniature pixel shape. */
+export function asciiGlyphPath(glyph: AsciiGlyph, x = glyph.x, y = glyph.y) {
+  switch (glyph.type) {
+    case 'dot':
+      return `M${x} ${y}h1.5v1.5h-1.5z`
+    case 'colon':
+      return `M${x} ${y - 2}h1v1h-1zM${x} ${y + 2}h1v1h-1z`
+    case 'plus':
+      return `M${x - 2} ${y}h5v1h-5zM${x} ${y - 2}h1v5h-1z`
+    case 'slash':
+      return `M${x - 1} ${y + 2}h1v1h-1zM${x} ${y}h1v2h-1zM${x + 1} ${y - 2}h1v2h-1z`
+  }
+}
+
+export function asciiArtwork(kind: AsciiKind) {
+  return asciiGlyphs(kind)
+    .map((glyph) => asciiGlyphPath(glyph))
+    .join('')
 }

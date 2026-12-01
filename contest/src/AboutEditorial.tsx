@@ -15,15 +15,19 @@ import type {
 import {
   artSize,
   asciiArtwork,
+  asciiGlyphs,
+  asciiGlyphPath,
   brandMarkLayers,
   logoTiles,
   logoTileSize,
 } from './about-editorial'
 import type { AsciiKind } from './about-editorial'
+import { attachWaveInteraction } from './about-wave-interaction'
 import './AboutEditorial.css'
 
+const missionGlyphs = asciiGlyphs('mission')
 const fields = {
-  mission: asciiArtwork('mission'),
+  mission: missionGlyphs.map((glyph) => asciiGlyphPath(glyph)).join(''),
   ground: asciiArtwork('ground'),
   join: asciiArtwork('join'),
 }
@@ -60,7 +64,14 @@ const useReduced = () =>
 
 export function AboutMissionWave() {
   const wave = useRef<HTMLDivElement>(null)
+  const glyphPath = useRef<SVGPathElement>(null)
   const reduced = useReduced()
+  useEffect(() => {
+    const surface = wave.current
+    const path = glyphPath.current
+    if (reduced || !surface || !path) return
+    return attachWaveInteraction(surface, path, missionGlyphs, fields.mission)
+  }, [reduced])
   const { scrollYProgress } = useScroll({
     target: wave,
     offset: ['start end', 'end 0.45'],
@@ -72,9 +83,15 @@ export function AboutMissionWave() {
   )
   const opacity = useTransform(scrollYProgress, [0, 0.68, 1], [0.12, 1, 1])
   return (
-    <div ref={wave} aria-hidden="true" className="about-mission-wave">
+    <div
+      ref={wave}
+      aria-hidden="true"
+      className="about-mission-wave"
+      data-wave-state="idle"
+    >
       <svg viewBox="0 0 1440 200" preserveAspectRatio="xMidYMid slice">
         <motion.path
+          ref={glyphPath}
           key={reduced ? 'static' : 'scroll'}
           className="about-wave-glyphs"
           fill="currentColor"

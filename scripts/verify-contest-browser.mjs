@@ -3135,6 +3135,144 @@ try {
         `Shared frame: ${width}px, home, menu, catalogue, about, products and docs passed`,
       )
     }
+  } else if (process.argv.includes('--about-wave-only')) {
+    const wave = "document.querySelector('.about-mission-wave')"
+    const path = "document.querySelector('.about-wave-glyphs')"
+    await command('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
+    })
+    for (const [width, height, touch] of [
+      [1440, 900, false],
+      [360, 800, true],
+    ]) {
+      await rect(width, height)
+      await command('Emulation.setTouchEmulationEnabled', {
+        enabled: touch,
+        maxTouchPoints: 1,
+      })
+      await command('Page.navigate', { url: 'about:blank' })
+      await open('#/about')
+      await until(`!!${wave}`)
+      await evaluate(
+        `${wave}.scrollIntoView({block:'center',behavior:'instant'});true`,
+      )
+      await delay(250)
+      const initial = await evaluate(`${path}.getAttribute('d')`)
+      const point = await evaluate(
+        `(()=>{const r=${wave}.getBoundingClientRect();return {x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height*0.55)}})()`,
+      )
+      assert.ok(
+        await evaluate(
+          `${wave}.contains(document.elementFromPoint(${point.x},${point.y}))`,
+        ),
+        'The ASCII wave receives pointer input',
+      )
+      const moved = { x: point.x + 45, y: point.y }
+      if (touch) {
+        await command('Input.dispatchTouchEvent', {
+          type: 'touchStart',
+          touchPoints: [{ ...point, id: 1 }],
+        })
+      } else {
+        await command('Input.dispatchMouseEvent', {
+          type: 'mouseMoved',
+          ...point,
+        })
+      }
+      await until(`${path}.getAttribute('d') !== ${JSON.stringify(initial)}`)
+      const disturbed = await evaluate(`${path}.getAttribute('d')`)
+      if (touch) {
+        await command('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{ ...moved, id: 1 }],
+        })
+      } else {
+        await command('Input.dispatchMouseEvent', {
+          type: 'mousePressed',
+          ...point,
+          button: 'left',
+          buttons: 1,
+          clickCount: 1,
+        })
+        await command('Input.dispatchMouseEvent', {
+          type: 'mouseMoved',
+          ...moved,
+          button: 'left',
+          buttons: 1,
+        })
+      }
+      await until(`${path}.getAttribute('d') !== ${JSON.stringify(disturbed)}`)
+      await screenshot(`about-wave-interactive-${width}`)
+      if (touch) {
+        await command('Input.dispatchTouchEvent', {
+          type: 'touchEnd',
+          touchPoints: [],
+        })
+      } else {
+        await command('Input.dispatchMouseEvent', {
+          type: 'mouseReleased',
+          ...moved,
+          button: 'left',
+          buttons: 0,
+          clickCount: 1,
+        })
+        await command('Input.dispatchMouseEvent', {
+          type: 'mouseMoved',
+          x: 10,
+          y: 10,
+        })
+      }
+      await until(
+        `${path}.getAttribute('d') === ${JSON.stringify(initial)} && ${wave}.dataset.waveState === 'idle'`,
+      )
+      await screenshot(`about-wave-restored-${width}`)
+      if (touch) {
+        const scrollStart = await evaluate('scrollY')
+        await command('Input.dispatchTouchEvent', {
+          type: 'touchStart',
+          touchPoints: [{ ...point, id: 2 }],
+        })
+        for (const distance of [25, 55, 90]) {
+          await command('Input.dispatchTouchEvent', {
+            type: 'touchMove',
+            touchPoints: [{ x: point.x, y: point.y - distance, id: 2 }],
+          })
+          await delay(40)
+        }
+        await command('Input.dispatchTouchEvent', {
+          type: 'touchEnd',
+          touchPoints: [],
+        })
+        await until(`scrollY > ${scrollStart} + 20`)
+        await until(
+          `${path}.getAttribute('d') === ${JSON.stringify(initial)} && ${wave}.dataset.waveState === 'idle'`,
+        )
+      } else {
+        await command('Input.dispatchMouseEvent', {
+          type: 'mouseMoved',
+          ...point,
+        })
+        await until(`${path}.getAttribute('d') !== ${JSON.stringify(initial)}`)
+        await evaluate(`window.scrollTo({top:0,behavior:'instant'});true`)
+        await until(
+          `${path}.getAttribute('d') === ${JSON.stringify(initial)} && ${wave}.dataset.waveState === 'idle'`,
+        )
+      }
+      await checkPage(`About wave ${width}`)
+      console.log(
+        `About ASCII wave ${width}: reacts, moves, and restores exact glyph geometry`,
+      )
+    }
+    await command('Emulation.setTouchEmulationEnabled', { enabled: false })
+    await rect(1440, 900)
+    await command('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+    })
+    await until(
+      `getComputedStyle(${wave}).pointerEvents === 'none' && getComputedStyle(${path}).transform === 'none'`,
+    )
+    assert.equal(await evaluate(`${wave}.dataset.waveState`), 'idle')
+    console.log('About ASCII wave: reduced motion is static')
   } else if (process.argv.includes('--about-drag-only')) {
     await command('Emulation.setEmulatedMedia', {
       features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],

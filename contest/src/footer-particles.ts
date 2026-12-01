@@ -1,12 +1,13 @@
-export type FooterParticle = {
+export type ParticleMotion = {
   homeX: number
   homeY: number
   x: number
   y: number
   vx: number
   vy: number
-  tone: number
 }
+
+export type FooterParticle = ParticleMotion & { tone: number }
 
 export type ParticlePointer = {
   x: number
@@ -51,7 +52,7 @@ export function particleOffset(
 
 /** A damped spring that can be retargeted without resetting its velocity. */
 export function advanceParticle(
-  particle: FooterParticle,
+  particle: ParticleMotion,
   pointer: ParticlePointer | null,
   dt: number,
 ) {

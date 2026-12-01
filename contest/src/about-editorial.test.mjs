@@ -46,3 +46,35 @@ test('original ASCII fields are reproducible and have a bounded size', () => {
   }
   assert.notEqual(asciiArtwork('mission'), asciiArtwork('ground'))
 })
+
+test('the mission wave exposes individual glyphs without changing the original artwork', async () => {
+  const { createHash } = await import('node:crypto')
+  const { asciiGlyphs, asciiGlyphPath } = await import('./about-editorial.ts')
+  const originals = {
+    mission: '8dd27fa068fce6d3b572a6a4b73c6ce997f26bb23214b1fc54905f1182445cce',
+    ground: '16f43c4904cde1e5a7341154bdf1d5150ff87ff8ac618fd1b2824bfb82087eb8',
+    join: 'c32cbb0f2d7e962f043a85892539d845cc17fc46ff4279b2dff67e88ad8c30c8',
+  }
+  for (const kind of Object.keys(originals)) {
+    const glyphs = asciiGlyphs(kind)
+    assert.ok(glyphs.length > 50 && glyphs.length < 1200)
+    assert.equal(
+      new Set(glyphs.map(({ x, y }) => `${x},${y}`)).size,
+      glyphs.length,
+    )
+    const path = glyphs.map((glyph) => asciiGlyphPath(glyph)).join('')
+    assert.equal(path, asciiArtwork(kind))
+    assert.equal(
+      createHash('sha256').update(path).digest('hex'),
+      originals[kind],
+    )
+    for (const glyph of glyphs) {
+      const moved = asciiGlyphPath(glyph, glyph.x + 12, glyph.y - 7)
+      assert.notEqual(moved, asciiGlyphPath(glyph))
+      assert.equal(
+        moved.match(/M/g).length,
+        asciiGlyphPath(glyph).match(/M/g).length,
+      )
+    }
+  }
+})
