@@ -4,9 +4,11 @@ import type { GuideStep } from './cli-journey'
 import { journeySceneStation } from './cli-journey'
 import {
   neuralAdapter,
+  neuralArrivals,
   neuralEdges,
   neuralLayers,
   neuralPath,
+  neuralSignalCycle,
   neuralStage,
 } from './cli-neural-network'
 import { useLocale } from './locale'
@@ -46,7 +48,12 @@ export function CliJourneyScene({
           {String(steps.length).padStart(2, '0')}
         </span>
       </div>
-      <div ref={canvas} className="cli-neural-canvas" aria-hidden="true">
+      <div
+        ref={canvas}
+        className="cli-neural-canvas"
+        style={{ '--neural-cycle': `${neuralSignalCycle}ms` } as CSSProperties}
+        aria-hidden="true"
+      >
         <svg viewBox="0 0 600 330" className="cli-scene-svg" focusable="false">
           <defs>
             <pattern
@@ -114,7 +121,7 @@ export function CliJourneyScene({
             </g>
           )}
 
-          <g key={mode}>
+          <g key={`routes-${mode}`}>
             {routes.map(({ nodes, direction, delay }) => {
               const path = neuralPath(nodes)
               return (
@@ -122,20 +129,21 @@ export function CliJourneyScene({
                   key={path}
                   className="cli-neural-route"
                   data-direction={direction}
+                  style={{ '--signal-delay': `${delay}ms` } as CSSProperties}
                 >
-                  <path d={path} />
+                  <path className="cli-neural-route-line" d={path} />
+                  <path
+                    className="cli-neural-route-flare"
+                    d={path}
+                    pathLength="100"
+                  />
                   <rect
                     className="cli-neural-signal"
-                    x="-3"
-                    y="-3"
-                    width="6"
-                    height="6"
-                    style={
-                      {
-                        offsetPath: `path("${path}")`,
-                        '--signal-delay': `${delay}ms`,
-                      } as CSSProperties
-                    }
+                    x="-4"
+                    y="-4"
+                    width="8"
+                    height="8"
+                    style={{ offsetPath: `path("${path}")` }}
                   />
                 </g>
               )
@@ -178,6 +186,27 @@ export function CliJourneyScene({
               ))}
             </g>
           ))}
+          <g key={`activations-${mode}`}>
+            {routes.map((route) => (
+              <g
+                key={neuralPath(route.nodes)}
+                className="cli-neural-activations"
+                data-direction={route.direction}
+              >
+                {neuralArrivals(route).map(({ node, time }) => (
+                  <g key={node.id} transform={`translate(${node.x} ${node.y})`}>
+                    <g
+                      className="cli-neural-activation"
+                      style={{ '--signal-delay': `${time}ms` } as CSSProperties}
+                    >
+                      <circle r={node.layer < 0 ? 6 : 13} />
+                      <rect x="-4" y="-4" width="8" height="8" />
+                    </g>
+                  </g>
+                ))}
+              </g>
+            ))}
+          </g>
           <g className="cli-neural-labels" textAnchor="middle">
             <text x="92" y="310">
               {tr('Input')}

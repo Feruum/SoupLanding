@@ -193,25 +193,51 @@
 .cli-neural-adapter-mark {
   stroke-width: 1.6;
 }
-.cli-neural-route {
+.cli-neural-route,
+.cli-neural-activations {
   color: #ffb38a;
 }
-.cli-neural-route[data-direction='backward'] {
+:is(.cli-neural-route, .cli-neural-activations)[data-direction='backward'] {
   color: #d6b5ed;
 }
-.cli-neural-route > path {
+.cli-neural-route-line,
+.cli-neural-route-flare {
   fill: none;
   stroke: currentColor;
+}
+.cli-neural-route-line {
   stroke-width: 1.45;
   opacity: 0.54;
 }
-.cli-neural-route[data-direction='backward'] > path {
+.cli-neural-route[data-direction='backward'] .cli-neural-route-line {
   stroke-dasharray: 3 5;
 }
+.cli-neural-route-flare {
+  opacity: 0;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 13 120;
+  stroke-dashoffset: 13;
+}
 .cli-neural-signal {
-  fill: currentColor;
+  fill: #ffecdf;
+  stroke: currentColor;
+  stroke-width: 1.6;
   opacity: 0;
   offset-rotate: 0deg;
+}
+.cli-neural-activation {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cli-neural-activation circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.cli-neural-activation rect {
+  fill: #ffecdf;
 }
 .cli-neural-labels {
   fill: #d5b19d;
@@ -219,27 +245,74 @@
   letter-spacing: 0.025em;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .cli-neural-canvas[data-moving] .cli-neural-signal {
-    animation: cli-neural-forward 2.7s linear var(--signal-delay) 1 both;
+  .cli-neural-canvas[data-moving] .cli-neural-layer {
+    transition:
+      color 320ms var(--cli-ease),
+      opacity 320ms var(--cli-ease);
   }
-  .cli-neural-canvas[data-moving]
-    [data-direction='backward']
-    .cli-neural-signal {
-    animation-duration: 2.3s;
+  .cli-neural-canvas[data-moving] .cli-neural-node-shell {
+    transition: fill 320ms var(--cli-ease);
+  }
+  .cli-neural-canvas[data-moving] .cli-neural-edge {
+    transition: opacity 320ms var(--cli-ease);
+  }
+  .cli-neural-canvas[data-moving] .cli-neural-signal {
+    animation: cli-neural-travel var(--neural-cycle) linear var(--signal-delay)
+      2 both;
+  }
+  .cli-neural-canvas[data-moving] .cli-neural-route-flare {
+    animation: cli-neural-trace var(--neural-cycle) linear var(--signal-delay) 2
+      both;
+  }
+  .cli-neural-canvas[data-moving] .cli-neural-activation {
+    animation: cli-neural-fire var(--neural-cycle) var(--cli-ease)
+      var(--signal-delay) 2 both;
   }
 }
-@keyframes cli-neural-forward {
+/* Travel consumes 70% of the cycle, matching node arrival times. */
+@keyframes cli-neural-travel {
   0% {
     opacity: 0;
     offset-distance: 0%;
   }
-  7%,
-  90% {
+  6%,
+  66% {
     opacity: 1;
   }
+  70%,
   100% {
     opacity: 0;
     offset-distance: 100%;
+  }
+}
+@keyframes cli-neural-trace {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 13;
+  }
+  6%,
+  66% {
+    opacity: 0.94;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -87;
+  }
+}
+@keyframes cli-neural-fire {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  1.5% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  12% {
+    opacity: 0;
+    transform: scale(1.25);
   }
 }
 .cli-step-nav {

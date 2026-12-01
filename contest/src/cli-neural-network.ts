@@ -21,6 +21,8 @@ type Stage = {
 }
 
 const centerY = 165
+export const neuralSignalCycle = 1900
+const signalTravel = neuralSignalCycle * 0.7
 
 export const neuralLayers = [4, 6, 8, 6, 4].map((count, layer) => ({
   x: 92 + layer * 103,
@@ -32,8 +34,10 @@ export const neuralLayers = [4, 6, 8, 6, 4].map((count, layer) => ({
   })),
 }))
 
-export function neuralConnection(from: Node, to: Node) {
-  const bend = (to.x - from.x) * 0.46
+const handleRatio = 0.46
+
+function neuralConnection(from: Node, to: Node) {
+  const bend = (to.x - from.x) * handleRatio
   return `C${from.x + bend} ${from.y} ${to.x - bend} ${to.y} ${to.x} ${to.y}`
 }
 
@@ -42,6 +46,40 @@ export function neuralPath(nodes: readonly Node[]) {
     .slice(1)
     .map((node, index) => neuralConnection(nodes[index], node))
     .join('')}`
+}
+
+function connectionLength(from: Node, to: Node) {
+  let length = 0
+  let previousX = from.x
+  let previousY = from.y
+  for (let sample = 1; sample <= 8; sample++) {
+    const t = sample / 8
+    const u = 1 - t
+    const x =
+      from.x +
+      (to.x - from.x) *
+        (3 * handleRatio * u * u * t +
+          3 * (1 - handleRatio) * u * t * t +
+          t ** 3)
+    const y = from.y + (to.y - from.y) * t * t * (3 - 2 * t)
+    length += Math.hypot(x - previousX, y - previousY)
+    previousX = x
+    previousY = y
+  }
+  return length
+}
+
+/** Match activation to distance along the same curves the packet travels. */
+export function neuralArrivals({ nodes, delay }: Signal) {
+  const distances = [0]
+  for (let i = 1; i < nodes.length; i++) {
+    distances.push(distances[i - 1] + connectionLength(nodes[i - 1], nodes[i]))
+  }
+  const total = distances[nodes.length - 1]
+  return nodes.map((node, index) => ({
+    node,
+    time: Math.round(delay + (distances[index] / total) * signalTravel),
+  }))
 }
 
 export const neuralEdges = neuralLayers
@@ -99,7 +137,7 @@ const stages: Record<Chapter, Omit<Stage, 'mode'>> = {
       {
         nodes: chain(2, 3, 5, 4, 3).reverse(),
         direction: 'backward',
-        delay: 1080,
+        delay: 1350,
       },
     ],
   },

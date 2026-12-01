@@ -1663,6 +1663,19 @@ try {
           ],
         })
         await until(`${signal}.getAnimations()[0]?.playState === 'running'`)
+        assert.ok(
+          await evaluate(
+            `[...${network}.querySelectorAll('.cli-neural-activation')].some(node => node.getAnimations()[0]?.playState === 'running')`,
+          ),
+          'The training signal activates neurons along its route',
+        )
+        assert.equal(
+          await evaluate(
+            `${signal}.getAnimations()[0].effect.getTiming().iterations`,
+          ),
+          2,
+          'Quickstart sends two visible passes when entering a chapter',
+        )
         assert.equal(
           await evaluate(
             `document.querySelectorAll('.cli-neural-route[data-direction="backward"]').length`,
@@ -1674,7 +1687,7 @@ try {
           const animation = signal.getAnimations()[0];
           const path = signal.parentElement.querySelector('path');
           animation.pause();
-          animation.currentTime = 1350;
+          animation.currentTime = animation.effect.getTiming().duration * 0.35;
           const target = path.getPointAtLength(path.getTotalLength()/2).matrixTransform(path.getScreenCTM());
           const box = signal.getBoundingClientRect();
           return Math.hypot(target.x - box.left - box.width/2, target.y - box.top - box.height/2);
@@ -1682,6 +1695,24 @@ try {
         assert.ok(
           packetError < 3,
           `Training packet follows its connection, distance ${packetError}`,
+        )
+        const activation = await evaluate(`(() => {
+          const nodes = [...document.querySelector('.cli-neural-activations')
+            .querySelectorAll('.cli-neural-activation')];
+          const delays = nodes.map(node => node.getAnimations()[0].effect.getTiming().delay);
+          for (const animation of ${network}.getAnimations({subtree:true})) {
+            animation.pause();
+            animation.currentTime = delays[2] + 29;
+          }
+          return {
+            ordered: delays.every((delay, i) => !i || delay > delays[i - 1]),
+            lit: Number(getComputedStyle(nodes[2]).opacity),
+            next: Number(getComputedStyle(nodes[3]).opacity),
+          };
+        })()`)
+        assert.ok(
+          activation.ordered && activation.lit > 0.8 && activation.next === 0,
+          'Neurons flare in sequence as the packet reaches them',
         )
         await screenshot('cli-neural-signal-dark-1440')
         await evaluate('window.scrollTo({top:0,behavior:"instant"});true')
