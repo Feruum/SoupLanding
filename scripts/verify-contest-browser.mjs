@@ -1654,6 +1654,29 @@ try {
         `document.querySelector('.cli-scene').dataset.station === 'compute' && document.querySelector('.cli-guide-step[data-active="true"]').id === 'cli-step-train'`,
       )
       await assertModelLayer(3)
+      if (width <= 820) {
+        assert.ok(
+          await evaluate(`(() => {
+            const frame = document.querySelector('.cli-scene').getBoundingClientRect();
+            const header = document.querySelector('.site-header').getBoundingClientRect();
+            const heading = document.querySelector('#cli-step-train h3').getBoundingClientRect();
+            return frame.top >= header.bottom - 1 && frame.bottom < heading.top && heading.bottom < innerHeight;
+          })()`),
+          'The mobile neural network and the selected chapter are visible together',
+        )
+        await command('Emulation.setEmulatedMedia', {
+          features: [
+            { name: 'prefers-reduced-motion', value: 'no-preference' },
+          ],
+        })
+        await until(
+          `document.querySelector('.cli-neural-canvas .cli-neural-signal').getAnimations()[0]?.playState === 'running'`,
+        )
+        await screenshot(`cli-train-${theme}-${width}`)
+        await command('Emulation.setEmulatedMedia', {
+          features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+        })
+      }
       if (width === 1440) {
         const signal = "document.querySelector('.cli-neural-signal')"
         const network = "document.querySelector('.cli-neural-canvas')"
@@ -1701,6 +1724,7 @@ try {
             .querySelectorAll('.cli-neural-activation')];
           const delays = nodes.map(node => node.getAnimations()[0].effect.getTiming().delay);
           for (const animation of ${network}.getAnimations({subtree:true})) {
+            if (!(animation instanceof CSSAnimation)) continue;
             animation.pause();
             animation.currentTime = delays[2] + 29;
           }
@@ -2305,6 +2329,16 @@ try {
     await until(`!!document.querySelector('#projects .portfolio-visual')`)
     await evaluate(
       `document.querySelector('#projects .portfolio-visual').scrollIntoView({block:'start',behavior:'instant'});true`,
+    )
+    await until(playing('playing'))
+    await evaluate(
+      `document.querySelector('#projects .portfolio-panels').scrollIntoView({block:'start',behavior:'instant'});true`,
+    )
+    assert.ok(
+      await evaluate(
+        `document.querySelector('.portfolio-visual').getBoundingClientRect().bottom < 100`,
+      ),
+      'The preview can be the only visible part of the stack on mobile',
     )
     await until(playing('playing'))
     const mobileStart = await selected()
@@ -4802,6 +4836,19 @@ try {
       `document.documentElement.lang === 'ar' && document.querySelector('main h1').textContent === ${JSON.stringify(real.company.tagline)}`,
     )
     await checkPage('Arabic locale')
+    await open('#/docs')
+    await until(`!!document.querySelector('.docs-overview-search input')`)
+    assert.equal(
+      await evaluate(
+        `getComputedStyle(document.querySelector('.docs-overview-search input')).direction`,
+      ),
+      'rtl',
+      'Arabic documentation search starts in the interface direction',
+    )
+    await open('#/')
+    await until(
+      `!!document.querySelector('.footer-languages a[hreflang="kk"]')`,
+    )
     await evaluate(
       `document.querySelector('.footer-languages a[hreflang="kk"]').click(); true`,
     )

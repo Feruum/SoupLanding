@@ -41,6 +41,7 @@ export function PortfolioStack({
   )
   const [animateSelection, setAnimateSelection] = useState(true)
   const visual = useRef<HTMLDivElement>(null)
+  const panels = useRef<HTMLDivElement>(null)
   const active = layers.find((p) => p.id === selection) ?? layers[0]
   const id = useId()
   const headingId = asProjectIndex ? 'projects-title' : `${id}-title`
@@ -63,19 +64,25 @@ export function PortfolioStack({
 
   useEffect(() => {
     const element = visual.current
-    if (!autoEnabled || !element) return
+    const preview = panels.current
+    if (!autoEnabled || !element || !preview) return
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    let inView = false
-    const sync = () => setVisible(inView && !document.hidden)
+    const inView = new Set<Element>()
+    const sync = () => setVisible(inView.size > 0 && !document.hidden)
     const syncMotion = () => setMotionAllowed(!reduced.matches)
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting && entry.intersectionRatio >= 0.2
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.2)
+            inView.add(entry.target)
+          else inView.delete(entry.target)
+        }
         sync()
       },
       { threshold: 0.2 },
     )
     observer.observe(element)
+    observer.observe(preview)
     document.addEventListener('visibilitychange', sync)
     reduced.addEventListener('change', syncMotion)
     syncMotion()
@@ -278,6 +285,7 @@ export function PortfolioStack({
         </div>
         <div
           className="portfolio-panels"
+          ref={panels}
           onPointerEnter={(event) => {
             if (event.pointerType === 'mouse') setHovered(true)
           }}

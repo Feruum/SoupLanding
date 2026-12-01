@@ -784,6 +784,7 @@ function Hero({
     <section
       className={`hero reference-hero classic-hero${glyph ? ' original-hero' : ''}`}
       id="home"
+      data-hero-layout={compact ? 'viewport' : undefined}
       data-hero-sentinel
     >
       {glyph ? (

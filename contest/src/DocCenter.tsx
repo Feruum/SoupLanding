@@ -182,7 +182,10 @@ function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
   ].filter(([slug]) => scope.has(slug))
   return (
     <div className="documentation-center">
-      <section className="docs-intro">
+      <section
+        className="docs-intro"
+        dir={language === 'ar' ? 'rtl' : undefined}
+      >
         <h1>
           {copy.documentation}
           <span className="heading-dot">.</span>
@@ -195,6 +198,7 @@ function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
               <input
                 ref={searchInput}
                 type="search"
+                dir={query ? 'auto' : undefined}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={copy.docsSearch}
@@ -580,6 +584,7 @@ function DocNav({
         <span className="sr-only">{copy.docsSearch}</span>
         <input
           type="search"
+          dir={query ? 'auto' : interfaceLanguage === 'ar' ? 'rtl' : undefined}
           placeholder={copy.docsSearch}
           value={query}
           onChange={(event) => setQuery(event.target.value)}

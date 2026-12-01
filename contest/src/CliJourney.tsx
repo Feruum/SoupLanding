@@ -22,28 +22,37 @@ function Guide({
   const currentGuide = intro ? safeHref(intro.source) : undefined
   const archiveGuide = useLocalDocHref(currentGuide ?? '')
   const root = useRef<HTMLDivElement>(null)
+  const visual = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
   const { tr } = useLocale()
   useEffect(() => {
     const element = root.current
-    if (!element) return
+    const visualPanel = visual.current
+    if (!element || !visualPanel) return
     const sections = [
       ...element.querySelectorAll<HTMLElement>('.cli-guide-step'),
     ]
+    const mobilePinned = matchMedia(
+      '(max-width: 820px) and (min-height: 581px)',
+    )
+    const desktopPinned = matchMedia(
+      '(min-width: 821px) and (min-height: 561px)',
+    )
+    let pinnedHeight = 0
     let frame = 0
     const update = () => {
       frame = 0
       const header =
         document.querySelector('.site-header')?.getBoundingClientRect()
           .bottom ?? 76
-      // In the static (mobile/short-viewport) guide, use the scroll target
-      // below the header. A viewport-third anchor can skip short chapters.
-      const staticGuide = matchMedia(
-        '(max-width: 820px), (max-height: 560px)',
-      ).matches
-      const anchor = staticGuide
-        ? header + 30
-        : Math.max(header + 30, innerHeight * 0.33)
+      const height = mobilePinned.matches ? visualPanel.offsetHeight : 0
+      if (height !== pinnedHeight) {
+        pinnedHeight = height
+        element.style.setProperty('--cli-pinned-height', `${height}px`)
+      }
+      const anchor = desktopPinned.matches
+        ? Math.max(header + 30, innerHeight * 0.33)
+        : header + pinnedHeight + 30
       setActive(
         activeJourneyStep(
           sections.map((section) => section.getBoundingClientRect().top),
@@ -61,6 +70,7 @@ function Guide({
         ? new ResizeObserver(queue)
         : undefined
     resize?.observe(element)
+    resize?.observe(visualPanel)
     update()
     return () => {
       cancelAnimationFrame(frame)
@@ -99,28 +109,30 @@ function Guide({
               <p className="cli-guide-archive">{intro.archiveLabel}</p>
             )}
           </div>
-          <CliJourneyScene
-            active={Math.min(active, steps.length - 1)}
-            steps={steps}
-          />
-          <nav
-            className="cli-step-nav"
-            aria-label={tr('Quickstart chapters')}
-            style={{ '--chapters': steps.length } as CSSProperties}
-          >
-            {steps.map((step, index) => (
-              <button
-                type="button"
-                key={step.id}
-                aria-current={active === index ? 'step' : undefined}
-                aria-controls={`cli-step-${step.id}`}
-                onClick={(event) => goTo(index, event.detail > 0)}
-              >
-                <span>0{index + 1}</span>
-                {tr(step.navLabel ?? step.title)}
-              </button>
-            ))}
-          </nav>
+          <div className="cli-guide-visual" ref={visual}>
+            <CliJourneyScene
+              active={Math.min(active, steps.length - 1)}
+              steps={steps}
+            />
+            <nav
+              className="cli-step-nav"
+              aria-label={tr('Quickstart chapters')}
+              style={{ '--chapters': steps.length } as CSSProperties}
+            >
+              {steps.map((step, index) => (
+                <button
+                  type="button"
+                  key={step.id}
+                  aria-current={active === index ? 'step' : undefined}
+                  aria-controls={`cli-step-${step.id}`}
+                  onClick={(event) => goTo(index, event.detail > 0)}
+                >
+                  <span>0{index + 1}</span>
+                  {tr(step.navLabel ?? step.title)}
+                </button>
+              ))}
+            </nav>
+          </div>
           {archiveGuide && (
             <a className="text-link cli-guide-link" href={archiveGuide}>
               {tr(intro?.archiveLabel ?? 'Archived guide')}{' '}
