@@ -575,8 +575,14 @@ async function checkAboutSections(label) {
     'about-team',
   )
   assert.equal(
-    await evaluate(`!!document.querySelector('.join-bowl-art')`),
+    await evaluate(`(() => {
+      const about = document.querySelector('.join-bowl .soup-bowl');
+      const footer = document.querySelector('.footer-identity .soup-bowl');
+      return !!about && !!footer && about.getAttribute('viewBox') === footer.getAttribute('viewBox') &&
+        about.innerHTML === footer.innerHTML && about.getAttribute('aria-hidden') === 'true';
+    })()`),
     true,
+    `${label}: About uses the same animated bowl as the footer`,
   )
   if (
     await evaluate(`matchMedia('(prefers-reduced-motion: reduce)').matches`)
@@ -3401,8 +3407,16 @@ try {
     await until(
       `document.querySelector('.join-details').dataset.soupReveal === 'done'`,
     )
+    await until(
+      `document.querySelector('.join-bowl .soup-bowl').hasAttribute('data-steaming') &&
+      getComputedStyle(document.querySelector('.join-bowl .soup-steam-trail')).animationPlayState === 'running'`,
+    )
     await screenshot('about-join-revealed')
     await evaluate(`window.scrollTo({top:0,behavior:'instant'});true`)
+    await until(
+      `!document.querySelector('.join-bowl .soup-bowl').hasAttribute('data-steaming') &&
+      getComputedStyle(document.querySelector('.join-bowl .soup-steam-trail')).animationPlayState === 'paused'`,
+    )
     await evaluate(`document.querySelector('.about-team-cta').click();true`)
     await until(
       `document.activeElement.id === 'team-title' && document.querySelector('#about-team').getBoundingClientRect().top < 150`,
@@ -3438,8 +3452,15 @@ try {
       ),
       0,
     )
+    assert.equal(
+      await evaluate(
+        `getComputedStyle(document.querySelector('.join-bowl .soup-steam-trail')).animationName`,
+      ),
+      'none',
+      'About bowl respects reduced motion',
+    )
     console.log(
-      'About kinetic logo, pause/resume, scroll-driven field, staggered sections, team CTA and reduced motion passed',
+      'About kinetic logo, pause/resume, animated shared bowl, scroll-driven field, staggered sections, team CTA and reduced motion passed',
     )
     data = stress
     await command('Page.navigate', { url: 'about:blank' })

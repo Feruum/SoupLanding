@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-/** A small literal soup in the footer; steam sleeps whenever it is offscreen. */
+/** The shared Soup mascot; steam sleeps whenever it is offscreen. */
 export function SoupBowl() {
   const root = useRef<SVGSVGElement>(null)
   useEffect(() => {

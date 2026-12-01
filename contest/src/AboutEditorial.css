@@ -187,15 +187,6 @@
       opacity: 1;
     }
   }
-  .join-details[data-soup-reveal='running'] .join-bowl-steam {
-    animation: soup-steam-in 820ms 180ms var(--ease-out) both;
-  }
-  @keyframes soup-steam-in {
-    from {
-      opacity: 0;
-      transform: translateY(3px);
-    }
-  }
 }
 .soup-about-editorial .company-mission.company-mission--soup {
   background: #13100f;
@@ -327,16 +318,20 @@
   z-index: -1;
 }
 .join-bowl {
+  /* This inset is dark even when the surrounding editorial is light. */
+  --t-field-dim: #37231c;
+  --t-field-mid: #713c2b;
+  --t-field-crest: #f7d4c4;
+  --accent-light: #ef916d;
   width: 61%;
   aspect-ratio: 1.52;
   background: #241a15;
   display: grid;
   place-items: center;
 }
-.join-bowl-art {
+.join-bowl .soup-bowl {
   width: 49%;
   height: auto;
-  filter: drop-shadow(5px 5px 0 #503329);
 }
 .soup-about-editorial .join-fit {
   grid-column: 1 / -1;

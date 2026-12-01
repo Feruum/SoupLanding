@@ -1,5 +1,6 @@
 import { useLocale } from './locale'
 import { PixelIcon } from '../../src/soup/PixelIcon'
+import { SoupBowl } from '../../src/soup/SoupBowl'
 import { communityIcon } from './community-icons'
 import { CommunityIcon } from './CommunityIcon'
 import { safeHref } from './model'
@@ -123,25 +124,7 @@ function JoinArtwork() {
     <div className="join-art" aria-hidden="true">
       <AboutAscii kind="join" className="join-ascii" />
       <div className="join-bowl">
-        <svg
-          viewBox="0 0 32 26"
-          shapeRendering="crispEdges"
-          className="join-bowl-art"
-        >
-          <path
-            className="join-bowl-steam"
-            d="M8 1h2v3H8v3H6V4h2zM16 0h2v4h-2v3h-2V4h2zM24 1h2v3h-2v3h-2V4h2z"
-            fill="#d8bca6"
-          />
-          <path
-            d="M4 9h24v2h3v4h-3v4h-3v3h-4v2H11v-2H7v-3H4v-4H1v-4h3z"
-            fill="#d7c1a9"
-          />
-          <path d="M4 10h24v2h-2v3H6v-3H4z" fill="#b34f31" />
-          <path d="M9 11h2v1H9zM15 12h2v1h-2zM21 11h2v1h-2z" fill="#f7d4c4" />
-          <path d="M7 16h2v4H7zM9 20h5v2H9z" fill="#bca38d" />
-          <path d="M18 16h2v2h-2v2h-2v2h-2v-2h2v-2h2z" fill="#8e3d26" />
-        </svg>
+        <SoupBowl />
       </div>
     </div>
   )
