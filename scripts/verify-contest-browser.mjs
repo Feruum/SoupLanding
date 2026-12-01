@@ -2340,6 +2340,21 @@ try {
           ),
           'Soup hero omits the long lead while keeping the headline, command and actions',
         )
+        const heroGaps = await evaluate(`(() => {
+          const bounds = (selector) => document.querySelector(selector).getBoundingClientRect();
+          const headline = bounds('.hero-headline');
+          const install = bounds('.hero-install');
+          return [
+            headline.top - bounds('.hero-mark').bottom,
+            install.top - headline.bottom,
+            bounds('.hero-actions').top - install.bottom,
+          ];
+        })()`)
+        const minimumGaps = width >= 768 ? [36, 25, 19] : [28, 24, 20]
+        assert.ok(
+          heroGaps.every((gap, index) => gap >= minimumGaps[index]),
+          `Hero elements have room at ${width}px, measured gaps: ${heroGaps.join(', ')}`,
+        )
         assert.ok(
           await evaluate(
             `(() => { const links=[...document.querySelectorAll('.company-teaser-community .data-link')]; return links.length===${real.company.links.length} && links.every(link=>{const icon=link.querySelector('.community-platform-icon'), label=link.querySelector('.data-link-identity > span');const a=icon?.getBoundingClientRect(),b=label?.getBoundingClientRect();return icon?.getAttribute('viewBox') !== '0 0 16 16' && !!a && !!b && a.width>=18 && b.left-a.right>=8 && Math.abs((a.top+a.bottom-b.top-b.bottom)/2)<=2}) })()`,
