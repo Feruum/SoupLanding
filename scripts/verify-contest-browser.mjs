@@ -1524,6 +1524,39 @@ try {
       )
       await delay(150)
     }
+    const chapters = [
+      'install',
+      'configure',
+      'data',
+      'train',
+      'check',
+      'adapter',
+    ]
+    async function assertModelLayer(active) {
+      assert.deepEqual(
+        await evaluate(
+          `Array.from(document.querySelectorAll('.cli-model-layer')).map(layer => [layer.dataset.layer, layer.dataset.phase]).sort((a, b) => a[0].localeCompare(b[0]))`,
+        ),
+        chapters
+          .map((chapter, index) => [
+            chapter,
+            index === active
+              ? 'active'
+              : index < active
+                ? 'complete'
+                : 'pending',
+          ])
+          .sort((a, b) => a[0].localeCompare(b[0])),
+        'The six assembly layers track the current Quickstart chapter',
+      )
+      assert.equal(
+        await evaluate(
+          `document.querySelector('.cli-model-label[data-phase="active"]')?.dataset.layer`,
+        ),
+        chapters[active],
+        'The highlighted annotation matches the active model layer',
+      )
+    }
     for (const [theme, width, height] of [
       ['dark', 1440, 900],
       ['light', 1285, 860],
@@ -1556,40 +1589,18 @@ try {
       await until(`document.querySelector('.cli-scene').dataset.step === '0'`)
       await checkPage(`CLI journey guide ${theme} ${width}`)
       await screenshot(`cli-guide-${theme}-${width}`)
-      assert.equal(
+      await assertModelLayer(0)
+      for (const active of [1, 2]) {
         await evaluate(
-          `document.querySelector('.cli-input-loader[data-input-model="file-tray"] .cli-input-file-label')?.textContent`,
-        ),
-        'ENV',
-        'Install uses a compact file loader',
-      )
-      await evaluate(
-        `document.querySelectorAll('.cli-step-nav button')[1].click();true`,
-      )
-      await until(
-        `document.querySelector('.cli-scene').dataset.chapter === 'configure'`,
-      )
-      assert.equal(
-        await evaluate(
-          `document.querySelector('.cli-input-file-label')?.textContent`,
-        ),
-        'YAML',
-        'Configuration card is visible on the horizontal loader',
-      )
-      if (width > 820) await screenshot(`cli-configure-${theme}-${width}`)
-      await evaluate(
-        `document.querySelectorAll('.cli-step-nav button')[2].click();true`,
-      )
-      await until(
-        `document.querySelector('.cli-scene').dataset.chapter === 'data'`,
-      )
-      assert.equal(
-        await evaluate(
-          `document.querySelector('.cli-input-file-label')?.textContent`,
-        ),
-        'JSONL',
-        'Dataset card uses the same loader identity',
-      )
+          `document.querySelectorAll('.cli-step-nav button')[${active}].click();true`,
+        )
+        await until(
+          `document.querySelector('.cli-scene').dataset.chapter === '${chapters[active]}'`,
+        )
+        await assertModelLayer(active)
+        if (width > 820)
+          await screenshot(`cli-${chapters[active]}-${theme}-${width}`)
+      }
 
       await evaluate(
         `document.querySelectorAll('.cli-step-nav button')[3].click();true`,
@@ -1597,6 +1608,7 @@ try {
       await until(
         `document.querySelector('.cli-scene').dataset.station === 'compute' && document.querySelector('.cli-guide-step[data-active="true"]').id === 'cli-step-train'`,
       )
+      await assertModelLayer(3)
       assert.equal(
         await evaluate(
           `document.querySelector('.cli-step-nav button[aria-current="step"]').textContent`,
@@ -1612,10 +1624,28 @@ try {
         )
         await screenshot(`cli-train-${theme}-${width}`)
       }
+      await evaluate(
+        `document.querySelectorAll('.cli-step-nav button')[4].click();true`,
+      )
+      await until(
+        `document.querySelector('.cli-scene').dataset.chapter === 'check'`,
+      )
+      await assertModelLayer(4)
+      if (width > 820) await screenshot(`cli-check-${theme}-${width}`)
       await scroll('#cli-step-adapter')
       await until(
         `document.querySelector('.cli-scene').dataset.station === 'output'`,
       )
+      await assertModelLayer(5)
+      if (width > 820) {
+        assert.ok(
+          await evaluate(
+            `(() => { const scene = document.querySelector('.cli-scene').getBoundingClientRect(); const header = document.querySelector('.site-header').getBoundingClientRect(); return scene.top >= header.bottom - 1 && scene.bottom <= innerHeight })()`,
+          ),
+          'The full model remains visible when the final chapter is reached',
+        )
+        await screenshot(`cli-adapter-${theme}-${width}`)
+      }
       assert.equal(
         await evaluate(
           `document.querySelectorAll('#cli-jobs, .cli-live-terminal').length`,

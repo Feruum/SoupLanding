@@ -1,149 +1,224 @@
-import { PIXEL_ICONS } from '../../src/soup/PixelIcon'
-import type { PixelIconName } from '../../src/soup/PixelIcon'
 import type { GuideStep } from './cli-journey'
 import { journeySceneStation } from './cli-journey'
 
-function Tile({
-  x,
-  y,
-  w,
-  h,
-  depth = 10,
-}: {
-  x: number
-  y: number
-  w: number
-  h: number
-  depth?: number
-}) {
-  return (
-    <g transform={`translate(${x} ${y})`} className="cli-scene-tile">
-      <path
-        className="cli-scene-side-left"
-        d={`M${-w} 0 0 ${h} 0 ${h + depth} ${-w} ${depth}Z`}
-      />
-      <path
-        className="cli-scene-side-right"
-        d={`M0 ${h} ${w} 0 ${w} ${depth} 0 ${h + depth}Z`}
-      />
-      <path className="cli-scene-face" d={`M0 ${-h} ${w} 0 0 ${h} ${-w} 0Z`} />
-      <path className="cli-scene-edge" d={`M${-w} 0 0 ${h} ${w} 0`} />
-    </g>
-  )
+type LayerPhase = 'complete' | 'active' | 'pending'
+
+const centerX = 300
+const layerY = (index: number) => 286 - index * 44
+
+function layerPhase(index: number, active: number): LayerPhase {
+  if (index === active) return 'active'
+  return index < active ? 'complete' : 'pending'
 }
 
-function IsoGlyph({
-  x,
-  y,
-  name,
-  scale = 2.6,
-}: {
-  x: number
-  y: number
-  name: PixelIconName
-  scale?: number
-}) {
+// Each chapter has its own surface pattern, cut into a common 2:1 projection.
+// No external illustrations or animated textures are needed.
+function LayerEtching({ chapter }: { chapter: string }) {
   return (
-    <path
-      d={PIXEL_ICONS[name]}
-      transform={`translate(${x} ${y}) matrix(1 .5 -1 .5 0 0) scale(${scale}) translate(-8 -8)`}
-      fill="currentColor"
-    />
-  )
-}
-
-/** A low-profile document loader: the cards sit in a recessed intake bay,
- * rather than a tall display on an anonymous pedestal. */
-function InputLoader({ label }: { label: string }) {
-  const sheet = 'M-31 -20H21L31 -10V20H-31Z'
-  return (
-    <g className="cli-input-loader" data-input-model="file-tray">
-      <Tile x={116} y={190} w={82} h={41} />
-      <Tile x={116} y={169} w={66} h={33} depth={17} />
-      {/* Recessed intake surface and its raised retaining rim. */}
+    <g
+      className="cli-model-etch"
+      transform="matrix(1.3 .65 -1.3 .65 0 0)"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    >
       <path
-        d="M116 141 170 168 116 195 62 168Z"
-        fill="#1e1713"
-        stroke="#a97153"
+        className="cli-model-etch-frame"
+        d="M-41 -27V-41H-27M27 -41H41V-27M41 27V41H27M-27 41H-41V27"
       />
-      <path
-        d="M116 145 161 168 116 190 71 168Z"
-        fill="#2b2019"
-        stroke="#624332"
-      />
-      <path
-        d="M62 168 116 195 170 168"
-        fill="none"
-        stroke="#e7a583"
-        strokeWidth="1.5"
-      />
-      {/* A shallow stack of clipped-corner data cards, in the same projection as the chip. */}
-      <g className="cli-scene-paper">
-        <g transform="translate(105 158) matrix(1 .5 -1 .5 0 0)">
-          <path d={sheet} fill="#4e3326" stroke="#a77458" strokeWidth="1.5" />
-          <path
-            d="M-23 -10H17M-23 -3H10M-23 4H21M-23 11H4"
-            fill="none"
-            stroke="#9f7056"
-            strokeWidth="2.5"
+      {chapter === 'install' && (
+        <>
+          <rect
+            className="cli-model-inset"
+            x="-31"
+            y="-25"
+            width="62"
+            height="50"
           />
-        </g>
-        <g transform="translate(119 151) matrix(1 .5 -1 .5 0 0)">
-          <path d={sheet} fill="#3b2a21" stroke="#c78b6b" strokeWidth="1.5" />
+          <path d="M-31 -15H31M-22 -7l9 9-9 9M-7 11H9" strokeWidth="2.8" />
+          <path d="M-24 -20H-20M-15 -20H-11M-6 -20H-2M14 18H24" />
+          <path d="M-36 -16V16M36 -16V16" strokeDasharray="3 4" />
+        </>
+      )}
+      {chapter === 'configure' && (
+        <>
+          <rect
+            className="cli-model-inset"
+            x="-32"
+            y="-29"
+            width="64"
+            height="58"
+          />
+          <path d="M-32 -17H32M-23 -23H-10M-23 -8H23M-23 5H23M-23 18H23" />
           <path
-            d="M21 -20V-10H31"
-            fill="#805238"
-            stroke="#d49a76"
-            strokeWidth="1.2"
+            className="cli-model-solid"
+            d="M-14 -12H-5V-4H-14ZM7 1H16V9H7ZM-3 14H6V22H-3Z"
+          />
+          <path d="M-38 -14V14M38 -14V14" strokeDasharray="3 4" />
+        </>
+      )}
+      {chapter === 'data' && (
+        <>
+          <rect
+            className="cli-model-inset"
+            x="-32"
+            y="-27"
+            width="64"
+            height="54"
+          />
+          {[0, 1, 2, 3].map((row) => (
+            <g key={row} transform={`translate(0 ${-20 + row * 12})`}>
+              <rect className="cli-model-solid" x="-25" width="8" height="7" />
+              <path
+                d="M-11 3H8M13 3H25"
+                strokeDasharray={row % 2 ? '8 3' : undefined}
+              />
+            </g>
+          ))}
+        </>
+      )}
+      {chapter === 'train' && (
+        <>
+          <rect
+            className="cli-model-inset"
+            x="-23"
+            y="-23"
+            width="46"
+            height="46"
+          />
+          <rect x="-15" y="-15" width="30" height="30" strokeWidth="2.5" />
+          <path d="M-7 -7H7V7H-7Z" className="cli-model-solid" />
+          {[0, 1, 2, 3, 4].map((pin) => {
+            const p = -16 + pin * 8
+            return (
+              <path
+                key={pin}
+                d={`M${p} -23V-36M${p} 23V36M-23 ${p}H-36M23 ${p}H36`}
+              />
+            )
+          })}
+          <path
+            d="M-37 -37H-31V-31H-37ZM31 31H37V37H31Z"
+            className="cli-model-solid"
+          />
+        </>
+      )}
+      {chapter === 'check' && (
+        <>
+          <rect
+            className="cli-model-inset"
+            x="-34"
+            y="-26"
+            width="68"
+            height="52"
           />
           <path
-            d="M-23 -11H11M-23 -4H22M-23 3H14M-16 10H22"
-            fill="none"
-            stroke="#d59b7b"
+            d="M-25 17V-17M-25 17H24M-25 5H24M-25 -7H24M-12 -17V17M1 -17V17M14 -17V17"
+            className="cli-model-etch-frame"
+          />
+          <path d="M-22 9L-12 3-3 7 8-7 20-13" strokeWidth="2.8" />
+          <circle className="cli-model-solid" cx="20" cy="-13" r="3.5" />
+        </>
+      )}
+      {chapter === 'adapter' && (
+        <>
+          <path
+            className="cli-model-inset"
+            d="M-26 -29H17L29 -17V25L23 31H-26Z"
+          />
+          <path d="M17 -29V-17H29M-18 20H21M-18 26H21" />
+          <path
+            d="M-10 -11H-18V11H-10M11 -11H19V11H11M-3 0 1 4 9 -5"
             strokeWidth="2.7"
           />
-          <path d="M-23 -11H-10M-23 3H-10" stroke="#f3b08c" strokeWidth="2.7" />
-          <rect
-            className="cli-scene-data-line"
-            x="-23"
-            y="15"
-            width="37"
-            height="2.5"
-            fill="#f3a67f"
-          />
-        </g>
-      </g>
-      {/* An actual front intake slot, a readable file-type label and a status LED. */}
-      <g transform="translate(56 172) matrix(1 .5 0 1 0 0)">
-        <rect width="53" height="12" fill="#1a1410" stroke="#b57856" />
-        <text
-          className="cli-input-file-label"
-          x="5"
-          y="9"
-          fill="#f6c1a3"
-          fontFamily="monospace"
-          fontSize="9"
-          fontWeight="bold"
-        >
-          {label}
-        </text>
-        <rect x="43" y="4" width="4" height="4" fill="#ed916b" />
-      </g>
-      <g
-        transform="translate(124 202) matrix(1 -.5 0 1 0 0)"
-        stroke="#bd815e"
-        strokeWidth="1.5"
-        opacity=".85"
-      >
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <path key={i} d={`M${3 + i * 7} 2v6`} />
-        ))}
-      </g>
+          <path d="M-17 -34V-29M-6 -34V-29M5 -34V-29M-17 31V36M-6 31V36M5 31V36" />
+        </>
+      )}
     </g>
   )
 }
 
-/** Original Soup vector geometry. The three connected stations respond to the guide's scroll position. */
+function ModelLayer({
+  chapter,
+  index,
+  phase,
+}: {
+  chapter: string
+  index: number
+  phase: LayerPhase
+}) {
+  return (
+    <g
+      className="cli-model-layer"
+      data-layer={chapter}
+      data-phase={phase}
+      transform={`translate(${centerX} ${layerY(index)})`}
+    >
+      <path className="cli-model-side-left" d="M-124 4-8 62V76L-124 18Z" />
+      <path className="cli-model-side-right" d="M8 62 124 4V18L8 76Z" />
+      <path className="cli-model-front" d="M-8 62H8V76H-8Z" />
+      <path
+        className="cli-model-face"
+        d="M-8-62H8L124-4V4L8 62H-8L-124 4V-4Z"
+      />
+      <path className="cli-model-rim" d="M-124 4-8 62H8L124 4" />
+      {phase !== 'pending' && (
+        <>
+          <path
+            className="cli-model-side-detail"
+            d="M-102 22-28 59M-102 28-28 65M28 59 102 22M28 65 102 28"
+          />
+          <LayerEtching chapter={chapter} />
+        </>
+      )}
+    </g>
+  )
+}
+
+function LayerLabel({
+  chapter,
+  index,
+  label,
+  phase,
+}: {
+  chapter: string
+  index: number
+  label: string
+  phase: LayerPhase
+}) {
+  const left = index % 2 === 0
+  const labelX = left ? 122 : 456
+  return (
+    <g
+      className="cli-model-label"
+      data-layer={chapter}
+      data-phase={phase}
+      transform={`translate(0 ${layerY(index)})`}
+    >
+      <path d={left ? 'M136 0H176' : 'M424 0H448'} />
+      <rect x={left ? 132 : 444} y="-3" width="6" height="6" />
+      <text
+        className="cli-model-label-index"
+        x={labelX}
+        y="-8"
+        textAnchor={left ? 'end' : 'start'}
+      >
+        {String(index + 1).padStart(2, '0')}
+      </text>
+      <text
+        className="cli-model-label-name"
+        x={labelX}
+        y="12"
+        textAnchor={left ? 'end' : 'start'}
+      >
+        {label}
+      </text>
+    </g>
+  )
+}
+
+/** A single exploded model assembly: completed plates, an illuminated current
+ * chapter, and wireframe plates for the remaining chapters. */
 export function CliJourneyScene({
   active,
   steps,
@@ -170,189 +245,96 @@ export function CliJourneyScene({
           {current} / {count}
         </span>
       </div>
-      <svg viewBox="0 0 600 315" className="cli-scene-svg" aria-hidden="true">
+      <svg viewBox="0 -14 600 394" className="cli-scene-svg" aria-hidden="true">
         <defs>
           <pattern
-            id="cli-scene-grid"
-            width="30"
-            height="30"
+            id="cli-model-grid"
+            width="32"
+            height="32"
             patternUnits="userSpaceOnUse"
             patternTransform="matrix(1 .5 -1 .5 0 0)"
           >
             <path
-              d="M30 0H0V30"
+              d="M32 0H0V32"
               fill="none"
               stroke="#8d6a55"
-              strokeOpacity=".18"
+              strokeOpacity=".13"
             />
           </pattern>
-          <radialGradient id="cli-scene-light">
-            <stop stopColor="#c0512d" stopOpacity=".35" />
-            <stop offset="1" stopColor="#c0512d" stopOpacity="0" />
+          <radialGradient id="cli-model-light">
+            <stop stopColor="#a9512f" stopOpacity=".32" />
+            <stop offset="1" stopColor="#a9512f" stopOpacity="0" />
           </radialGradient>
+          <linearGradient
+            id="cli-model-active-face"
+            x1="0"
+            y1="0"
+            x2="1"
+            y2="1"
+          >
+            <stop stopColor="#583725" />
+            <stop offset="1" stopColor="#2d2019" />
+          </linearGradient>
+          <linearGradient
+            id="cli-model-active-left"
+            x1="0"
+            y1="0"
+            x2="1"
+            y2="1"
+          >
+            <stop stopColor="#a55a35" />
+            <stop offset="1" stopColor="#683b28" />
+          </linearGradient>
+          <linearGradient
+            id="cli-model-active-right"
+            x1="0"
+            y1="0"
+            x2="1"
+            y2="1"
+          >
+            <stop stopColor="#6d3b27" />
+            <stop offset="1" stopColor="#40261b" />
+          </linearGradient>
         </defs>
+        <path d="M0 266H600V380H0Z" fill="url(#cli-model-grid)" />
         <ellipse
-          cx="300"
-          cy="180"
-          rx="280"
-          ry="140"
-          fill="url(#cli-scene-light)"
-        />
-        <path d="M0 100 600 100 600 315 0 315Z" fill="url(#cli-scene-grid)" />
-        <g className="cli-scene-station-glow" fill="url(#cli-scene-light)">
-          <ellipse
-            className="cli-glow-input"
-            cx="116"
-            cy="180"
-            rx="126"
-            ry="75"
-          />
-          <ellipse
-            className="cli-glow-compute"
-            cx="300"
-            cy="170"
-            rx="147"
-            ry="86"
-          />
-          <ellipse
-            className="cli-glow-output"
-            cx="485"
-            cy="180"
-            rx="126"
-            ry="75"
-          />
-        </g>
-        <path
-          d="M16 204 115 154 486 154 584 204 486 255 115 255Z"
-          fill="#211c18"
-          stroke="#80583f"
+          cx={centerX}
+          cy={layerY(active)}
+          rx="208"
+          ry="112"
+          fill="url(#cli-model-light)"
         />
         <path
-          d="M16 204 115 255 486 255 584 204V214L486 265H115L16 214Z"
-          fill="#2c2019"
-          stroke="#80583f"
+          d="M300 18V344M176 66V290M424 66V290"
+          className="cli-model-axis"
         />
-        <path
-          d="M115 206H486M115 225H486"
-          fill="none"
-          stroke="#6f4934"
-          strokeWidth="1.5"
-        />
-        <g className="cli-scene-module cli-scene-input">
-          <InputLoader
-            label={
-              step.id === 'install'
-                ? 'ENV'
-                : step.id === 'data'
-                  ? 'JSONL'
-                  : 'YAML'
-            }
-          />
-        </g>
-        <g className="cli-scene-module cli-scene-compute">
-          <Tile x={300} y={190} w={99} h={49} depth={15} />
-          <Tile x={300} y={169} w={90} h={45} depth={20} />
-          <Tile x={300} y={146} w={90} h={45} depth={20} />
-          <path
-            d="M300 114 364 146 300 178 236 146Z"
-            fill="#201915"
-            stroke="#a76b4c"
-          />
-          <path
-            d="M300 118 356 146 300 174 244 146Z"
-            fill="none"
-            stroke="#684634"
-            strokeDasharray="3 3"
-          />
-          <g transform="translate(230 166) matrix(1 .5 0 1 0 0)">
-            <rect width="59" height="12" fill="#171310" stroke="#9c5c40" />
-            {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-              <rect
-                key={i}
-                className="cli-scene-led"
-                x={5 + i * 6}
-                y="4"
-                width="3"
-                height="4"
-                fill={i % 3 ? '#c9714d' : '#f4a17d'}
-                style={{ animationDelay: `${i * 70}ms` }}
-              />
-            ))}
-          </g>
-          <g stroke="#966345" strokeWidth="2" opacity=".85">
-            {[0, 1, 2, 3, 4, 5].map((i) => (
-              <path key={i} d={`M${330 + i * 7} ${184 - i * 3.5}v8`} />
-            ))}
-          </g>
-          <IsoGlyph x={300} y={146} name="chip" scale={3.5} />
-        </g>
-        <g className="cli-scene-module cli-scene-output">
-          <Tile x={485} y={194} w={77} h={39} depth={10} />
-          <g className="cli-scene-stack">
-            <Tile x={485} y={180} w={70} h={35} depth={10} />
-            <Tile x={485} y={165} w={65} h={33} depth={10} />
-            <Tile x={485} y={150} w={59} h={30} depth={10} />
-            <path
-              d="M485 126 532 150 485 174 438 150Z"
-              fill="#251b16"
-              stroke="#a76b4c"
+        {steps.map((chapter, index) =>
+          index === active ? null : (
+            <ModelLayer
+              key={chapter.id}
+              chapter={chapter.id}
+              index={index}
+              phase={layerPhase(index, active)}
             />
-            <IsoGlyph x={485} y={150} name="layers" scale={3.2} />
-          </g>
-        </g>
-        <path d="M116 277H485" stroke="#76513e" strokeDasharray="2 5" />
-        <path className="cli-scene-trace cli-scene-trace-in" d="M116 277H300" />
-        <path
-          className="cli-scene-trace cli-scene-trace-out"
-          d="M300 277H485"
+          ),
+        )}
+        {/* Render the opaque current plate above the ghost outlines, so the
+            outlines never cut across its face or the chapter-specific detail. */}
+        <ModelLayer
+          key={step.id}
+          chapter={step.id}
+          index={active}
+          phase="active"
         />
-        <rect
-          className="cli-scene-packet"
-          x="112"
-          y="274"
-          width="8"
-          height="6"
-          fill="#ffb48d"
-        />
-        <g className="cli-scene-station-markers">
-          <rect
-            className="cli-mark-input"
-            x="112"
-            y="273"
-            width="8"
-            height="8"
+        {steps.map((chapter, index) => (
+          <LayerLabel
+            key={chapter.id}
+            chapter={chapter.id}
+            index={index}
+            phase={layerPhase(index, active)}
+            label={chapter.navLabel ?? chapter.title}
           />
-          <rect
-            className="cli-mark-compute"
-            x="296"
-            y="273"
-            width="8"
-            height="8"
-          />
-          <rect
-            className="cli-mark-output"
-            x="481"
-            y="273"
-            width="8"
-            height="8"
-          />
-        </g>
-        <g
-          fill="#b19a8a"
-          fontSize="12"
-          fontFamily="monospace"
-          textAnchor="middle"
-        >
-          <text className="cli-label-input" x="116" y="299">
-            INPUT
-          </text>
-          <text className="cli-label-compute" x="300" y="299">
-            TRAIN
-          </text>
-          <text className="cli-label-output" x="485" y="299">
-            OUTPUT
-          </text>
-        </g>
+        ))}
       </svg>
       <figcaption>
         <strong>{step.sceneLabel ?? step.title}</strong>

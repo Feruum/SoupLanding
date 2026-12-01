@@ -34,7 +34,14 @@ function Guide({
       const header =
         document.querySelector('.site-header')?.getBoundingClientRect()
           .bottom ?? 76
-      const anchor = Math.max(header + 30, innerHeight * 0.33)
+      // In the static (mobile/short-viewport) guide, use the scroll target
+      // below the header. A viewport-third anchor can skip short chapters.
+      const staticGuide = matchMedia(
+        '(max-width: 820px), (max-height: 560px)',
+      ).matches
+      const anchor = staticGuide
+        ? header + 30
+        : Math.max(header + 30, innerHeight * 0.33)
       setActive(
         activeJourneyStep(
           sections.map((section) => section.getBoundingClientRect().top),
