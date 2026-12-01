@@ -898,8 +898,6 @@
   font: inherit;
 }
 .footer-language-groups {
-  content-visibility: auto;
-  contain-intrinsic-block-size: auto 30rem;
   display: flex;
   flex-wrap: wrap;
   gap: 30px clamp(28px, 4vw, 60px);
@@ -938,6 +936,7 @@
 .footer-language-group a {
   display: inline-block;
   padding-block: 3px;
+  font-family: system-ui, sans-serif;
 }
 .footer-language-group a:is(:hover, [aria-current]) {
   color: var(--accent-light);

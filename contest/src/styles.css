@@ -926,6 +926,10 @@ pre {
   text-align: center;
   color: var(--muted);
 }
+/* Keep the footer below the viewport while a route loads its content. */
+main > .state-panel[role='status'] {
+  min-block-size: 100vh;
+}
 .state-panel h1,
 .state-panel h3 {
   color: var(--fg);
