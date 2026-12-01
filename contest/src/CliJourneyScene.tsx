@@ -52,6 +52,97 @@ function IsoGlyph({
   )
 }
 
+/** A low-profile document loader: the cards sit in a recessed intake bay,
+ * rather than a tall display on an anonymous pedestal. */
+function InputLoader({ label }: { label: string }) {
+  const sheet = 'M-31 -20H21L31 -10V20H-31Z'
+  return (
+    <g className="cli-input-loader" data-input-model="file-tray">
+      <Tile x={116} y={190} w={82} h={41} />
+      <Tile x={116} y={169} w={66} h={33} depth={17} />
+      {/* Recessed intake surface and its raised retaining rim. */}
+      <path
+        d="M116 141 170 168 116 195 62 168Z"
+        fill="#1e1713"
+        stroke="#a97153"
+      />
+      <path
+        d="M116 145 161 168 116 190 71 168Z"
+        fill="#2b2019"
+        stroke="#624332"
+      />
+      <path
+        d="M62 168 116 195 170 168"
+        fill="none"
+        stroke="#e7a583"
+        strokeWidth="1.5"
+      />
+      {/* A shallow stack of clipped-corner data cards, in the same projection as the chip. */}
+      <g className="cli-scene-paper">
+        <g transform="translate(105 158) matrix(1 .5 -1 .5 0 0)">
+          <path d={sheet} fill="#4e3326" stroke="#a77458" strokeWidth="1.5" />
+          <path
+            d="M-23 -10H17M-23 -3H10M-23 4H21M-23 11H4"
+            fill="none"
+            stroke="#9f7056"
+            strokeWidth="2.5"
+          />
+        </g>
+        <g transform="translate(119 151) matrix(1 .5 -1 .5 0 0)">
+          <path d={sheet} fill="#3b2a21" stroke="#c78b6b" strokeWidth="1.5" />
+          <path
+            d="M21 -20V-10H31"
+            fill="#805238"
+            stroke="#d49a76"
+            strokeWidth="1.2"
+          />
+          <path
+            d="M-23 -11H11M-23 -4H22M-23 3H14M-16 10H22"
+            fill="none"
+            stroke="#d59b7b"
+            strokeWidth="2.7"
+          />
+          <path d="M-23 -11H-10M-23 3H-10" stroke="#f3b08c" strokeWidth="2.7" />
+          <rect
+            className="cli-scene-data-line"
+            x="-23"
+            y="15"
+            width="37"
+            height="2.5"
+            fill="#f3a67f"
+          />
+        </g>
+      </g>
+      {/* An actual front intake slot, a readable file-type label and a status LED. */}
+      <g transform="translate(56 172) matrix(1 .5 0 1 0 0)">
+        <rect width="53" height="12" fill="#1a1410" stroke="#b57856" />
+        <text
+          className="cli-input-file-label"
+          x="5"
+          y="9"
+          fill="#f6c1a3"
+          fontFamily="monospace"
+          fontSize="9"
+          fontWeight="bold"
+        >
+          {label}
+        </text>
+        <rect x="43" y="4" width="4" height="4" fill="#ed916b" />
+      </g>
+      <g
+        transform="translate(124 202) matrix(1 -.5 0 1 0 0)"
+        stroke="#bd815e"
+        strokeWidth="1.5"
+        opacity=".85"
+      >
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <path key={i} d={`M${3 + i * 7} 2v6`} />
+        ))}
+      </g>
+    </g>
+  )
+}
+
 /** Original Soup vector geometry. The three connected stations respond to the guide's scroll position. */
 export function CliJourneyScene({
   active,
@@ -148,55 +239,15 @@ export function CliJourneyScene({
           strokeWidth="1.5"
         />
         <g className="cli-scene-module cli-scene-input">
-          <Tile x={116} y={190} w={82} h={41} />
-          <Tile x={116} y={179} w={65} h={32} depth={10} />
-          <g
-            className="cli-scene-paper"
-            transform="translate(83 62) matrix(1 .5 0 1 0 0)"
-          >
-            <path d="M0 0H68L72 3V94L68 91V0" fill="#77503c" />
-            <rect width="68" height="91" fill="#37241b" stroke="#be7554" />
-            <rect
-              x="6"
-              y="6"
-              width="56"
-              height="79"
-              fill="#201914"
-              stroke="#634a3a"
-            />
-            <text
-              x="12"
-              y="19"
-              fill="#f6c1a3"
-              fontFamily="monospace"
-              fontSize="10"
-              fontWeight="bold"
-            >
-              {step.id === 'install'
+          <InputLoader
+            label={
+              step.id === 'install'
                 ? 'ENV'
                 : step.id === 'data'
                   ? 'JSONL'
-                  : 'YAML'}
-            </text>
-            <path
-              d="M13 26H52M13 34H43M19 42H52M19 50H39M13 59H48M13 67H32"
-              stroke="#c58d70"
-              strokeWidth="3"
-            />
-            <path
-              d="M13 26H25M19 42H30M13 59H28"
-              stroke="#ed916b"
-              strokeWidth="3"
-            />
-            <rect
-              className="cli-scene-data-line"
-              x="13"
-              y="74"
-              width="39"
-              height="3"
-              fill="#ed916b"
-            />
-          </g>
+                  : 'YAML'
+            }
+          />
         </g>
         <g className="cli-scene-module cli-scene-compute">
           <Tile x={300} y={190} w={99} h={49} depth={15} />

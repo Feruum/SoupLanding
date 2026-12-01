@@ -1556,6 +1556,41 @@ try {
       await until(`document.querySelector('.cli-scene').dataset.step === '0'`)
       await checkPage(`CLI journey guide ${theme} ${width}`)
       await screenshot(`cli-guide-${theme}-${width}`)
+      assert.equal(
+        await evaluate(
+          `document.querySelector('.cli-input-loader[data-input-model="file-tray"] .cli-input-file-label')?.textContent`,
+        ),
+        'ENV',
+        'Install uses a compact file loader',
+      )
+      await evaluate(
+        `document.querySelectorAll('.cli-step-nav button')[1].click();true`,
+      )
+      await until(
+        `document.querySelector('.cli-scene').dataset.chapter === 'configure'`,
+      )
+      assert.equal(
+        await evaluate(
+          `document.querySelector('.cli-input-file-label')?.textContent`,
+        ),
+        'YAML',
+        'Configuration card is visible on the horizontal loader',
+      )
+      if (width > 820) await screenshot(`cli-configure-${theme}-${width}`)
+      await evaluate(
+        `document.querySelectorAll('.cli-step-nav button')[2].click();true`,
+      )
+      await until(
+        `document.querySelector('.cli-scene').dataset.chapter === 'data'`,
+      )
+      assert.equal(
+        await evaluate(
+          `document.querySelector('.cli-input-file-label')?.textContent`,
+        ),
+        'JSONL',
+        'Dataset card uses the same loader identity',
+      )
+
       await evaluate(
         `document.querySelectorAll('.cli-step-nav button')[3].click();true`,
       )
