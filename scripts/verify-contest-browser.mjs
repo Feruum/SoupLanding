@@ -2350,10 +2350,11 @@ try {
             bounds('.hero-actions').top - install.bottom,
           ];
         })()`)
-        const minimumGaps = width >= 768 ? [36, 25, 19] : [28, 24, 20]
+        const minimumGap = width >= 1600 ? 56 : width >= 768 ? 44 : 36
         assert.ok(
-          heroGaps.every((gap, index) => gap >= minimumGaps[index]),
-          `Hero elements have room at ${width}px, measured gaps: ${heroGaps.join(', ')}`,
+          Math.min(...heroGaps) >= minimumGap &&
+            Math.max(...heroGaps) - Math.min(...heroGaps) <= 1,
+          `Hero gaps should be large and even at ${width}px, measured: ${heroGaps.join(', ')}`,
         )
         assert.ok(
           await evaluate(
