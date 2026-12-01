@@ -104,92 +104,143 @@
   color: #f5c2a7;
   font-size: 11px;
 }
-/* One modular core, built from a base, two panels, a die and a docked adapter. */
-.cli-core-part {
-  --core-face: #342a24;
-  --core-left: #392a23;
-  --core-right: #241c18;
-  --core-edge: #946c53;
-  --core-rim: #a38270;
-  color: #a98c78;
+/* A single neural graph with chapter-specific active layers and signal paths. */
+.cli-neural-grid-dot {
+  fill: #dead92;
+  opacity: 0.18;
 }
-.cli-core-part > path,
-.cli-core-part > g > path {
-  stroke: var(--core-edge);
-  stroke-width: 1;
-  stroke-linejoin: round;
-}
-.cli-core-face {
-  fill: var(--core-face);
-}
-.cli-core-left {
-  fill: var(--core-left);
-}
-.cli-core-right {
-  fill: var(--core-right);
-}
-.cli-core-part .cli-core-rim {
+.cli-neural-frame,
+.cli-neural-axis {
   fill: none;
-  stroke: var(--core-rim);
-  stroke-width: 1.6;
+  stroke: #b78e75;
 }
-.cli-core-detail {
+.cli-neural-frame {
+  opacity: 0.44;
+}
+.cli-neural-axis {
+  opacity: 0.24;
+  stroke-dasharray: 2 5;
+}
+.cli-neural-edge {
+  fill: none;
+  stroke: #c49172;
+  stroke-width: 0.8;
+  opacity: 0.23;
+}
+.cli-neural-edge[data-phase='active'] {
+  opacity: 0.41;
+}
+.cli-neural-edge[data-phase='pending'] {
+  opacity: 0.17;
+}
+.cli-neural-layer {
+  color: #bc9279;
+  --node-surface: #2c211a;
+}
+.cli-neural-layer[data-phase='pending'] {
+  color: #9a7a69;
+  --node-surface: #211a16;
+  opacity: 0.76;
+}
+.cli-neural-layer[data-phase='active'] {
+  color: #ffc29b;
+  --node-surface: #683d28;
+}
+.cli-neural-node-shell {
+  fill: var(--node-surface);
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+.cli-neural-node-detail {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.25;
+  opacity: 0.52;
 }
-.cli-core-inset {
-  fill: #1c1613;
-  fill-opacity: 0.8;
-}
-.cli-core-bay {
-  fill: #1d1714;
-}
-.cli-core-die {
-  fill: #432c20;
-}
-.cli-core-solid {
+.cli-neural-node-center {
   fill: currentColor;
-  stroke: none;
 }
-.cli-core-part[data-phase='complete'] {
-  --core-edge: #775744;
-  --core-rim: #a18067;
-  color: #987963;
+.cli-neural-layer[data-phase='pending'] .cli-neural-node-center {
+  opacity: 0.5;
 }
-.cli-core-part[data-phase='pending'] {
-  --core-face: none;
-  --core-left: none;
-  --core-right: none;
-  --core-edge: #9f7963;
-  --core-rim: #9f7963;
+.cli-neural-weight {
+  fill: none;
+  stroke: currentColor;
+  opacity: 0.64;
+}
+.cli-neural-port,
+.cli-neural-adapter {
+  color: #a9836c;
+}
+.cli-scene:is([data-network-mode='install'], [data-network-mode='data'])
+  .cli-neural-port,
+.cli-neural-adapter {
+  color: #f4af88;
+}
+.cli-neural-port > g > path,
+.cli-neural-adapter > path {
+  fill: none;
+  stroke: currentColor;
+}
+.cli-neural-port rect {
+  fill: currentColor;
+}
+.cli-neural-adapter > path:not([class]) {
   opacity: 0.45;
 }
-.cli-core-part[data-phase='pending'] > path,
-.cli-core-part[data-phase='pending'] > g > path {
+.cli-neural-adapter .cli-neural-adapter-shell {
+  fill: #633a26;
+}
+.cli-neural-adapter-mark {
+  stroke-width: 1.6;
+}
+.cli-neural-route {
+  color: #ffb38a;
+}
+.cli-neural-route[data-direction='backward'] {
+  color: #d6b5ed;
+}
+.cli-neural-route > path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.45;
+  opacity: 0.54;
+}
+.cli-neural-route[data-direction='backward'] > path {
   stroke-dasharray: 3 5;
 }
-.cli-core-part[data-phase='pending'] .cli-core-detail {
-  visibility: hidden;
+.cli-neural-signal {
+  fill: currentColor;
+  opacity: 0;
+  offset-rotate: 0deg;
 }
-.cli-core-part[data-phase='active'] {
-  --core-face: url(#cli-core-top);
-  --core-left: url(#cli-core-left);
-  --core-right: url(#cli-core-right);
-  --core-edge: #e19a70;
-  --core-rim: #ffc19c;
-  color: #ffc39e;
+.cli-neural-labels {
+  fill: #d5b19d;
+  font: 15px var(--font-mono);
+  letter-spacing: 0.025em;
 }
-.cli-core-part[data-phase='active'] .cli-core-die {
-  fill: #6d3f29;
+@media (prefers-reduced-motion: no-preference) {
+  .cli-neural-canvas[data-moving] .cli-neural-signal {
+    animation: cli-neural-forward 2.7s linear var(--signal-delay) 1 both;
+  }
+  .cli-neural-canvas[data-moving]
+    [data-direction='backward']
+    .cli-neural-signal {
+    animation-duration: 2.3s;
+  }
 }
-.cli-scene[data-chapter='adapter'] .cli-core-part[data-phase='complete'] {
-  --core-face: #402b20;
-  --core-left: #503323;
-  --core-right: #2d211a;
-  --core-edge: #ac795b;
-  --core-rim: #c28e70;
-  color: #c3a18a;
+@keyframes cli-neural-forward {
+  0% {
+    opacity: 0;
+    offset-distance: 0%;
+  }
+  7%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    offset-distance: 100%;
+  }
 }
 .cli-step-nav {
   display: grid;
@@ -243,8 +294,7 @@
   border-bottom: 0;
 }
 @media (min-width: 821px) and (min-height: 561px) {
-  /* Keep the last illuminated plate inside the viewport before the sticky
-     illustration leaves the guide. */
+  /* Keep the final network stage visible before the sticky figure leaves. */
   .cli-guide-step:last-child {
     min-height: min(600px, 72svh);
   }

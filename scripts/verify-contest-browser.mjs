@@ -1557,28 +1557,49 @@ try {
       'adapter',
     ]
     async function assertModelLayer(active) {
+      const expected = [
+        ['active', 'pending', 'pending', 'pending', 'pending'],
+        ['complete', 'active', 'pending', 'pending', 'pending'],
+        ['active', 'active', 'complete', 'pending', 'pending'],
+        ['complete', 'active', 'active', 'active', 'complete'],
+        ['complete', 'complete', 'complete', 'complete', 'active'],
+        ['complete', 'complete', 'complete', 'complete', 'active'],
+      ]
+      assert.equal(
+        await evaluate(`document.querySelector('.cli-scene').dataset.scene`),
+        'neural-network',
+        'Quickstart uses a neural graph rather than a hardware core',
+      )
+      assert.equal(
+        await evaluate(`document.querySelectorAll('.cli-neural-node').length`),
+        28,
+      )
+      assert.equal(
+        await evaluate(`document.querySelectorAll('.cli-neural-edge').length`),
+        144,
+      )
       assert.deepEqual(
         await evaluate(
-          `Array.from(document.querySelectorAll('.cli-core-part')).map(layer => [layer.dataset.chapter, layer.dataset.phase]).sort((a, b) => a[0].localeCompare(b[0]))`,
+          `Array.from(document.querySelectorAll('.cli-neural-layer')).map(layer => layer.dataset.phase)`,
         ),
-        chapters
-          .map((chapter, index) => [
-            chapter,
-            index === active
-              ? 'active'
-              : index < active
-                ? 'complete'
-                : 'pending',
-          ])
-          .sort((a, b) => a[0].localeCompare(b[0])),
-        'The six integrated core components track the current Quickstart chapter',
+        expected[active],
+        'Neural layers respond to the current Quickstart chapter',
       )
       assert.equal(
         await evaluate(
-          `document.querySelector('.cli-core-part[data-phase="active"]')?.dataset.chapter`,
+          `document.querySelector('.cli-scene').dataset.networkMode`,
         ),
         chapters[active],
-        'The highlighted core component matches the active chapter',
+      )
+      assert.ok(
+        await evaluate(
+          `document.querySelectorAll('.cli-neural-signal').length > 0`,
+        ),
+      )
+      assert.ok(
+        await evaluate(
+          `document.querySelectorAll('.cli-core-part').length === 0`,
+        ),
       )
     }
     for (const [theme, width, height] of [
@@ -1633,6 +1654,54 @@ try {
         `document.querySelector('.cli-scene').dataset.station === 'compute' && document.querySelector('.cli-guide-step[data-active="true"]').id === 'cli-step-train'`,
       )
       await assertModelLayer(3)
+      if (width === 1440) {
+        const signal = "document.querySelector('.cli-neural-signal')"
+        const network = "document.querySelector('.cli-neural-canvas')"
+        await command('Emulation.setEmulatedMedia', {
+          features: [
+            { name: 'prefers-reduced-motion', value: 'no-preference' },
+          ],
+        })
+        await until(`${signal}.getAnimations()[0]?.playState === 'running'`)
+        assert.equal(
+          await evaluate(
+            `document.querySelectorAll('.cli-neural-route[data-direction="backward"]').length`,
+          ),
+          1,
+        )
+        const packetError = await evaluate(`(() => {
+          const signal = ${signal};
+          const animation = signal.getAnimations()[0];
+          const path = signal.parentElement.querySelector('path');
+          animation.pause();
+          animation.currentTime = 1350;
+          const target = path.getPointAtLength(path.getTotalLength()/2).matrixTransform(path.getScreenCTM());
+          const box = signal.getBoundingClientRect();
+          return Math.hypot(target.x - box.left - box.width/2, target.y - box.top - box.height/2);
+        })()`)
+        assert.ok(
+          packetError < 3,
+          `Training packet follows its connection, distance ${packetError}`,
+        )
+        await screenshot('cli-neural-signal-dark-1440')
+        await evaluate('window.scrollTo({top:0,behavior:"instant"});true')
+        await until(`!${network}.hasAttribute('data-moving')`)
+        assert.equal(
+          await evaluate(`${network}.getAnimations({subtree:true}).length`),
+          0,
+        )
+        await command('Emulation.setEmulatedMedia', {
+          features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+        })
+        await scroll('#cli-step-train')
+        await until(
+          `document.querySelector('.cli-scene').dataset.networkMode === 'train'`,
+        )
+        assert.equal(
+          await evaluate(`${network}.getAnimations({subtree:true}).length`),
+          0,
+        )
+      }
       assert.equal(
         await evaluate(
           `document.querySelector('.cli-step-nav button[aria-current="step"]').textContent`,
