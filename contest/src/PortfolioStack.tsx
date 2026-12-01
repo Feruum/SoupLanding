@@ -15,10 +15,12 @@ export function PortfolioStack({
   projects,
   companyName,
   home,
+  asProjectIndex = false,
 }: {
   projects: Project[]
   companyName: string
   home?: HomeShowcaseData
+  asProjectIndex?: boolean
 }) {
   const layers = portfolioProjects(projects)
   const roles = new Map(
@@ -30,6 +32,7 @@ export function PortfolioStack({
   const [selection, setSelection] = useState<string>()
   const active = layers.find((p) => p.id === selection) ?? layers[0]
   const id = useId()
+  const headingId = asProjectIndex ? 'projects-title' : `${id}-title`
   const controls = useRef(new Map<string, HTMLButtonElement>())
   const { copy, tr } = useLocale()
   if (!active) return null
@@ -59,13 +62,21 @@ export function PortfolioStack({
     select(visualOrder[next], true)
   }
   return (
-    <section className="portfolio-section wrap" aria-labelledby={`${id}-title`}>
+    <section
+      className="portfolio-section wrap"
+      id={asProjectIndex ? 'projects' : undefined}
+      aria-labelledby={headingId}
+    >
       <header className="portfolio-heading">
         <div>
           <p className="eyebrow" dir="auto">
             {copy.navEcosystem}
           </p>
-          <h2 id={`${id}-title`} dir="auto">
+          <h2
+            id={headingId}
+            tabIndex={asProjectIndex ? -1 : undefined}
+            dir="auto"
+          >
             {copy.portfolioTitle.replace('{company}', () => companyName)}
             <span className="heading-dot">.</span>
           </h2>

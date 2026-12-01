@@ -44,7 +44,7 @@ import FooterWorldPreview from './FooterWorldPreview'
 import { ProductMark } from './ProductMark'
 import { PortfolioStack } from './PortfolioStack'
 import { HomeEvidence } from './HomeEvidence'
-import { homeResources } from './home-story'
+import { homeResources, portfolioIsProjectIndex } from './home-story'
 import { projectTone } from './product-hero'
 import { docsHref, accessibleDocs } from './docs-routing'
 import { DocumentationScope, ProjectLinkScope } from './docs-context'
@@ -1321,16 +1321,12 @@ function Home({
 }) {
   const root = useRef<HTMLDivElement>(null)
   useScrollMotion(root, showcaseMotion, location.hash === '#/')
-  return (
-    <div ref={root} className="home-page">
-      <Hero company={site.company} projects={site.projects} />
-      <ProjectCatalogue projects={site.projects} />
-      <PortfolioStack
-        projects={site.projects}
-        companyName={site.company.name}
-        home={site.showcase?.home}
-      />
-      <HomeEvidence projects={site.projects} />
+  const portfolioIndex = portfolioIsProjectIndex(
+    site.projects,
+    site.showcase?.home,
+  )
+  const metrics = (
+    <>
       <EcosystemDashboard
         projects={site.projects}
         snapshot={site.showcase?.popularity}
@@ -1339,6 +1335,20 @@ function Home({
         projects={site.projects}
         snapshot={site.showcase?.popularity}
       />
+    </>
+  )
+  return (
+    <div ref={root} className="home-page">
+      <Hero company={site.company} projects={site.projects} />
+      {portfolioIndex ? metrics : <ProjectCatalogue projects={site.projects} />}
+      <PortfolioStack
+        projects={site.projects}
+        companyName={site.company.name}
+        home={site.showcase?.home}
+        asProjectIndex={portfolioIndex}
+      />
+      <HomeEvidence projects={site.projects} />
+      {!portfolioIndex && metrics}
       {story && site.showcase?.home && (
         <LazySectionBoundary label="quickstart">
           <story.HomePlatform site={site} />

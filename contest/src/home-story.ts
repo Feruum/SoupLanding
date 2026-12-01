@@ -31,6 +31,22 @@ export function portfolioProjects(projects: readonly Project[]): Project[] {
   return projects.length >= 2 && projects.length <= 4 ? [...projects] : []
 }
 
+/** A configured small portfolio is a complete project index only when every
+ * supplied record has an explicit module. Generic and strict input still has
+ * the full, unabridged catalogue. */
+export function portfolioIsProjectIndex(
+  projects: readonly Project[],
+  config?: HomeShowcaseData,
+): boolean {
+  const layers = portfolioProjects(projects)
+  const moduleIds = new Set(
+    homeModules(projects, config).map((module) => module.project.id),
+  )
+  return (
+    layers.length > 0 && layers.every((project) => moduleIds.has(project.id))
+  )
+}
+
 export function homeResources(
   projects: readonly Project[],
   scope?: ReadonlySet<string>,

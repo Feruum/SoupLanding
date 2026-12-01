@@ -767,13 +767,13 @@ try {
     await rect(360, 800)
     await command('Page.navigate', { url: base })
     await until(
-      `!!document.querySelector('.hero-headline') && !!document.querySelector('#projects [data-project-id]')`,
+      `!!document.querySelector('.hero-headline') && !!document.querySelector('#projects .portfolio-tabs [role=tab]')`,
     )
     assert.ok(
       await evaluate(
         `!document.querySelector('.site-footer') && !document.querySelector('.platform-section')`,
       ),
-      'Hero and catalogue render before optional below-the-fold code; footer cannot move after activation',
+      'Hero and project index render before optional below-the-fold code; footer cannot move after activation',
     )
     releaseStory()
     await until(
@@ -1084,19 +1084,22 @@ try {
     await rect(390, 844)
     await open('#/projects')
     await until(
-      `scrollY>0 && document.querySelectorAll('#projects [data-project-id]').length === ${real.projects.length}`,
+      `scrollY>0 && document.querySelectorAll('#projects .portfolio-tabs [role=tab]').length === ${real.projects.length}`,
     )
     assert.ok(
       await evaluate(
-        `(() => { const cards=[...document.querySelectorAll('#projects [data-project-id]')]; return cards.every((card,i) => i===0 || card.getBoundingClientRect().top >= cards[i-1].getBoundingClientRect().bottom-1) && !document.querySelector('.project-index') })()`,
+        `!!document.querySelector('#projects.portfolio-section') && !document.querySelector('.catalogue') && document.activeElement.id === 'projects-title'`,
       ),
-      'Compact mobile cards are all visible in reading order without a sticky index',
+      'Mobile projects entry opens the complete product stack and focuses its heading',
     )
     await evaluate(
-      `document.querySelector('#projects [data-project-id]:last-child h3 a').focus();true`,
+      `document.querySelector('#projects .portfolio-tabs [role=tab]:last-child').click();true`,
     )
-    await until(`document.activeElement?.closest('[data-project-id]') !== null`)
-    await screenshot('catalogue-last-390')
+    await evaluate(
+      `document.querySelector('#projects .portfolio-panel:not([hidden]) .portfolio-link').focus();true`,
+    )
+    await until(`document.activeElement?.classList.contains('portfolio-link')`)
+    await screenshot('projects-last-390')
     await evaluate(`document.activeElement.click();true`)
     await until(`!!document.querySelector('.product-page')`)
     await open('#/projects')
@@ -1183,9 +1186,17 @@ try {
     await until(`!!document.querySelector('.docs-intro')`)
     assert.ok(
       await evaluate(
-        `document.querySelector('.docs-intro-actions a[href="#/docs/getting-started"]').textContent.toLowerCase().includes('archived') && !!document.querySelector('.docs-intro-actions a[href^="https://trysoup.dev/docs/"]')`,
+        `document.querySelector('.docs-intro-actions a[href="#/docs/getting-started"]').textContent.toLowerCase().includes('archived') && !!document.querySelector('.docs-intro-actions a[href="#/docs/soup-zero-guide"]')`,
       ),
-      'Archive and original link distinguished before navigation',
+      'Archive and desktop guide are distinguished before navigation',
+    )
+    await open('#/docs/getting-started')
+    await until(`!!document.querySelector('.docs-article h1')`)
+    assert.ok(
+      await evaluate(
+        `!!document.querySelector('.docs-article .docs-article-date a[href^="https://trysoup.dev/docs/"]')`,
+      ),
+      'The archived article retains the original source link',
     )
     await open('#/')
     await until(`!!document.querySelector('.resource-dots button')`)
@@ -1345,7 +1356,7 @@ try {
     const findings = []
     const routes = [
       ['home', '#/', '.hero-headline'],
-      ['catalogue', '#/projects', '.catalogue'],
+      ['projects', '#/projects', '#projects'],
       ...real.projects.map((p) => [
         p.id,
         `#/projects/${p.id}`,
@@ -1812,9 +1823,20 @@ try {
         await until(`!!document.querySelector('.portfolio-section')`)
         assert.ok(
           await evaluate(
-            `document.querySelector('.catalogue').nextElementSibling?.classList.contains('portfolio-section') && [...document.querySelectorAll('.catalogue .project-card .card-summary')].every(summary => summary.textContent.trim().length <= 112) && !document.querySelector('.catalogue .project-card .audience')`,
+            `document.querySelector('.classic-hero').nextElementSibling?.id === 'ecosystem' && !document.querySelector('.catalogue') && document.querySelector('#projects')?.classList.contains('portfolio-section')`,
           ),
-          'The concise catalogue is immediately followed by the product stack',
+          'Public activity directly follows the hero; the stack replaces duplicate cards',
+        )
+        await evaluate(
+          `document.querySelector('.hero-actions .primary').click();true`,
+        )
+        await until(
+          `location.hash === '#/projects' && document.activeElement.id === 'projects-title'`,
+        )
+        assert.equal(
+          await evaluate(`document.querySelectorAll('#projects').length`),
+          1,
+          'The unchanged Hero action reaches the stack project index',
         )
 
         await evaluate(
@@ -2017,25 +2039,25 @@ try {
       `document.documentElement.lang==='en' && document.querySelector('.header-language select').value==='en'`,
     )
     await rect(390, 844)
-    for (const [language, localizedSummary, localizedTitle] of [
-      ['zh-CN', '在 GPU 或 Mac 上微调开放模型', '训练你的第一个模型'],
-      ['ar', 'اضبط النماذج المفتوحة', 'درّب نموذجك الأول'],
-      ['kk', 'Ашық модельдерді GPU', 'Алғашқы моделіңізді үйретіңіз'],
+    for (const [language, localizedRole, localizedTitle] of [
+      ['zh-CN', '训练、检查与运行', '训练你的第一个模型'],
+      ['ar', 'درّب واختبر وشغّل', 'درّب نموذجك الأول'],
+      ['kk', 'Үйрету, тексеру және іске қосу', 'Алғашқы моделіңізді үйретіңіз'],
     ]) {
       await command('Page.navigate', {
         url: base + '?lang=' + language + '#/projects',
       })
       await until(
-        `document.documentElement.lang === '${language}' && !!document.querySelector('.card-summary')`,
+        `document.documentElement.lang === '${language}' && !!document.querySelector('#projects .portfolio-panel:not([hidden]) .portfolio-tagline')`,
       )
       assert.ok(
         await evaluate(
-          `document.querySelector('#showcase-soup-cli .card-summary').textContent.includes(${JSON.stringify(localizedSummary)})`,
+          `document.querySelector('#projects .portfolio-panel:not([hidden]) .portfolio-tagline').textContent.includes(${JSON.stringify(localizedRole)})`,
         ),
         'Marketing content is actually translated',
       )
-      await checkPage(`Translated catalogue ${language}`)
-      await screenshot(`catalogue-${language}-390`)
+      await checkPage(`Translated project index ${language}`)
+      await screenshot(`projects-${language}-390`)
       await evaluate(`location.hash='#/projects/soup-cli';true`)
       await until(`!!document.querySelector('#cli-guide-heading')`)
       assert.ok(
@@ -2088,9 +2110,9 @@ try {
         await screenshot(`story-hero-${theme}-${width}`)
         assert.ok(
           await evaluate(
-            `document.querySelector('.classic-hero.original-hero')?.nextElementSibling?.classList.contains('catalogue') && !!document.querySelector('.portfolio-section') && !document.querySelector('.workflow-stage')`,
+            `document.querySelector('.classic-hero.original-hero')?.nextElementSibling?.id === 'ecosystem' && !!document.querySelector('#projects.portfolio-section') && !document.querySelector('.workflow-stage, .catalogue')`,
           ),
-          'Company hero immediately precedes catalogue; portfolio replaces old workflow',
+          'Public metrics immediately follow the hero; the portfolio replaces the redundant catalogue',
         )
         assert.ok(
           await evaluate(
@@ -2099,9 +2121,9 @@ try {
           'Original large product wordmark restored',
         )
         for (const section of [
-          '.catalogue',
-          '.home-evidence',
+          '.ecosystem-dashboard',
           '.portfolio-section',
+          '.home-evidence',
           '.platform-section',
           '.resources-section',
         ]) {
@@ -2905,7 +2927,7 @@ try {
         await until(`!document.querySelector('.mega-menu')`)
       }
       await evaluate(`location.hash='#/projects';true`)
-      await until(`!!document.querySelector('.catalogue') && scrollY > 0`)
+      await until(`!!document.querySelector('#projects') && scrollY > 0`)
       await checkPage(`catalogue ${width}`)
       await screenshot(`frame-catalogue-${width}`)
       await evaluate(`location.hash='#/about';true`)
@@ -3303,7 +3325,7 @@ try {
         if (fixture === real) {
           assert.equal(
             await evaluate(
-              `new Set([...document.querySelectorAll('.showcase-project')].map(el=>getComputedStyle(el).getPropertyValue('--project-accent'))).size`,
+              `new Set([...document.querySelectorAll('.portfolio-tabs [role=tab]')].map(el=>getComputedStyle(el).getPropertyValue('--project-accent'))).size`,
             ),
             4,
             'Each product must have its own accent',
@@ -3312,7 +3334,9 @@ try {
           checkTransfer(`Home ${width}, reduced motion`)
         }
         await until(
-          `document.querySelectorAll('[data-project-id]').length === ${fixture.projects.length}`,
+          fixture === real
+            ? `document.querySelectorAll('#projects .portfolio-tabs [role=tab]').length === ${fixture.projects.length}`
+            : `document.querySelectorAll('[data-project-id]').length === ${fixture.projects.length}`,
         )
         await contains(fixture.company.name, name)
         if (fixture === real) {
@@ -3338,9 +3362,9 @@ try {
           )
           assert.ok(
             await evaluate(
-              `document.querySelector('.classic-hero')?.nextElementSibling?.id==='projects'`,
+              `document.querySelector('.classic-hero')?.nextElementSibling?.id==='ecosystem' && !document.querySelector('.catalogue') && document.querySelector('#projects')?.classList.contains('portfolio-section')`,
             ),
-            'Catalogue immediately follows hero',
+            'Public metrics immediately follow hero and the stack is the project index',
           )
         } else if (fixture.company.tagline) {
           assert.ok(
@@ -3560,7 +3584,7 @@ try {
           if (width === 1285) {
             for (const project of fixture.projects) {
               await evaluate(
-                `document.getElementById('showcase-${project.id}').scrollIntoView({block:'start'}); true`,
+                `document.querySelector('#projects [role=tab][aria-controls$="-panel-${project.id}"]').click(); document.getElementById('projects').scrollIntoView({block:'start'}); true`,
               )
               await screenshot(`preview-${project.id}-1285`)
             }
@@ -4180,12 +4204,12 @@ try {
     )
     await evaluate(`location.hash = '#/projects'; true`)
     await until(
-      `document.querySelectorAll('[data-project-id]').length === ${real.projects.length}`,
+      `document.querySelectorAll('#projects .portfolio-tabs [role=tab]').length === ${real.projects.length}`,
     )
     await checkPage('Unfiltered project catalogue')
     assert.equal(
       await evaluate(
-        `document.querySelectorAll('#projects [data-project-id] h3 a').length`,
+        `document.querySelectorAll('#projects .portfolio-tabs [role=tab]').length`,
       ),
       real.projects.length,
     )

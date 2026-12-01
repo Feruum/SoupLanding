@@ -2,7 +2,12 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { parseExpandedSite as parseSite } from './showcase-model.ts'
-import { homeModules, homeResources, platformExamples } from './home-story.ts'
+import {
+  homeModules,
+  homeResources,
+  platformExamples,
+  portfolioIsProjectIndex,
+} from './home-story.ts'
 
 const site = parseSite(
   JSON.parse(
@@ -69,4 +74,20 @@ test('local workbench shows the supplied installation and documented config and 
   assert.ok(examples[1].code.includes('train: ./data/train.jsonl'))
   assert.ok(examples[2].code.includes('soup doctor --config soup.yaml'))
   assert.ok(examples[2].code.includes('soup train --config soup.yaml'))
+})
+
+test('the stack replaces the card index only when explicit modules cover every small-catalogue record', () => {
+  assert.equal(portfolioIsProjectIndex(site.projects, extra.home), true)
+  assert.equal(portfolioIsProjectIndex(site.projects), false)
+  assert.equal(
+    portfolioIsProjectIndex(site.projects, {
+      ...extra.home,
+      modules: extra.home.modules.slice(0, 3),
+    }),
+    false,
+  )
+  assert.equal(
+    portfolioIsProjectIndex(site.projects.slice(0, 1), extra.home),
+    false,
+  )
 })
