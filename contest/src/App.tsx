@@ -763,9 +763,11 @@ function Footer({
 function Hero({
   company,
   projects,
+  compact = false,
 }: {
   company: Company
   projects: Project[]
+  compact?: boolean
 }) {
   const { copy } = useLocale()
   const introPhase = useIntro()
@@ -832,7 +834,7 @@ function Hero({
         <h1 className="hero-headline" data-hero-quiet lang="" dir="auto">
           {company.tagline ?? company.name}
         </h1>
-        {lead && (
+        {!compact && lead && (
           <p className="classic-hero-lead" data-hero-quiet lang="" dir="auto">
             {lead}
           </p>
@@ -1339,7 +1341,11 @@ function Home({
   )
   return (
     <div ref={root} className="home-page">
-      <Hero company={site.company} projects={site.projects} />
+      <Hero
+        company={site.company}
+        projects={site.projects}
+        compact={portfolioIndex}
+      />
       {portfolioIndex ? metrics : <ProjectCatalogue projects={site.projects} />}
       <PortfolioStack
         projects={site.projects}

@@ -2107,6 +2107,12 @@ try {
           0,
           'Removed mission block stays off the homepage',
         )
+        assert.ok(
+          await evaluate(
+            `!document.querySelector('.classic-hero-lead') && !!document.querySelector('.hero-headline') && !!document.querySelector('.hero-actions .primary') && !!document.querySelector('.hero-install')`,
+          ),
+          'Soup hero omits the long lead while keeping the headline, command and actions',
+        )
         await screenshot(`story-hero-${theme}-${width}`)
         assert.ok(
           await evaluate(
@@ -3347,12 +3353,9 @@ try {
             fixture.company.tagline,
             'Company-first headline is supplied data',
           )
-          assert.equal(
-            await evaluate(
-              `document.querySelector('.classic-hero-lead').textContent.trim()`,
-            ),
-            fixture.company.about.split(/\n\s*\n/)[0],
-            'Company description from supplied data',
+          assert.ok(
+            await evaluate(`!document.querySelector('.classic-hero-lead')`),
+            'The curated Soup hero omits the long description',
           )
           assert.ok(
             await evaluate(
