@@ -1,0 +1,66 @@
+{
+  "audit": {
+    "mobile-cli": {
+      "scores": {
+        "performance": 79,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 91
+      },
+      "lcp_ms": 5470.9146,
+      "cls": 0
+    },
+    "desktop-home": {
+      "scores": {
+        "performance": 99,
+        "accessibility": 94,
+        "best-practices": 100,
+        "seo": 91
+      },
+      "lcp_ms": 962.2586000000001,
+      "cls": 0.002274087822925144
+    },
+    "mobile-home": {
+      "scores": {
+        "performance": 83,
+        "accessibility": 97,
+        "best-practices": 100,
+        "seo": 91
+      },
+      "lcp_ms": 4739.87665,
+      "cls": 0
+    }
+  },
+  "final": {
+    "mobile-cli": {
+      "scores": {
+        "performance": 80,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp_ms": 5184.192599999999,
+      "cls": 0
+    },
+    "desktop-home": {
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp_ms": 949.1823499999999,
+      "cls": 0.002274087822925144
+    },
+    "mobile-home": {
+      "scores": {
+        "performance": 83,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "lcp_ms": 4730.37225,
+      "cls": 0
+    }
+  }
+}

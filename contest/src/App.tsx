@@ -53,8 +53,10 @@ import type * as HomeStoryComponents from './HomeStory'
 import { useScrollMotion } from '../../src/soup/motion/useScrollMotion'
 import type { ScrollGroup } from '../../src/soup/motion/scroll-motion'
 
-const DocCenter = lazy(() => import('./DocCenter'))
-const ProjectPage = lazy(() => import('./ProjectPage'))
+const loadDocCenter = () => import('./DocCenter')
+const loadProjectPage = () => import('./ProjectPage')
+const DocCenter = lazy(loadDocCenter)
+const ProjectPage = lazy(loadProjectPage)
 const HeroPixelField = lazy(() =>
   import('../../src/components/HeroPixelField').then(({ HeroPixelField }) => ({
     default: HeroPixelField,
@@ -1296,9 +1298,11 @@ const showcaseMotion: readonly ScrollGroup[] = [
 function Home({
   site,
   story,
+  storyPending,
 }: {
   site: Site
   story?: typeof HomeStoryComponents
+  storyPending: boolean
 }) {
   const root = useRef<HTMLDivElement>(null)
   useScrollMotion(root, showcaseMotion, location.hash === '#/')
@@ -1330,7 +1334,7 @@ function Home({
           <story.HomeResourceCarousel site={site} />
         </LazySectionBoundary>
       )}
-      <CompanyTeaser site={site} />
+      {!storyPending && <CompanyTeaser site={site} />}
     </div>
   )
 }
@@ -1349,7 +1353,9 @@ function NotFound({ project = false }: { project?: boolean }) {
 
 export default function App() {
   const [site, setSite] = useState<Site>()
-  const [homeStory, setHomeStory] = useState<typeof HomeStoryComponents>()
+  const [homeStory, setHomeStory] = useState<
+    typeof HomeStoryComponents | null
+  >()
   const [error, setError] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [hash, setHash] = useState(location.hash)
@@ -1367,6 +1373,15 @@ export default function App() {
   useEffect(() => {
     const controller = new AbortController()
     setError(false)
+    // Start the parser and direct-route code in parallel with the supplied data.
+    // The critical first screen must not depend on optional homepage modules.
+    const expandedMode =
+      document.documentElement.dataset.catalogueMode === 'expanded'
+    const expandedParser = expandedMode ? import('./showcase-model') : undefined
+    void expandedParser?.catch(() => undefined)
+    const entry = routeFromHash(location.hash)
+    if (entry.view === 'project') void loadProjectPage().catch(() => undefined)
+    if (entry.view === 'docs') void loadDocCenter().catch(() => undefined)
     fetch('./site.json', { signal: controller.signal, cache: 'no-store' })
       .then((response) => {
         if (!response.ok) throw new Error('Could not load content')
@@ -1374,24 +1389,15 @@ export default function App() {
       })
       .then(async (data: unknown) => {
         const expanded =
-          document.documentElement.dataset.catalogueMode === 'expanded' &&
+          expandedMode &&
           data !== null &&
           typeof data === 'object' &&
           Object.hasOwn(data, 'showcase')
-        const parsed = expanded
-          ? (await import('./showcase-model')).parseExpandedSite(data)
-          : parseSite(data)
-        // Resolve expanded homepage sections with the catalogue. Showing the
-        // footer before this content exists can move it thousands of pixels
-        // after someone has intentionally pressed Play (notably on WebKit).
-        const story =
-          parsed.showcase?.home || homeResources(parsed.projects).length
-            ? await import('./HomeStory').catch(() => undefined)
-            : undefined
-        if (!controller.signal.aborted) {
-          setHomeStory(story)
-          setSite(parsed)
-        }
+        const parsed =
+          expanded && expandedParser
+            ? (await expandedParser).parseExpandedSite(data)
+            : parseSite(data)
+        if (!controller.signal.aborted) setSite(parsed)
       })
       .catch(() => {
         if (!controller.signal.aborted) setError(true)
@@ -1404,6 +1410,31 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
   const route = routeFromHash(hash)
+  const needsStory = useMemo(
+    () =>
+      Boolean(
+        site && (site.showcase?.home || homeResources(site.projects).length),
+      ),
+    [site],
+  )
+  const storyPending =
+    route.view === 'home' && needsStory && homeStory === undefined
+  useEffect(() => {
+    if (!storyPending) return
+    let current = true
+    import('./HomeStory').then(
+      (story) => {
+        if (current) setHomeStory(story)
+      },
+      () => {
+        if (current) setHomeStory(null)
+      },
+    )
+    return () => {
+      current = false
+    }
+  }, [storyPending])
+
   const project =
     route.view === 'project'
       ? site?.projects.find((p) => p.id === route.id)
@@ -1419,6 +1450,15 @@ export default function App() {
           : route.view === 'docs'
             ? 'Documentation — ' + site.company.name
             : site.company.name
+    const description =
+      project?.summary ??
+      project?.tagline ??
+      site.company.tagline ??
+      site.company.about?.split(/\n\s*\n/)[0] ??
+      `Explore ${site.company.name} projects and documentation.`
+    document
+      .querySelector<HTMLMetaElement>('meta[name="description"]')
+      ?.setAttribute('content', description)
     const section = route.view === 'home' && route.section
     if (window.scrollX !== 0)
       window.scrollTo({ left: 0, top: window.scrollY, behavior: 'instant' })
@@ -1462,7 +1502,11 @@ export default function App() {
                 <span className="accent-pixel" /> Loading projects…
               </div>
             ) : route.view === 'home' ? (
-              <Home site={site} story={homeStory} />
+              <Home
+                site={site}
+                story={homeStory ?? undefined}
+                storyPending={storyPending}
+              />
             ) : route.view === 'about' ? (
               <LazySectionBoundary label="company">
                 <Suspense
@@ -1518,7 +1562,7 @@ export default function App() {
               <NotFound project={route.view === 'project'} />
             )}
           </main>
-          {site && (
+          {site && !storyPending && (
             <Footer
               company={site.company}
               projects={site.projects}

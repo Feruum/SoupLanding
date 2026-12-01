@@ -73,9 +73,15 @@ const types = {
   '.woff2': 'font/woff2',
   '.wasm': 'application/wasm',
 }
+const holdStory = process.argv.includes('--startup-critical-only')
+let releaseStory
+const storyGate = new Promise((resolve) => {
+  releaseStory = resolve
+})
 const server = createServer(async (request, response) => {
   const path = new URL(request.url, 'http://127.0.0.1').pathname
   try {
+    if (holdStory && /\/assets\/HomeStory-/.test(path)) await storyGate
     if (path === '/site.json') {
       const body = Buffer.from(JSON.stringify(data))
       response.writeHead(200, {
@@ -757,7 +763,30 @@ try {
       { name: 'prefers-reduced-motion', value: 'reduce' },
     ],
   })
-  if (process.argv.includes('--local-navigation-only')) {
+  if (holdStory) {
+    await rect(360, 800)
+    await command('Page.navigate', { url: base })
+    await until(
+      `!!document.querySelector('.hero-headline') && !!document.querySelector('#projects [data-project-id]')`,
+    )
+    assert.ok(
+      await evaluate(
+        `!document.querySelector('.site-footer') && !document.querySelector('.platform-section')`,
+      ),
+      'Hero and catalogue render before optional below-the-fold code; footer cannot move after activation',
+    )
+    releaseStory()
+    await until(
+      `!!document.querySelector('.platform-section') && !!document.querySelector('.site-footer')`,
+    )
+    assert.ok(
+      await evaluate(
+        `!!document.querySelector('meta[name=description]')?.content`,
+      ),
+      'SEO description',
+    )
+    console.log('Critical startup and stable delayed footer passed')
+  } else if (process.argv.includes('--local-navigation-only')) {
     for (const [width, height] of [
       [1440, 900],
       [360, 800],
@@ -4338,7 +4367,8 @@ try {
   assert.deepEqual(remote, [], 'Requests outside the local server')
   assert.deepEqual(failures, [], 'Failed requests')
   console.log(
-    process.argv.includes('--local-navigation-only') ||
+    holdStory ||
+      process.argv.includes('--local-navigation-only') ||
       process.argv.includes('--overnight-regression-only') ||
       process.argv.includes('--mobile-polish-only') ||
       process.argv.includes('--mobile-audit-only') ||
@@ -4360,6 +4390,7 @@ try {
       : 'Direct and missing routes, clipboard, keyboard focus, project navigation, documentation search, theme, local-only requests, and browser errors: passed',
   )
 } finally {
+  releaseStory()
   socket?.close()
   chrome.kill()
   server.close()

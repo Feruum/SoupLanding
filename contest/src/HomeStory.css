@@ -332,6 +332,9 @@
   color: var(--node-color);
   font-weight: 500;
 }
+:root[data-theme='light'] .platform-yaml-art b {
+  color: #88581e;
+}
 .platform-yaml-art .yaml-indent {
   padding-inline-start: 5px;
 }
@@ -800,7 +803,11 @@
   align-items: center;
 }
 .resource-dots button {
-  padding: 9px 5px;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 8px;
   border: 0;
   background: transparent;
   cursor: pointer;

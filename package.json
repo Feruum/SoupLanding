@@ -41,7 +41,8 @@
     "test:browser:webkit": "node scripts/verify-cross-browser.mjs webkit",
     "refresh:popularity": "python3 scripts/refresh-popularity.py",
     "build:submission": "npm run build && python3 scripts/package-submission.py --stage-only && node scripts/verify-submission.mjs --root dist/submission",
-    "test:browser:submission": "node scripts/verify-submission-browser.mjs --root dist/submission"
+    "test:browser:submission": "node scripts/verify-submission-browser.mjs --root dist/submission",
+    "test:lighthouse": "node scripts/verify-lighthouse.mjs"
   },
   "dependencies": {
     "@base-ui/react": "1.7.0",
