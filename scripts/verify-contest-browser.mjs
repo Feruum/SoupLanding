@@ -11,6 +11,10 @@ import {
   projectFeatureSections,
 } from '../contest/src/product-hero.ts'
 import { parseExpandedSite as parseSite } from '../contest/src/showcase-model.ts'
+import {
+  accessibleDocs,
+  localDocumentationHref,
+} from '../contest/src/docs-routing.ts'
 
 if (process.argv.includes('--gate-only')) {
   await import('./verify-submission-browser.mjs')
@@ -3516,8 +3520,15 @@ try {
                 `window.scrollTo({top:0,left:0,behavior:'instant'});true`,
               )
             }
-            const sections = projectFeatureSections(
-              parseSite(real).projects.find((p) => p.id === project.id),
+            const expandedSite = parseSite(real)
+            const parsedProject = expandedSite.projects.find(
+              (p) => p.id === project.id,
+            )
+            const sections = projectFeatureSections(parsedProject)
+            const docScope = accessibleDocs(
+              expandedSite.projects,
+              expandedSite.company.links,
+              expandedSite.showcase?.archive,
             )
             assert.equal(
               await evaluate(
@@ -3526,17 +3537,42 @@ try {
               sections.length,
               'Every supplied feature has relevant supporting content',
             )
-            assert.equal(
+            const fallbackSource = ['docs', 'github', 'site']
+              .map(
+                (kind) =>
+                  parsedProject.links.find((link) => link.kind === kind)?.url,
+              )
+              .find(Boolean)
+            const expectedContext = sections.map(({ title }) => {
+              const proof = featureEvidence(parsedProject, title)
+              if (!proof) return null
+              const href = localDocumentationHref(
+                proof.source ?? fallbackSource ?? '',
+                docScope,
+              )
+              return proof.detail || proof.items.length || href
+                ? {
+                    detail: proof.detail ?? null,
+                    items: proof.items,
+                    href: href ?? null,
+                  }
+                : null
+            })
+            assert.deepEqual(
               await evaluate(
-                `document.querySelectorAll('.feature-context').length`,
+                `[...document.querySelectorAll('.product-feature')].map(feature => {
+                  const context = feature.querySelector('.feature-context');
+                  return context && {
+                    detail: context.querySelector('p')?.textContent ?? null,
+                    items: [...context.querySelectorAll('li')].map(item => item.textContent),
+                    href: context.querySelector('a')?.getAttribute('href') ?? null
+                  }
+                })`,
               ),
-              sections.length,
-              'Expanded feature explanations',
+              expectedContext,
+              `${project.id}: supplied feature explanations and local documentation`,
             )
             if (width === 1285 || width === 360) {
-              const parsedProject = parseSite(real).projects.find(
-                (p) => p.id === project.id,
-              )
               let checkedExamples = 0
               for (const [index, feature] of sections.entries()) {
                 await selectFeature(index)
