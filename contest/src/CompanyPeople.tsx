@@ -1,6 +1,7 @@
 import { useLocale } from './locale'
 import { PixelIcon } from '../../src/soup/PixelIcon'
 import { communityIcon } from './community-icons'
+import { CommunityIcon } from './CommunityIcon'
 import { safeHref } from './model'
 import type { Company } from './model'
 import type { Person, TeamShowcaseData } from './showcase-data'
@@ -58,7 +59,7 @@ function PersonCard({
               aria-label={`${person.name} on ${link.label}`}
               title={link.label}
             >
-              <PixelIcon name={communityIcon(link.url)} size={20} />
+              <CommunityIcon name={communityIcon(link.url)} size={20} />
             </a>
           ))}
         </div>
@@ -185,7 +186,7 @@ export function SoupJoin({
               target="_blank"
               rel="noopener noreferrer"
             >
-              {tr('Contribute on GitHub')} <PixelIcon name="github" />
+              {tr('Contribute on GitHub')} <CommunityIcon name="github" />
             </a>
           )}
         </div>

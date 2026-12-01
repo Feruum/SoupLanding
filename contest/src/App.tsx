@@ -11,6 +11,7 @@ import {
 import type { MouseEvent, ReactNode } from 'react'
 import { PixelIcon } from '../../src/soup/PixelIcon'
 import { communityIcon } from './community-icons'
+import { CommunityIcon } from './CommunityIcon'
 import { OrnamentBand } from '../../src/soup/ornament/OrnamentBand'
 import { OYU_ROWS } from '../../src/soup/ornament/bitmap'
 import {
@@ -438,7 +439,7 @@ function Header({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <PixelIcon name={communityIcon(link.url)} size={18} />
+                  <CommunityIcon name={communityIcon(link.url)} size={18} />
                 </a>
               ))}
             <HeaderLanguage

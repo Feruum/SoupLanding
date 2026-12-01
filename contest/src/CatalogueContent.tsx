@@ -1,5 +1,6 @@
 import { PixelIcon } from '../../src/soup/PixelIcon'
-import type { PixelIconName } from '../../src/soup/PixelIcon'
+import { CommunityIcon } from './CommunityIcon'
+import type { CommunityIconName } from './community-icons'
 import { communityIcon } from './community-icons'
 import { useLocalResourceHref } from './docs-context'
 import { isArchiveHref } from './docs-routing'
@@ -81,7 +82,7 @@ export function ExternalLink({
 }: {
   link: DataLink
   showKind?: boolean
-  icon?: PixelIconName
+  icon?: CommunityIconName
 }) {
   const localDoc = useLocalResourceHref(link.url)
   const href = localDoc ?? safeHref(link.url)
@@ -113,7 +114,7 @@ export function ExternalLink({
       rel="noopener noreferrer"
     >
       <span className={icon ? 'data-link-identity' : undefined}>
-        {icon && <PixelIcon name={icon} className="community-platform-icon" />}
+        {icon && <CommunityIcon name={icon} />}
         <span>
           <span lang="" dir="auto">
             {label}

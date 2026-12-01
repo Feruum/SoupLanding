@@ -1,3 +1,4 @@
+import { CommunityIcon } from './CommunityIcon'
 import { useLocale } from './locale'
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
@@ -609,7 +610,11 @@ export function ProjectPopularity({
     >
       {items.map((item, i) => (
         <a key={i} href={item.url} target="_blank" rel="noopener noreferrer">
-          <PixelIcon name={item.icon} size={16} />
+          {item.icon === 'github' ? (
+            <CommunityIcon name="github" size={16} />
+          ) : (
+            <PixelIcon name={item.icon} size={16} />
+          )}
           <strong>{number(item.value)}</strong>
           <span className="metric-link-label">
             {tr(item.label)} · {item.source}

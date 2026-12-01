@@ -616,8 +616,23 @@ pre {
 .data-link > span {
   min-width: 0;
 }
+.data-link-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.data-link-identity > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 .data-link svg {
+  flex: none;
   color: var(--accent-light);
+}
+.data-link .community-platform-icon {
+  width: 18px;
+  height: 18px;
 }
 .data-link small,
 .disabled-link small {

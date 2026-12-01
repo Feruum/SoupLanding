@@ -2258,6 +2258,12 @@ try {
           ),
           'Soup hero omits the long lead while keeping the headline, command and actions',
         )
+        assert.ok(
+          await evaluate(
+            `(() => { const links=[...document.querySelectorAll('.company-teaser-community .data-link')]; return links.length===${real.company.links.length} && links.every(link=>{const icon=link.querySelector('.community-platform-icon'), label=link.querySelector('.data-link-identity > span');const a=icon?.getBoundingClientRect(),b=label?.getBoundingClientRect();return icon?.getAttribute('viewBox') !== '0 0 16 16' && !!a && !!b && a.width>=18 && b.left-a.right>=8 && Math.abs((a.top+a.bottom-b.top-b.bottom)/2)<=2}) })()`,
+          ),
+          'Connect uses recognizable vector brand marks with a real, centered icon-to-label gap',
+        )
         await screenshot(`story-hero-${theme}-${width}`)
         assert.ok(
           await evaluate(
@@ -2277,6 +2283,7 @@ try {
           '.home-evidence',
           '.platform-section',
           '.resources-section',
+          '.company-teaser',
         ]) {
           await evaluate(
             `document.querySelector('${section}').scrollIntoView({block:'start',behavior:'instant'});true`,
