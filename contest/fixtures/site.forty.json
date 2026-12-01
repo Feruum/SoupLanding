@@ -1,0 +1,587 @@
+{
+  "schema": 1,
+  "company": {
+    "name": "Independent Research Collective",
+    "tagline": "A catalogue that changes at runtime.",
+    "about": "Forty independent entries for testing catalogue discovery."
+  },
+  "projects": [
+    {
+      "id": "item-0",
+      "name": "LongStringDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExampleDataExample",
+      "status": "released",
+      "summary": "Unique summary for record 0: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 0",
+        "public",
+        "catalogue"
+      ],
+      "featured": true,
+      "description": "WordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWordWord",
+      "links": [
+        {
+          "label": "Reference for long record",
+          "kind": "docs",
+          "url": "https://example.com/longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong"
+        }
+      ],
+      "features": [
+        {
+          "title": "LongFeatureExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExampleExample",
+          "text": "Detailed explanation for the long record."
+        }
+      ]
+    },
+    {
+      "id": "item-1",
+      "name": "Қазақша жобасы 1",
+      "status": "beta",
+      "summary": "Unique summary for record 1: a catalogue that changes at runtime.",
+      "category": "Tools",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 1",
+        "public",
+        "catalogue"
+      ],
+      "featured": false,
+      "parent": "item-0",
+      "tagline": "Жергілікті жобаның қысқаша мәтіні"
+    },
+    {
+      "id": "item-2",
+      "name": "مشروع بحثي 2",
+      "status": "in_development",
+      "summary": "Unique summary for record 2: a catalogue that changes at runtime.",
+      "category": "Education",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 2",
+        "public",
+        "catalogue"
+      ],
+      "featured": false,
+      "description": "واجهة للبحث في مكتبة عامة. واجهة للبحث في مكتبة عامة. واجهة للبحث في مكتبة عامة. واجهة للبحث في مكتبة عامة. واجهة للبحث في مكتبة عامة. واجهة للبحث في مكتبة عامة. واجهة للبحث في مكتبة عامة. واجهة للبحث في مكتبة عامة. "
+    },
+    {
+      "id": "item-3",
+      "name": "研究プロジェクト 3",
+      "status": "archived",
+      "summary": "Unique summary for record 3: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 3",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-4",
+      "name": "Étude locale 4",
+      "status": "pilot",
+      "summary": "Unique summary for record 4: a catalogue that changes at runtime.",
+      "category": "Tools",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 4",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-5",
+      "name": "Исследование 5",
+      "status": "released",
+      "summary": "Unique summary for record 5: a catalogue that changes at runtime.",
+      "category": "Education",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 5",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-6",
+      "name": "Research project 6",
+      "status": "beta",
+      "summary": "Unique summary for record 6: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 6",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-7",
+      "name": "Қазақша жобасы 7",
+      "status": "in_development",
+      "summary": "Unique summary for record 7: a catalogue that changes at runtime.",
+      "category": "Tools",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 7",
+        "public",
+        "catalogue"
+      ],
+      "featured": true
+    },
+    {
+      "id": "item-8",
+      "name": "مشروع بحثي 8",
+      "status": "archived",
+      "summary": "Unique summary for record 8: a catalogue that changes at runtime.",
+      "category": "Education",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 8",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-9",
+      "name": "研究プロジェクト 9",
+      "status": "pilot",
+      "summary": "Unique summary for record 9: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 9",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-10",
+      "name": "Étude locale 10",
+      "status": "released",
+      "summary": "Unique summary for record 10: a catalogue that changes at runtime.",
+      "category": "Tools",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 10",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-11",
+      "name": "Исследование 11",
+      "status": "beta",
+      "summary": "Unique summary for record 11: a catalogue that changes at runtime.",
+      "category": "Education",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 11",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-12",
+      "name": "Research project 12",
+      "status": "in_development",
+      "summary": "Unique summary for record 12: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 12",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-13",
+      "name": "Қазақша жобасы 13",
+      "status": "archived",
+      "summary": "Unique summary for record 13: a catalogue that changes at runtime.",
+      "category": "Tools",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 13",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-14",
+      "name": "مشروع بحثي 14",
+      "status": "pilot",
+      "summary": "Unique summary for record 14: a catalogue that changes at runtime.",
+      "category": "Education",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 14",
+        "public",
+        "catalogue"
+      ],
+      "featured": true
+    },
+    {
+      "id": "item-15",
+      "name": "研究プロジェクト 15",
+      "status": "released",
+      "summary": "Unique summary for record 15: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 15",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-16",
+      "name": "Étude locale 16",
+      "status": "beta",
+      "summary": "Unique summary for record 16: a catalogue that changes at runtime.",
+      "category": "Tools",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 16",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-17",
+      "name": "Исследование 17",
+      "status": "in_development",
+      "summary": "Unique summary for record 17: a catalogue that changes at runtime.",
+      "category": "Education",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 17",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-18",
+      "name": "Research project 18",
+      "status": "archived",
+      "summary": "Unique summary for record 18: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 18",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-19",
+      "name": "Қазақша жобасы 19",
+      "status": "pilot",
+      "summary": "Unique summary for record 19: a catalogue that changes at runtime.",
+      "category": "Tools",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 19",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-20",
+      "name": "مشروع بحثي 20",
+      "status": "released",
+      "summary": "Unique summary for record 20: a catalogue that changes at runtime.",
+      "category": "Education",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 20",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-21",
+      "name": "研究プロジェクト 21",
+      "status": "beta",
+      "summary": "Unique summary for record 21: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 21",
+        "public",
+        "catalogue"
+      ],
+      "featured": true
+    },
+    {
+      "id": "item-22",
+      "name": "Étude locale 22",
+      "status": "in_development",
+      "summary": "Unique summary for record 22: a catalogue that changes at runtime.",
+      "category": "Tools",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 22",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-23",
+      "name": "Исследование 23",
+      "status": "archived",
+      "summary": "Unique summary for record 23: a catalogue that changes at runtime.",
+      "category": "Education",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 23",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-24",
+      "name": "Research project 24",
+      "status": "pilot",
+      "summary": "Unique summary for record 24: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 24",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-25",
+      "name": "Қазақша жобасы 25",
+      "status": "released",
+      "summary": "Unique summary for record 25: a catalogue that changes at runtime.",
+      "category": "Tools",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 25",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-26",
+      "name": "مشروع بحثي 26",
+      "status": "beta",
+      "summary": "Unique summary for record 26: a catalogue that changes at runtime.",
+      "category": "Education",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 26",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-27",
+      "name": "研究プロジェクト 27",
+      "status": "in_development",
+      "summary": "Unique summary for record 27: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 27",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-28",
+      "name": "Étude locale 28",
+      "status": "archived",
+      "summary": "Unique summary for record 28: a catalogue that changes at runtime.",
+      "category": "Tools",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 28",
+        "public",
+        "catalogue"
+      ],
+      "featured": true
+    },
+    {
+      "id": "item-29",
+      "name": "Исследование 29",
+      "status": "pilot",
+      "summary": "Unique summary for record 29: a catalogue that changes at runtime.",
+      "category": "Education",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 29",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-30",
+      "name": "Research project 30",
+      "status": "released",
+      "summary": "Unique summary for record 30: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 30",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-31",
+      "name": "Қазақша жобасы 31",
+      "status": "beta",
+      "summary": "Unique summary for record 31: a catalogue that changes at runtime.",
+      "category": "Tools",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 31",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-32",
+      "name": "مشروع بحثي 32",
+      "status": "in_development",
+      "summary": "Unique summary for record 32: a catalogue that changes at runtime.",
+      "category": "Education",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 32",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-33",
+      "name": "研究プロジェクト 33",
+      "status": "archived",
+      "summary": "Unique summary for record 33: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 33",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-34",
+      "name": "Étude locale 34",
+      "status": "pilot",
+      "summary": "Unique summary for record 34: a catalogue that changes at runtime.",
+      "category": "Tools",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 34",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-35",
+      "name": "Исследование 35",
+      "status": "released",
+      "summary": "Unique summary for record 35: a catalogue that changes at runtime.",
+      "category": "Education",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 35",
+        "public",
+        "catalogue"
+      ],
+      "featured": true
+    },
+    {
+      "id": "item-36",
+      "name": "Research project 36",
+      "status": "beta",
+      "summary": "Unique summary for record 36: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 36",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-37",
+      "name": "Қазақша жобасы 37",
+      "status": "in_development",
+      "summary": "Unique summary for record 37: a catalogue that changes at runtime.",
+      "category": "Tools",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 37",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-38",
+      "name": "مشروع بحثي 38",
+      "status": "archived",
+      "summary": "Unique summary for record 38: a catalogue that changes at runtime.",
+      "category": "Education",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 38",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    },
+    {
+      "id": "item-39",
+      "name": "研究プロジェクト 39",
+      "status": "pilot",
+      "summary": "Unique summary for record 39: a catalogue that changes at runtime.",
+      "category": "Research",
+      "audience": "Community readers",
+      "tags": [
+        "Tag 39",
+        "public",
+        "catalogue"
+      ],
+      "featured": false
+    }
+  ]
+}

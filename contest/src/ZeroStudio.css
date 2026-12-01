@@ -1,0 +1,343 @@
+/* A complete isometric illustration; motion decorates its already visible data. */
+.product-hero-stage.product-hero-stage--snapshot > .product-snapshot--zero {
+  --zero-grid: #d8c5ef;
+  --zero-trace: #d6beff;
+  --zero-flow: #e7d5ff;
+  --zero-signal: #fff1ff;
+  --zero-signal-halo: #c8a3ff;
+  --zero-cast: #322348;
+  --zero-tag-bg: #21182e;
+  --zero-tag-fg: #eee4ff;
+  --zero-tag-line: #c3a4ec;
+  max-width: min(90vw, 1180px);
+  padding: 0;
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+:root[data-theme='light'] .product-hero-stage > .product-snapshot--zero {
+  --zero-grid: #6c4ca3;
+  --zero-trace: #7854a1;
+  --zero-flow: #67429a;
+  --zero-signal: #592c9c;
+  --zero-signal-halo: #9969dd;
+  --zero-cast: #9f84d0;
+  --zero-tag-bg: #f4eefb;
+  --zero-tag-fg: #45256d;
+  --zero-tag-line: #835eaf;
+}
+.product-snapshot--zero > .snapshot-heading {
+  color: var(--fg);
+  font-weight: 500;
+  padding-inline: clamp(8px, 2vw, 22px);
+}
+.product-snapshot--zero > .snapshot-heading small {
+  color: var(--fg);
+}
+.zero-studio {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 960 / 456;
+  min-width: 0;
+  overflow: hidden;
+}
+.zero-isometric-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+  font-family: var(--font-mono);
+}
+.zero-floor-grid {
+  stroke: var(--zero-grid);
+  stroke-width: 0.7;
+  opacity: 0.16;
+}
+.zero-floor-traces {
+  stroke: var(--zero-trace);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.42;
+}
+.zero-flow-shadow,
+.zero-flow-line {
+  fill: none;
+  stroke: var(--zero-flow);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zero-flow-shadow {
+  stroke-width: 8;
+  opacity: 0.16;
+}
+.zero-flow-line {
+  stroke-width: 2;
+  opacity: 0.9;
+}
+.zero-flow-packet {
+  fill: var(--zero-flow);
+  opacity: 0.95;
+}
+.zero-moving-packet {
+  fill: var(--zero-signal);
+  opacity: 0;
+  transform-box: fill-box;
+  offset-anchor: center;
+  offset-rotate: 0deg;
+  pointer-events: none;
+}
+.zero-packet-halo {
+  fill: var(--zero-signal-halo);
+  opacity: 0.42;
+}
+.zero-screen-flash {
+  fill: #b89ae6;
+  stroke: #e6cfff;
+  stroke-width: 1.5;
+  opacity: 0;
+}
+.zero-screen-scan {
+  fill: #f0d8ff;
+  opacity: 0;
+}
+.zero-check-flash {
+  fill: #e8d5ff;
+  stroke: #fff1ff;
+  stroke-width: 1;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* A short two-pass sequence restarts on re-entry; no loading or extra controls. */
+  .zero-studio[data-moving] .zero-moving-packet {
+    animation: zero-data-travel 1600ms linear var(--zero-delay, 0ms) 2 both;
+  }
+  .zero-studio[data-moving] .zero-file-lift {
+    animation: zero-file-send 1900ms ease-in-out 2 both;
+  }
+  .zero-studio[data-moving] .zero-screen-scan {
+    animation: zero-scan 1750ms linear 300ms 2 both;
+  }
+  .zero-studio[data-moving] .zero-screen-flash {
+    animation: zero-result-signal 1750ms ease-in-out 600ms 2 both;
+  }
+  .zero-studio[data-moving] .zero-check-flash {
+    animation: zero-result-signal 1700ms ease-in-out 1050ms 2 both;
+  }
+}
+@keyframes zero-data-travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8%,
+  89% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes zero-file-send {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  26%,
+  44% {
+    transform: translateY(-10px);
+  }
+  76% {
+    transform: translateY(0);
+  }
+}
+@keyframes zero-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  15%,
+  73% {
+    opacity: 0.36;
+  }
+  85%,
+  100% {
+    opacity: 0;
+    transform: translateY(65px);
+  }
+}
+@keyframes zero-result-signal {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  30%,
+  46% {
+    opacity: 0.48;
+  }
+}
+.zero-ground-pad {
+  fill: var(--zero-cast);
+  stroke: var(--zero-trace);
+  stroke-width: 0.8;
+  opacity: 0.7;
+}
+.zero-prism-side {
+  fill: #30223e;
+}
+.zero-prism-front {
+  fill: #7c609f;
+}
+.zero-prism-top {
+  fill: #b89bdf;
+}
+.zero-laptop-base .zero-prism-top {
+  fill: #c3a6e7;
+}
+.zero-laptop-base .zero-prism-front {
+  fill: #8261aa;
+}
+.zero-laptop-base .zero-prism-side {
+  fill: #452f61;
+}
+.zero-keyboard-bed {
+  fill: #a488c8;
+  stroke: #8c6bb1;
+  stroke-width: 0.7;
+}
+.zero-key {
+  fill: #3b2a50;
+  stroke: #8d70ad;
+  stroke-width: 0.6;
+}
+.zero-key[data-tone='accent'] {
+  fill: #6a4e91;
+}
+.zero-trackpad {
+  fill: #b99bdc;
+  stroke: #81639f;
+  stroke-width: 1;
+}
+.zero-trackpad-seam {
+  fill: none;
+  stroke: #8e73b3;
+  stroke-width: 0.75;
+}
+.zero-hinge {
+  fill: #493461;
+}
+.zero-laptop-port {
+  fill: #271d36;
+}
+.zero-screen-back {
+  fill: #50366e;
+  stroke: #9b7bbc;
+  stroke-width: 1;
+}
+.zero-screen-plane {
+  fill: #af8bd8;
+  stroke: #d9bef9;
+  stroke-width: 1.2;
+}
+.zero-screen-inset {
+  fill: #21172e;
+  stroke: #5f477a;
+  stroke-width: 1;
+}
+.zero-screen-logo {
+  fill: #d9c2fb;
+}
+.zero-screen-brand {
+  fill: #dfcafb;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+.zero-screen-divider {
+  fill: #70568d;
+}
+.zero-screen-input {
+  fill: #e6d8f8;
+  font-size: 8.5px;
+}
+.zero-screen-response {
+  fill: #3e2b56;
+  stroke: #9d80c4;
+  stroke-width: 0.8;
+}
+.zero-screen-caption {
+  fill: #d4b9fa;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+.zero-screen-result {
+  fill: #f0defe;
+  font-size: 20px;
+  font-weight: 650;
+}
+.zero-laptop-edge {
+  fill: none;
+  stroke: #e1c6fa;
+  stroke-width: 1;
+  opacity: 0.65;
+}
+.zero-file-prism .zero-prism-top {
+  fill: #e1ccfb;
+}
+.zero-file-prism .zero-prism-front {
+  fill: #a386ca;
+}
+.zero-file-prism .zero-prism-side {
+  fill: #61497f;
+}
+.zero-file-icon {
+  color: #7954a9;
+}
+.zero-result-prism .zero-prism-top {
+  fill: #cbb0f0;
+}
+.zero-result-prism .zero-prism-front {
+  fill: #8867af;
+}
+.zero-result-inset {
+  fill: #6c4f97;
+}
+.zero-result-glyph {
+  color: #f1e7ff;
+}
+.zero-station-label rect {
+  fill: var(--zero-tag-bg);
+  stroke: var(--zero-tag-line);
+  stroke-width: 1;
+}
+.zero-station-name {
+  fill: var(--zero-tag-fg);
+  font-size: 11px;
+  letter-spacing: 1.35px;
+  font-weight: 600;
+}
+.zero-station-value {
+  fill: var(--zero-tag-fg);
+  font-size: 13px;
+  font-weight: 500;
+}
+@media (max-width: 1024px) {
+  .product-hero-stage.product-hero-stage--snapshot > .product-snapshot--zero {
+    max-width: 100%;
+  }
+}
+@media (max-width: 700px) {
+  .zero-studio {
+    height: clamp(234px, 69vw, 350px);
+    aspect-ratio: auto;
+  }
+  .zero-station-name {
+    font-size: 13px;
+  }
+  .zero-station-value {
+    font-size: 14px;
+  }
+}

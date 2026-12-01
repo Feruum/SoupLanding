@@ -1,4 +1,4 @@
-type Kind = 'copy' | 'panel' | 'graphic'
+type Kind = 'copy' | 'panel' | 'graphic' | 'text-mask' | 'horizontal-wipe'
 export type ScrollGroup = {
   selector: string
   kind?: Kind
@@ -59,6 +59,8 @@ const KIND = 'data-soup-reveal-kind'
 export function initScrollMotion(
   root: HTMLElement,
   groups: readonly ScrollGroup[],
+  allowHash = false,
+  readingInset = 0,
 ) {
   const doc = root.ownerDocument
   const view = doc.defaultView
@@ -71,7 +73,10 @@ export function initScrollMotion(
     return noop
   const media = view.matchMedia('(prefers-reduced-motion: reduce)')
   // A deep link is a navigation task, not an entrance sequence.
-  if (media.matches || (view.location.hash && view.location.hash !== '#home'))
+  if (
+    media.matches ||
+    (!allowHash && view.location.hash && view.location.hash !== '#home')
+  )
     return noop
 
   const selected = new Map<HTMLElement, { kind: Kind; delay: number }>()
@@ -125,18 +130,30 @@ export function initScrollMotion(
       transform: `translateY(${distance}px)`,
     }
     const end: Keyframe = { opacity: 1, transform: 'translateY(0px)' }
-    if (settings.kind === 'graphic') {
+    if (settings.kind === 'text-mask') {
+      start.clipPath = 'inset(0 0 100% 0)'
+      end.clipPath = 'inset(0 0 0 0)'
+    } else if (settings.kind === 'horizontal-wipe') {
+      start.clipPath = 'inset(0 100% 0 0)'
+      end.clipPath = 'inset(0 0 0 0)'
+      start.opacity = 1
+      start.transform = 'translateY(0px)'
+    } else if (settings.kind === 'graphic') {
       start.clipPath = 'inset(0 0 12% 0)'
       end.clipPath = 'inset(0 0 0% 0)'
     }
     try {
       const animation = element.animate([start, end], {
         duration:
-          settings.kind === 'graphic'
-            ? 560
-            : settings.kind === 'panel'
-              ? 520
-              : 420,
+          settings.kind === 'horizontal-wipe'
+            ? 720
+            : settings.kind === 'text-mask'
+              ? 600
+              : settings.kind === 'graphic'
+                ? 560
+                : settings.kind === 'panel'
+                  ? 520
+                  : 420,
         delay: settings.delay,
         easing: EASE_OUT,
         fill: 'backwards',
@@ -150,12 +167,18 @@ export function initScrollMotion(
       settle(element)
     }
   }
+  // Editorial pages may reserve a small bottom margin so a heading that
+  // barely peeks into the screen still enters as the reader scrolls to it.
+  const inset = Math.max(0, Math.min(0.25, readingInset)) * view.innerHeight
   const observer = new view.IntersectionObserver(
     (entries) => {
       for (const entry of entries)
         if (entry.isIntersecting) enter(entry.target as HTMLElement)
     },
-    { rootMargin: '0px 0px -48px 0px', threshold: 0 },
+    {
+      rootMargin: `0px 0px -${Math.max(48, Math.round(inset))}px 0px`,
+      threshold: 0,
+    },
   )
 
   // Batch layout reads before adding the enhancement attributes.
@@ -166,7 +189,11 @@ export function initScrollMotion(
   }))
   for (const { element, settings, rect } of measurements) {
     element.setAttribute(KIND, settings.kind)
-    if (rect.width < 1 || rect.height < 1 || rect.top < view.innerHeight) {
+    if (
+      rect.width < 1 ||
+      rect.height < 1 ||
+      rect.top < view.innerHeight - inset
+    ) {
       element.setAttribute(PHASE, 'done')
       continue
     }

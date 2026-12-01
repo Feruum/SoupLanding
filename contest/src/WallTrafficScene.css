@@ -1,0 +1,280 @@
+/* Soup Wall's illustration is a projected network, not a dashboard. */
+.product-hero-stage.product-hero-stage--snapshot.product-hero-stage--wall {
+  --wall-canvas: #17140f;
+  --wall-grid: #6d5434;
+  --wall-trace: #bc9456;
+  --wall-tile: #8c632e;
+  --wall-outline: #f2d19a;
+  --wall-top: #dcaf69;
+  --wall-front: #88602f;
+  --wall-side: #2b2116;
+  --wall-cell-bright: #d9ac65;
+  --wall-cell-mid: #af8040;
+  --wall-cell-dark: #503921;
+  --wall-allow: #9bd3aa;
+  --wall-block: #ed977d;
+  --wall-type: #e0bd85;
+  display: block;
+  padding: 0;
+  background: var(--wall-canvas);
+}
+:root[data-theme='light'] .product-hero-stage--wall {
+  --wall-canvas: #f4efe7;
+  --wall-grid: #bd9d75;
+  --wall-trace: #a97a3b;
+  --wall-tile: #d9b47b;
+  --wall-outline: #ad7733;
+  --wall-top: #e8bb74;
+  --wall-front: #a87538;
+  --wall-side: #3c2a17;
+  --wall-cell-bright: #f1cc90;
+  --wall-cell-mid: #d4a35d;
+  --wall-cell-dark: #6b4a27;
+  --wall-allow: #326e4a;
+  --wall-block: #a84c35;
+  --wall-type: #79501f;
+}
+.product-hero-stage.product-hero-stage--wall > .product-snapshot--wall {
+  --snapshot-ink: var(--wall-type);
+  --snapshot-muted: var(--muted);
+  width: 100%;
+  max-width: min(90vw, 1440px);
+  margin-inline: auto;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.product-snapshot--wall > .snapshot-heading {
+  position: relative;
+  z-index: 1;
+  padding: 18px clamp(16px, 2.8vw, 36px) 0;
+}
+.wall-traffic-scene {
+  position: relative;
+  width: 100%;
+  max-width: 1180px;
+  aspect-ratio: 960 / 430;
+  justify-self: center;
+  overflow: hidden;
+  background: radial-gradient(
+    ellipse at 48% 48%,
+    color-mix(in srgb, var(--wall-tile) 13%, transparent),
+    transparent 67%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    #000 4%,
+    #000 94%,
+    transparent
+  );
+}
+.wall-traffic-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+.wall-floor-grid {
+  stroke: var(--wall-grid);
+  stroke-width: 0.75;
+  opacity: 0.32;
+}
+.wall-floor-tiles {
+  fill: var(--wall-tile);
+  opacity: 0.2;
+}
+.wall-ambient-traces {
+  color: var(--wall-trace);
+  opacity: 0.55;
+}
+.wall-ambient-traces path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wall-ambient-traces rect {
+  fill: currentColor;
+}
+.wall-flow[data-outcome='allow'],
+.wall-outcome[data-outcome='allow'] {
+  color: var(--wall-allow);
+}
+.wall-flow[data-outcome='block'],
+.wall-outcome[data-outcome='block'] {
+  color: var(--wall-block);
+}
+.wall-route,
+.wall-route-shadow {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wall-route-shadow {
+  stroke-width: 7;
+  opacity: 0.13;
+}
+.wall-route {
+  stroke-width: 2;
+  opacity: 0.88;
+}
+.wall-ground-pad {
+  fill: color-mix(in srgb, var(--wall-tile) 46%, var(--wall-canvas));
+  stroke: var(--wall-trace);
+  stroke-width: 0.8;
+  opacity: 0.8;
+}
+.wall-block-front {
+  fill: var(--wall-front);
+}
+.wall-block-top {
+  fill: var(--wall-top);
+}
+.wall-block-side {
+  fill: var(--wall-side);
+}
+.wall-top-inset {
+  fill: none;
+  stroke: color-mix(in srgb, var(--wall-side) 28%, transparent);
+  stroke-width: 1.2;
+}
+.wall-top-mark {
+  fill: #785226;
+}
+.wall-policy-cell {
+  fill: var(--wall-cell-bright);
+}
+.wall-policy-cell[data-state='dark'] {
+  fill: var(--wall-cell-dark);
+}
+.wall-policy-cell[data-state='mid'] {
+  fill: var(--wall-cell-mid);
+}
+.wall-policy-cell[data-state='pass'] {
+  fill: #b4d7a4;
+}
+.wall-policy-flash {
+  fill: #fff0c9;
+  opacity: 0;
+}
+.wall-policy-flash[data-signal='allow'] {
+  fill: #e2ffd6;
+}
+.wall-policy-flash[data-signal='block'] {
+  fill: #e9a18a;
+}
+.wall-side-type {
+  fill: #f1d2a2;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 1.5px;
+}
+.wall-side-rule {
+  fill: none;
+  stroke: #d9ae72;
+  stroke-width: 1.3;
+  opacity: 0.5;
+}
+.wall-side-indicator {
+  fill: #c4dc9f;
+}
+.wall-edge {
+  fill: none;
+  stroke: var(--wall-outline);
+  stroke-width: 1;
+  opacity: 0.43;
+}
+.wall-outcome-pad {
+  fill: var(--wall-canvas);
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.wall-outcome-inner {
+  fill: currentColor;
+  opacity: 0.17;
+}
+.wall-outcome-tag {
+  fill: var(--wall-canvas);
+  stroke: currentColor;
+  stroke-width: 1;
+}
+.wall-outcome text {
+  fill: currentColor;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+}
+.wall-still-packet,
+.wall-packet,
+.wall-ambient-packet {
+  fill: currentColor;
+  transform-box: fill-box;
+  offset-anchor: center;
+  offset-rotate: 0deg;
+}
+.wall-still-packet {
+  opacity: 0.7;
+}
+.wall-packet,
+.wall-ambient-packet {
+  opacity: 0;
+}
+.wall-packet-halo {
+  opacity: 0.2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Two brief passes, no perpetually moving content or replay controls.
+     The two outcomes and their paths are fully drawn from the first frame. */
+  .wall-traffic-scene[data-moving] .wall-packet {
+    animation: wall-packet-travel 2200ms linear var(--wall-delay, 0ms) 2 both;
+  }
+  .wall-traffic-scene[data-moving] .wall-ambient-packet {
+    animation: wall-packet-travel 3500ms linear var(--wall-delay, 0ms) both;
+  }
+  .wall-traffic-scene[data-moving] .wall-policy-flash {
+    animation: wall-cell-inspect 1700ms ease-in-out var(--wall-delay, 0ms) 2
+      both;
+  }
+}
+@keyframes wall-packet-travel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  7%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@keyframes wall-cell-inspect {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  25%,
+  46% {
+    opacity: 0.85;
+  }
+}
+@media (max-width: 1024px) {
+  .product-hero-stage.product-hero-stage--wall > .product-snapshot--wall {
+    max-width: 100%;
+  }
+}
+@media (max-width: 650px) {
+  .wall-traffic-scene {
+    height: clamp(238px, 73vw, 340px);
+    aspect-ratio: auto;
+  }
+}

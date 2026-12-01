@@ -1,0 +1,306 @@
+.voxel-project {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  width: 100%;
+  background: var(--surface-alt);
+  /* The object has its own material palette, not text-theme colours.
+     Dark chassis + clean vivid accent keep the silhouettes distinct in light mode. */
+  --voxel-hue: #42b9b6;
+  --voxel-base: color-mix(in srgb, var(--voxel-hue) 18%, #504e4e);
+  --voxel-deep: color-mix(in srgb, var(--voxel-hue) 10%, #252426);
+  --voxel-neutral: color-mix(in srgb, var(--voxel-hue) 25%, #b9b8b6);
+  --voxel-accent: var(--voxel-hue);
+  --voxel-bright: color-mix(in srgb, var(--voxel-hue) 40%, #fff);
+}
+.voxel-placeholder {
+  min-height: 500px;
+  width: 100%;
+  background: var(--surface-alt);
+}
+.voxel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--line);
+  font: 11px/1.4 var(--font-mono);
+  color: var(--muted);
+}
+.voxel-header > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.voxel-header i {
+  width: 7px;
+  height: 7px;
+  background: var(--project-accent);
+}
+.voxel-header > span:last-child {
+  color: var(--project-accent);
+}
+.voxel-stage {
+  flex: 1;
+  min-height: clamp(300px, 32vw, 540px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--project-deep) 45%, var(--surface)) 0%,
+      transparent 66%
+    ),
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--project-accent) 15%, transparent) 1px,
+      transparent 1.4px
+    );
+  background-size:
+    auto,
+    12px 12px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.voxel-stage:active {
+  cursor: grabbing;
+}
+.voxel-stage > svg {
+  display: block;
+  width: min(100%, 850px);
+  height: auto;
+  max-height: 630px;
+  position: relative;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.voxel-axes {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  color: var(--project-accent);
+  font: 10px var(--font-mono);
+  display: grid;
+  grid-template-columns: repeat(2, 26px);
+  grid-template-rows: repeat(2, 18px);
+  gap: 2px;
+  opacity: 0.7;
+}
+.voxel-axes span:first-child {
+  grid-column: 1/-1;
+  text-align: center;
+}
+.voxel-face {
+  stroke: color-mix(in srgb, var(--voxel-ink) 77%, #000);
+  stroke-width: 0.35;
+  stroke-linejoin: round;
+}
+.voxel-face[data-voxel-part] {
+  cursor: pointer;
+}
+.voxel-face[data-highlighted='true'] {
+  stroke: var(--voxel-bright);
+  stroke-width: 0.85;
+}
+.voxel-transfer-arrow {
+  fill: none;
+  stroke: var(--project-accent);
+  stroke-width: 1.8;
+  stroke-linecap: square;
+  pointer-events: none;
+  opacity: 0.85;
+}
+.voxel-instruction {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+  font: 12px/1.5 var(--font-mono);
+  color: var(--fg);
+}
+.voxel-instruction > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.voxel-instruction svg {
+  color: var(--project-accent);
+}
+.voxel-instruction small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.voxel-memory-labels {
+  pointer-events: none;
+  color: var(--project-accent);
+}
+.voxel-memory-labels rect {
+  fill: var(--bg);
+  stroke: var(--line-strong);
+}
+.voxel-memory-labels text {
+  fill: currentColor;
+  font: 600 11px var(--font-mono);
+}
+.voxel-module-picker {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.voxel-module-picker button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  padding: 7px 9px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 11px/1.4 var(--font-mono);
+}
+.voxel-module-picker button > span {
+  color: var(--muted);
+  font-size: 10px;
+}
+.voxel-module-picker button > b {
+  font-weight: 400;
+  color: var(--project-accent);
+}
+.voxel-module-picker button:is(:hover, [aria-pressed='true']) {
+  border-color: var(--project-accent);
+  background: color-mix(in srgb, var(--project-accent) 9%, var(--bg));
+  color: var(--project-accent);
+}
+.voxel-face[data-material='base'] {
+  --voxel-ink: var(--voxel-base);
+}
+.voxel-face[data-material='deep'] {
+  --voxel-ink: var(--voxel-deep);
+}
+.voxel-face[data-material='neutral'] {
+  --voxel-ink: var(--voxel-neutral);
+}
+.voxel-face[data-material='accent'] {
+  --voxel-ink: var(--voxel-accent);
+}
+.voxel-face[data-material='bright'] {
+  --voxel-ink: var(--voxel-bright);
+}
+.voxel-face[data-light='top'] {
+  fill: color-mix(in srgb, var(--voxel-ink) 92%, #fff);
+}
+.voxel-face[data-light='front'] {
+  fill: color-mix(in srgb, var(--voxel-ink) 86%, #000);
+}
+.voxel-face[data-light='side'] {
+  fill: color-mix(in srgb, var(--voxel-ink) 65%, #000);
+}
+.voxel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.voxel-camera-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+.voxel-camera-buttons {
+  margin-inline-start: auto;
+  flex: 0 0 auto;
+}
+.voxel-camera-buttons button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  min-height: 36px;
+  min-width: 36px;
+  font: 11px/1.35 var(--font-mono);
+  color: var(--muted);
+  background: var(--bg);
+}
+.voxel-camera-buttons button:hover {
+  border-color: var(--project-accent);
+  color: var(--fg);
+}
+.voxel-camera-buttons button {
+  color: var(--project-accent);
+  padding: 8px;
+}
+@media (max-width: 1000px) {
+  .voxel-stage {
+    min-height: 340px;
+  }
+}
+@media (max-width: 600px) {
+  .voxel-stage {
+    min-height: 260px;
+  }
+  .voxel-header {
+    padding: 12px;
+    font-size: 10px;
+  }
+  .voxel-axes {
+    top: 10px;
+    left: 10px;
+    font-size: 9px;
+  }
+  .voxel-controls {
+    padding: 8px;
+  }
+  .voxel-controls button {
+    font-size: 10px;
+    padding: 7px;
+  }
+}
+
+@media (max-width: 600px) {
+  .voxel-module-picker {
+    gap: 5px;
+  }
+  .voxel-module-picker button {
+    font-size: 10px;
+    gap: 5px;
+    padding: 6px 8px;
+  }
+  .voxel-memory-labels rect {
+    x: -67px;
+    width: 134px;
+    y: -15px;
+    height: 30px;
+  }
+  .voxel-memory-labels text {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .voxel-module-picker button,
+  .voxel-camera-buttons button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

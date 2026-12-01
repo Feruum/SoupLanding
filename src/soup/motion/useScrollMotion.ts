@@ -7,8 +7,25 @@ import './scroll-motion.css'
 export function useScrollMotion(
   root: RefObject<HTMLDivElement | null>,
   groups: readonly ScrollGroup[],
+  allowHash = false,
+  readingInset = 0,
 ) {
   useEffect(() => {
-    if (root.current) return initScrollMotion(root.current, groups)
-  }, [root, groups])
+    // A hash-route change can mount the next page at the previous page's scroll
+    // position. Wait for the router's scroll reset before measuring entrances.
+    let dispose: (() => void) | undefined
+    const frame = requestAnimationFrame(() => {
+      if (root.current)
+        dispose = initScrollMotion(
+          root.current,
+          groups,
+          allowHash,
+          readingInset,
+        )
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+      dispose?.()
+    }
+  }, [root, groups, allowHash, readingInset])
 }

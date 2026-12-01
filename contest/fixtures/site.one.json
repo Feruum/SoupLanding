@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "company": {
+    "name": "A single-project studio",
+    "about": "A company with one project and no tagline."
+  },
+  "projects": [
+    {
+      "id": "one",
+      "name": "One local project",
+      "status": "released",
+      "tagline": "A standalone project.",
+      "summary": "One project to explore.",
+      "description": "This entry documents practical local resources.",
+      "audience": "Local readers",
+      "status_note": "Stable",
+      "category": "Tools",
+      "license": "MIT",
+      "tags": [
+        "local"
+      ],
+      "install": "install local-example",
+      "links": [
+        {
+          "kind": "docs",
+          "label": "Example reference",
+          "url": "https://example.com/docs"
+        }
+      ],
+      "highlights": [
+        {
+          "value": "1",
+          "label": "Example"
+        }
+      ],
+      "features": [
+        {
+          "title": "Explore",
+          "text": "Find the resources."
+        }
+      ],
+      "updated": "2026-10-20",
+      "featured": true
+    }
+  ]
+}

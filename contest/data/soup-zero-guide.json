@@ -1,0 +1,223 @@
+{
+  "slug": "soup-zero-guide",
+  "title": "Soup Zero guide",
+  "description": "Closed-testing desktop guide: setup, local training, evaluation, Ollama deployment, privacy and model improvement.",
+  "source": "https://trysoup.dev/zero/guide",
+  "retrieved": "2026-12-01",
+  "sourceSha256": "24893b3c10c416e44490795d81dac815873ed83c326885ee50a91dbd4266df8d",
+  "headings": [
+    {
+      "level": 2,
+      "id": "what-you-need",
+      "title": "What you need"
+    },
+    {
+      "level": 2,
+      "id": "install-and-first-start",
+      "title": "Install and first start"
+    },
+    {
+      "level": 2,
+      "id": "where-your-data-is-and-what-ask-soup-sends",
+      "title": "Data and privacy"
+    },
+    {
+      "level": 3,
+      "id": "where-your-data-is-and-removing-it",
+      "title": "Local storage"
+    },
+    {
+      "level": 3,
+      "id": "what-the-app-contacts",
+      "title": "Network connections"
+    },
+    {
+      "level": 3,
+      "id": "what-ask-soup-sends",
+      "title": "What Ask Soup sends"
+    },
+    {
+      "level": 2,
+      "id": "ask-soup-what-it-can-do-from-the-chat",
+      "title": "Ask Soup"
+    },
+    {
+      "level": 2,
+      "id": "your-first-model",
+      "title": "Your first model"
+    },
+    {
+      "level": 2,
+      "id": "learning-from-a-grader",
+      "title": "Learning from a grader"
+    },
+    {
+      "level": 2,
+      "id": "keep-improving-it-the-loop",
+      "title": "Improve a deployed model"
+    },
+    {
+      "level": 3,
+      "id": "record-answers",
+      "title": "Record answers"
+    },
+    {
+      "level": 3,
+      "id": "review-answers",
+      "title": "Review feedback"
+    },
+    {
+      "level": 3,
+      "id": "ready-to-improve",
+      "title": "Prepare an improvement run"
+    },
+    {
+      "level": 3,
+      "id": "improve-model",
+      "title": "Train a candidate"
+    },
+    {
+      "level": 3,
+      "id": "read-the-loop-verdict",
+      "title": "Read the candidate verdict"
+    },
+    {
+      "level": 3,
+      "id": "make-live-keep-roll-back",
+      "title": "Switch or roll back"
+    },
+    {
+      "level": 3,
+      "id": "improve-automatically",
+      "title": "Automatic improvement"
+    },
+    {
+      "level": 2,
+      "id": "what-the-verdict-does-and-does-not-prove",
+      "title": "Understanding a verdict"
+    },
+    {
+      "level": 2,
+      "id": "trial-and-license",
+      "title": "Trial and license"
+    },
+    {
+      "level": 2,
+      "id": "updates",
+      "title": "Updates"
+    },
+    {
+      "level": 2,
+      "id": "known-limits",
+      "title": "Known limits"
+    },
+    {
+      "level": 2,
+      "id": "when-something-goes-wrong",
+      "title": "Troubleshooting"
+    }
+  ],
+  "blocks": [
+    {
+      "kind": "html",
+      "html": "<h1 id=\"docs-top\">Soup Zero guide</h1><p>Guide for the closed-testing Windows desktop app, based on the official preview documentation. The app is not publicly available yet. This guide covers setup, teaching a model, checking answers, deployment and version management.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h2 id=\"what-you-need\">What you need</h2><p>The preview is tested on 64-bit Windows 11. Training uses NVIDIA CUDA; a CPU-only build is available, but runs much more slowly. AMD and Intel graphics are not training backends.</p>\n<table><thead><tr><th>Requirement</th><th>Details</th></tr></thead><tbody>\n<tr><td>Graphics driver</td><td>NVIDIA 560 or later; RTX 50-series cards need 580 or later.</td></tr>\n<tr><td>Memory</td><td>16 GB system RAM recommended. Merging an adapter needs roughly 2 GB of available RAM per billion model parameters.</td></tr>\n<tr><td>Disk</td><td>Allow 12 GB for engine setup and cached packages. The installed engine is about 3.3 GB; deployed models require additional space.</td></tr>\n<tr><td>Ollama</td><td>Install <a href=\"https://ollama.com/download/windows\">Ollama for Windows</a> for local inference. Default address: <code>http://127.0.0.1:11434</code>.</td></tr>\n<tr><td>Internet</td><td>Needed for initial setup, downloading base models, the first conversion to Ollama and license checks.</td></tr>\n</tbody></table>\n<p>Hardware measurements in the official preview guide come from one laptop with an RTX 5070 Laptop GPU (8 GB VRAM), a 24-core CPU and 32 GB RAM. They are not guarantees for other machines.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h2 id=\"install-and-first-start\">Install and first start</h2><p>Soup Zero remains in closed testing. There is no public installer or public sale yet. Testers receive the installer and access key from their inviter; use only a verified copy.</p>\n<ol><li><strong>Hardware.</strong> Review the detected GPU, driver, system memory and disk space. Open the detailed fit estimates if you want to choose a different model.</li>\n<li><strong>Engine.</strong> Install the bundled training environment (Python 3.12, PyTorch and Soup CLI). The CUDA download is around 2 GB. Installation took 4–6 minutes in two test runs. If setup fails, open Details and retry. Use my Python checks an existing compatible environment instead.</li>\n<li><strong>Verify.</strong> Continue when the engine check succeeds. The setup also checks whether Ollama is present and running; you can finish setup before installing it, but deployment needs it.</li>\n<li><strong>Ask Soup.</strong> Optionally choose a local Ollama model or connect an Anthropic/OpenAI account using your own API key. You can skip this step and configure it later in Settings.</li></ol>\n<p>Until the desktop app is released, the training, evaluation and serving tools are available in the <a href=\"https://trysoup.dev/docs/getting-started\">Soup CLI quickstart</a>.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h2 id=\"where-your-data-is-and-what-ask-soup-sends\">Data and privacy</h2><p>Project files, datasets, trained adapters and run history are stored on your machine. Network operations, such as downloading models, using a hosted Ask Soup provider or activating a license, are separate.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h3 id=\"where-your-data-is-and-removing-it\">Local storage</h3><table><thead><tr><th>Location</th><th>Contents</th></tr></thead><tbody>\n<tr><td><code>%LOCALAPPDATA%\\SoupZero</code></td><td>Engine, caches, logs, job records, settings and license state.</td></tr>\n<tr><td><code>%USERPROFILE%\\SoupZero</code></td><td>Your projects, training data, configurations, results, evaluations and improvement history.</td></tr>\n<tr><td><code>%USERPROFILE%\\.soup</code></td><td>Training history and local audit records.</td></tr>\n<tr><td><code>%USERPROFILE%\\.cache\\huggingface</code></td><td>Downloaded models and tokenizers.</td></tr>\n<tr><td>Windows Credential Manager</td><td>Provider credentials, Hugging Face token and normally the license key.</td></tr>\n<tr><td><code>%USERPROFILE%\\.ollama\\models</code></td><td>Ollama's default model storage.</td></tr>\n</tbody></table>\n<p>Uninstalling the app does not automatically delete projects or downloaded models. Back up anything you need before removing a workspace. Deactivate a store license and remove provider credentials in Settings before retiring a computer. If Windows cannot save the license key in Credential Manager, the preview may temporarily keep it in its local configuration.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h3 id=\"what-the-app-contacts\">Network connections</h3><ul><li>Package download services during engine setup and an update service when checking for a new version.</li><li>Hugging Face when retrieving a base model, with your token if the model is gated.</li><li>Ollama for inference and deployment, locally by default.</li><li>The license service when activating or checking a store key.</li><li>Anthropic or OpenAI only if configured as the Ask Soup provider.</li></ul>\n<p>If you change Ollama's address to another computer, the requests and deployment artifacts go to that address. Check it before sending private data.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h3 id=\"what-ask-soup-sends\">What Ask Soup sends</h3><p>Ask Soup sends the conversation and the context required to answer your question to the provider you select. This may contain project name, dataset statistics, settings, model and engine information, evaluation scores, job status, disk and memory estimates, and relevant tool responses. Log and error excerpts can include fragments of project text.</p>\n<p>Raw recorded conversations and detailed evaluation answers are counted rather than sent as part of ordinary project summaries. API keys and tokens are removed from tool context. If you ask the assistant to send a prompt to your deployed model and then interpret its answer, that answer also goes to the selected assistant provider after you approve the action.</p>\n<p>Choose Ollama on your own machine in Settings → Ask Soup to use a local provider. Hosted providers receive requests under their own policies; use their credential fields rather than pasting secrets into a chat.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h2 id=\"ask-soup-what-it-can-do-from-the-chat\">Ask Soup</h2><p>The optional assistant can explain data checks, model settings, memory estimates, past evaluations, training jobs and version history. It can navigate to the relevant station.</p>\n<p>Changes such as creating a project, importing a file, training, evaluating, deploying or switching versions require a confirmation card. Inspect the action and its consequences before confirming. Cancel leaves the project unchanged, and an unanswered card expires after ten minutes.</p>\n<p>The assistant does not reveal secrets or run arbitrary commands. Engine setup and a project containing custom executable grader code require direct interaction with their own screens. Small local models sometimes misunderstand requests: always read the proposed action.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h2 id=\"your-first-model\">Your first model</h2><h3>Create a project</h3><p>Open Projects and create a workspace. Choose the demo dataset to explore the workflow, or create a project for your own data.</p>\n<h3>Import examples</h3><p>Open Data and select a file. Supported formats include JSONL, JSON arrays, CSV and Parquet. Plain text is also accepted for text-only training, but it cannot supply question-and-answer evaluation rows by itself.</p>\n<p>Question/answer rows can use instruction and output fields, a messages array, or a ShareGPT-style conversations array. Review invalid rows and missing fields before continuing.</p>\n"
+    },
+    {
+      "kind": "code",
+      "language": "jsonl",
+      "code": "{\"instruction\":\"Classify the support ticket\",\"input\":\"My camera is not detected\",\"output\":\"Hardware\"}"
+    },
+    {
+      "kind": "html",
+      "html": "\n<p>Set aside test examples that the model will never learn from. The app attempts to reserve 10% of imported rows; very small datasets and groups of duplicate prompts may leave no holdout. Use your own test file in Evals in that case.</p>\n<h3>Train</h3><p>In Fine-tuning, choose a base model and check the fit estimate. The preview's default model is Qwen3-0.6B. Review training rows, sequence length, batch settings and memory estimate before selecting Train. Follow progress and saved checkpoints; validation loss, when recorded, measures a separate subset of training data.</p>\n<h3>Evaluate</h3><p>Open Evals and build questions from the held-out rows, or import a separately prepared test set. Select the general checks and run Get verdict. The result compares the trained model with its base, applying the task score and the general-check limits. SHIP means it passed these configured checks, not that every answer is correct.</p>\n<h3>Deploy and try</h3><p>With Ollama running, open Deploy and select the trained adapter to send it to Ollama. The app merges the weights and prepares an Ollama-compatible model. Open Playground to compare the model's answers with the base model on real examples before using it. The local model remains usable through Ollama independently of the training interface.</p>\n<p>For the underlying tools, see <a href=\"https://trysoup.dev/docs/training\">training</a>, <a href=\"https://trysoup.dev/docs/eval-gate\">evaluation</a> and <a href=\"https://trysoup.dev/docs/serving\">serving</a>.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h2 id=\"learning-from-a-grader\">Learning from a grader</h2><p>Fine-tuning also offers a grader-based workflow for tasks with objectively checkable answers. In the advanced model settings you can select exact-answer, mathematical or JSON-schema checks, or supply a project-owned Python grader. Check what each grader rewards and use separate test questions.</p>\n<p>Regular answer similarity is not the same as correctness. A grader that checks the final number, for example, may accept a response with flawed intermediate reasoning. Custom graders are code; inspect and approve them yourself.</p>\n<p>The published preview reports a single small arithmetic run on Qwen3-0.6B (84 training rows, 12 kept back, 19.4 minutes, 2.1 GB peak memory). Its reward improved, but much of the change was in answer format. No control run established a general improvement. Do not treat it as a benchmark for other tasks.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h2 id=\"keep-improving-it-the-loop\">Improve a deployed model</h2><p>After deployment, use feedback to train a candidate version without replacing the live model. The cycle records answers, lets you review and correct them, trains a candidate, compares it against the existing version and waits for your decision.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h3 id=\"record-answers\">Record answers</h3><p>Enable recording in Monitoring only if you want the project to retain replies. Playground can record conversations locally; your own application can connect through the project-specific access details shown in Monitoring. Keep the app access key private. Review which conversations are recorded before enabling this for other users.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h3 id=\"review-answers\">Review feedback</h3><p>Open the feedback inbox to mark useful answers, reject poor answers or write corrections. Review the prompts and the corrected response together. A rejected reply by itself is not a good training answer. The app tracks feedback that can become training examples, and keeps some corrections apart for a subsequent check.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h3 id=\"ready-to-improve\">Prepare an improvement run</h3><p>Make sure the deployed version, reviewed examples, free memory and disk space are available. A local judge model can help rephrase and compare correction questions. Without a judge, word-based comparisons have limited ability to distinguish equivalent answers. At least five corrections are required for the correction check.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h3 id=\"improve-model\">Train a candidate</h3><p>Choose Improve model from Versions or Improve now from the inbox. Read the confirmation and memory requirements. The job prepares feedback data, optionally combines it with original training examples, trains the candidate, evaluates and exports it, and prepares an Ollama version for comparison.</p>\n<p>Training and deployment reserve resources; during an improvement run, Ollama models may be unloaded and calls to your application may be delayed or fail. Keep the computer awake and wait for the result.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h3 id=\"read-the-loop-verdict\">Read the candidate verdict</h3><p>The candidate is compared with the previous version on corrections, held-aside edits and general test suites. Missing evidence can produce DON'T SHIP even if no regression was measured. Read the changes behind the verdict and compare answers in Playground.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h3 id=\"make-live-keep-roll-back\">Switch or roll back</h3><p>Try the candidate alongside the live version. Make it live only after you approve it; the previous version stays available for rollback. Keeping the old version leaves the existing deployment unchanged. The version timeline lets you switch back without retraining.</p>\n<p>Storage lists export and checkpoint usage. Review every proposed deletion before approving a cleanup. Models needed for rollback should remain available in Ollama.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h3 id=\"improve-automatically\">Automatic improvement</h3><p>Automatic improvement is off initially and configured per project under Monitoring. When the configured threshold of new usable feedback rows is reached, the app can start a local improvement job. It does not switch the deployed model automatically: each candidate waits for a decision. It also waits while jobs are active, checks are unavailable or another candidate is awaiting review. Projects that execute custom code cannot be started automatically.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h2 id=\"what-the-verdict-does-and-does-not-prove\">Understanding a verdict</h2><p>A verdict measures the particular task questions and general suites supplied to it. The initial test uses up to 50 held-out examples with answer matching or the task's grader. The improvement check measures corrected answers, kept-aside edits and suite regressions. Similarity scores can reward an incorrect answer; very small evaluation sets are especially unstable.</p>\n<p>The preview guide reports only a few runs on one small model and one laptop, including cases where a SHIP result disagreed with held-out quality. Compare actual replies and add meaningful independent checks before replacing a model.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h2 id=\"trial-and-license\">Trial and license</h2><p>The planned release has a 14-day trial beginning on first launch, without an account or payment information. Closed-testing access is provided separately with tester keys. A regular license can cover two computers; devices can be deactivated in Settings → License.</p>\n<p>When access expires, new training, verdict, deployment and improvement jobs stop. Existing project files and previously deployed Ollama models remain available. Soup Zero is still in final testing; there is no public purchase or download on this site.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h2 id=\"updates\">Updates</h2><p>The desktop preview checks for a new version on startup. In Settings → About, an available update can be downloaded, verified and installed. As of the source guide's snapshot, no public update has been released. Use releases from the project rather than third-party installers.</p>"
+    },
+    {
+      "kind": "html",
+      "html": "<h2 id=\"known-limits\">Known limits</h2><ul><li>Only Windows and NVIDIA GPU training are tested; CPU training is slow. Published times describe individual runs on the RTX 5070 Laptop GPU test machine.</li><li>The tiny demo data is for exploring the interface, not establishing model quality.</li><li>Ask Soup may produce incorrect suggestions, especially with small local models.</li><li>Reimporting changed training data requires retraining and rebuilding the independent checks; old evaluations can become stale.</li><li>One main training, evaluation, deployment or improvement job runs at a time. Chatting during these jobs uses additional memory.</li><li>Deployment can leave large merged model files and cached copies on disk. Unsaved edits may be lost on exit.</li></ul>"
+    },
+    {
+      "kind": "html",
+      "html": "<h2 id=\"when-something-goes-wrong\">Troubleshooting</h2><p>Open the Jobs panel to see progress and any error from the engine. Retry a failed setup or engine check; the engine repair option recreates its environment without removing projects.</p>\n<p>Logs are stored under <code>%LOCALAPPDATA%\\SoupZero\\logs</code> and <code>%LOCALAPPDATA%\\SoupZero\\jobs</code>. Settings → Diagnostics can collect a zip containing environment details and recent logs. The export masks credentials and some device information, but may still include project names, paths or snippets of prompts. Review it before sharing.</p>\n<p>Contact <a href=\"mailto:team@trysoup.dev\">team@trysoup.dev</a> with the app version, the operation that failed and the relevant error.</p>"
+    }
+  ]
+}

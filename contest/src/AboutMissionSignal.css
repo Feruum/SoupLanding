@@ -1,0 +1,80 @@
+/* A circuit-board trace travels through the existing editorial scene. Keep the
+   ink in the negative space and the content on its own untouched plane. */
+.about-mission-signal {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--site-content-inset, 0px);
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.about-mission-signal svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.about-mission-signal .mission-signal-mobile {
+  display: none;
+}
+.mission-signal-ascii {
+  stroke: #c18c6e;
+  stroke-width: 0.8;
+  opacity: 0.42;
+  vector-effect: non-scaling-stroke;
+}
+.mission-signal-track,
+.mission-signal-track-dashes,
+.mission-signal-copper {
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: bevel;
+  stroke-linecap: square;
+}
+.mission-signal-track {
+  stroke: #3d2a20;
+  stroke-width: 9;
+}
+.mission-signal-track-dashes {
+  stroke: #98634a;
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+  opacity: 0.55;
+}
+.mission-signal-copper {
+  stroke: #e58b61;
+  stroke-width: 3.5;
+}
+.mission-signal-pad {
+  fill: #f2ac84;
+  stroke: #7c4d35;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.mission-signal-pad-outline {
+  stroke: #c77c55;
+  stroke-width: 1;
+  fill: #2b1d16;
+  vector-effect: non-scaling-stroke;
+}
+@media (max-width: 760px) {
+  .about-mission-signal .mission-signal-desktop {
+    display: none;
+  }
+  .about-mission-signal .mission-signal-mobile {
+    display: block;
+  }
+  .mission-signal-copper {
+    stroke-width: 2.5;
+  }
+  .mission-signal-track {
+    stroke-width: 6;
+  }
+  .mission-signal-ascii {
+    opacity: 0.28;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mission-signal-copper {
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

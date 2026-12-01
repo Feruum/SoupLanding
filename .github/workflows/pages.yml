@@ -37,7 +37,7 @@ jobs:
           ruby-version: '3.4'
       - run: gem install kramdown kramdown-parser-gfm --no-document
       - run: bin/build-news
-      - run: npm run build
+      - run: npm run build:legacy
       - run: npm run parity
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'

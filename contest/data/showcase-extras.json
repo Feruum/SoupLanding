@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "home": {
+    "modules": [
+      {
+        "projectId": "soup-cli",
+        "kind": "terminal",
+        "action": "Teach, check and run",
+        "color": "#d16e42",
+        "icon": "terminal"
+      },
+      {
+        "projectId": "layer-streaming",
+        "kind": "layers",
+        "action": "Part of Soup CLI",
+        "color": "#53a6a4",
+        "icon": "layers"
+      },
+      {
+        "projectId": "soup-zero",
+        "kind": "workspace",
+        "action": "Desktop app in development",
+        "color": "#9477c0",
+        "icon": "monitor"
+      },
+      {
+        "projectId": "soup-wall",
+        "kind": "shield",
+        "action": "Protect connected AI apps",
+        "color": "#c69c56",
+        "icon": "shield"
+      }
+    ],
+    "workflowTitle": "How the tools fit together",
+    "workflowCaption": "CLI TRAINING WORKFLOW",
+    "workflowInputs": ["Examples", "Config", "Base model"],
+    "workflowOutputs": ["Adapter", "Evaluation", "Export"],
+    "platformProjectId": "soup-cli",
+    "platformTitle": "Fine-tuning with Soup CLI",
+    "platformDescription": "CLI workflow",
+    "platformConnectTitle": "Set up a training run",
+    "platformConnectDescription": "Choose an open model and set up your training data and settings in a YAML file.",
+    "platformLocalTitle": "Hardware support",
+    "platformLocalDescription": "Train on a GPU or an Apple Silicon Mac, then serve or export the result.",
+    "platformTerminalTitle": "Training workflow",
+    "platformExamples": [
+      {
+        "id": "install",
+        "label": "Install",
+        "filename": "terminal",
+        "language": "shell",
+        "code": "soup init --template chat"
+      },
+      {
+        "id": "config",
+        "label": "Configure",
+        "filename": "soup.yaml · example excerpt",
+        "language": "yaml",
+        "code": "base: meta-llama/Llama-3.1-8B-Instruct\ntask: sft\ndata:\n  train: ./data/train.jsonl\n  format: alpaca"
+      },
+      {
+        "id": "train",
+        "label": "Train",
+        "filename": "terminal",
+        "language": "shell",
+        "code": "soup doctor --config soup.yaml\nsoup train --config soup.yaml"
+      }
+    ],
+    "platformNodes": [
+      {
+        "id": "examples",
+        "title": "Examples",
+        "file": "train.jsonl",
+        "icon": "file",
+        "color": "#ce8153"
+      },
+      {
+        "id": "config",
+        "title": "Configuration",
+        "file": "soup.yaml",
+        "icon": "terminal",
+        "color": "#c69c56"
+      },
+      {
+        "id": "model",
+        "title": "Open model",
+        "file": "Base weights",
+        "icon": "chip",
+        "color": "#9d93c6"
+      },
+      {
+        "id": "adapter",
+        "title": "LoRA adapter",
+        "file": "Fine-tuned output",
+        "icon": "layers",
+        "color": "#6caa91"
+      }
+    ],
+    "platformTechs": [
+      {
+        "icon": "chip",
+        "label": "GPU"
+      },
+      {
+        "icon": "monitor",
+        "label": "Apple Silicon"
+      },
+      {
+        "icon": "layers",
+        "label": "LoRA"
+      },
+      {
+        "icon": "file",
+        "label": "GGUF"
+      }
+    ]
+  },
+  "team": {
+    "founders": [
+      {
+        "name": "Rafik Mamedov",
+        "role": "Co-Founder & CEO",
+        "note": "Leads the company behind Soup.",
+        "links": [
+          {
+            "label": "LinkedIn",
+            "url": "https://kz.linkedin.com/in/rafik-mamedov-832789448"
+          }
+        ],
+        "source": "https://trysoup.dev/about"
+      },
+      {
+        "name": "Alpamys Makazhan",
+        "role": "Founder & CTO",
+        "note": "Creator and lead maintainer of Soup CLI.",
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/MakazhanAlpamys"
+          },
+          {
+            "label": "LinkedIn",
+            "url": "https://www.linkedin.com/in/justalpamys"
+          }
+        ],
+        "source": "https://trysoup.dev/about"
+      }
+    ],
+    "contributors": [
+      {
+        "name": "Salil Mhatre",
+        "role": "Open-source contributor",
+        "note": "CLI tooling, diagnostics and Docker support.",
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/Deadpool2000"
+          }
+        ],
+        "source": "https://github.com/MakazhanAlpamys/Soup/blob/main/CONTRIBUTORS.md"
+      },
+      {
+        "name": "Chinmaya Sahu",
+        "role": "Open-source contributor",
+        "note": "Training examples, recipes and tests.",
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/csking101"
+          }
+        ],
+        "source": "https://github.com/MakazhanAlpamys/Soup/blob/main/CONTRIBUTORS.md"
+      },
+      {
+        "name": "Darsh",
+        "role": "Open-source contributor",
+        "note": "Model training and vocabulary support.",
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/CODING-DARSH"
+          }
+        ],
+        "source": "https://github.com/MakazhanAlpamys/Soup/blob/main/CONTRIBUTORS.md"
+      },
+      {
+        "name": "Srinivasan R",
+        "role": "Open-source contributor",
+        "note": "Training recipes, configuration and tests.",
+        "links": [
+          {
+            "label": "GitHub",
+            "url": "https://github.com/Srinivasan8888"
+          }
+        ],
+        "source": "https://github.com/MakazhanAlpamys/Soup/blob/main/CONTRIBUTORS.md"
+      }
+    ],
+    "description": "Based in Astana, with contributors around the world.",
+    "join": {
+      "title": "Contribute to Soup",
+      "description": "Tell us what you’d like to work on, or contribute to an open-source project.",
+      "contributeUrl": "https://github.com/MakazhanAlpamys/Soup/blob/main/CONTRIBUTING.md",
+      "cardTitles": [
+        "AI engineering and model tooling",
+        "Frontend, backend and infrastructure",
+        "Testing, documentation and open source"
+      ]
+    }
+  },
+  "about": {
+    "title": "AI tools built in Astana",
+    "mission": "Train and run AI locally"
+  },
+  "archive": {
+    "projectId": "soup-cli",
+    "version": "0.77.0",
+    "sourceUrl": "https://trysoup.dev/docs"
+  },
+  "popularity": true,
+  "decorations": {
+    "world": true
+  }
+}

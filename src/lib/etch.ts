@@ -46,9 +46,9 @@ type Ttfx = {
   ) => Session
 }
 
-const SCRIPT = '/ttfx/0.3.2/ttfx.js'
+const SCRIPT = '/0.3.2/ttfx.js'
 /** Every effect in one build: the one the screensaver page already ships. */
-const WASM = '/ttfx/effects/all.wasm'
+const WASM = '/effects/all.wasm'
 /**
  * What plays unless the address says otherwise (?etch=beams): a different
  * effect each time, drawn from the whole set, never the same one twice
@@ -166,13 +166,15 @@ const BLOCK = 0x2588
 let loading: Promise<Ttfx> | null = null
 
 /** The engine, fetched and instantiated once per page. */
-function load(): Promise<Ttfx> {
+function load(assetBase: string): Promise<Ttfx> {
   loading ??= (async () => {
     // A full URL, so the dev server hands the file over as-is: it lives in
     // public/, outside the module graph, the way any static asset does.
-    const url = new URL(SCRIPT, window.location.origin).href
+    const url = new URL(`${assetBase}${SCRIPT}`, window.location.href).href
     const mod = (await import(/* @vite-ignore */ url)) as Ttfx
-    await mod.default({ module_or_path: WASM })
+    await mod.default({
+      module_or_path: new URL(`${assetBase}${WASM}`, window.location.href).href,
+    })
     return mod
   })()
   return loading
@@ -400,8 +402,9 @@ export async function startEtch(
   height: number,
   palette: string[],
   effect: string = DEFAULT_EFFECT,
+  assetBase = '/ttfx',
 ): Promise<Etch> {
-  const ttfx = await load()
+  const ttfx = await load(assetBase)
   const { text, columns, lines } = toText(rows, width, height)
   const { dx, dy } = measureOffset(ttfx, text, columns, lines, rows, effect)
   const stepsPerSecond = STEPS[effect] ?? DEFAULT_STEPS

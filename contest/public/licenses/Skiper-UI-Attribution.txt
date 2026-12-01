@@ -1,0 +1,5 @@
+Skiper 19 — scroll-linked SVG path drawing
+Source: Skiper UI, supplied component Skiper19 by @gurvinder-singh02 (https://gxuri.me).
+The supplied code permits use and modification in personal and commercial projects, with attribution required for the free version.
+Soup adapts the Motion useScroll/useTransform/pathLength technique with independently authored circuit geometry, colors, glyph artwork and responsive layout.
+Original component notes inspiration from https://comgio.ai/.

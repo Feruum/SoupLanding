@@ -1,0 +1,735 @@
+/* Soup's kinetic About: actual bitmap shapes, square cards, native scroll. */
+.company-hero .company-cover-copy {
+  display: grid;
+  gap: 24px;
+  min-width: 0;
+  justify-items: center;
+}
+.company-cover-heading,
+.company-cover-main {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  justify-items: center;
+}
+.company-cover-heading > h1 {
+  font-size: clamp(48px, 6.2vw, 100px);
+}
+.company-cover-tagline {
+  max-width: 56ch;
+  color: var(--secondary);
+  font-size: clamp(17px, 1.8vw, 23px);
+  line-height: 1.6;
+}
+.company-cover-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.company-hero.company-studio-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  text-align: start;
+  padding: 0;
+}
+.company-studio-cover .company-cover-copy {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+  align-items: end;
+  justify-items: start;
+  gap: var(--section-pad);
+  padding: clamp(30px, 4vw, 65px) var(--section-pad);
+  width: 100%;
+}
+.company-studio-cover .company-cover-heading,
+.company-studio-cover .company-cover-main {
+  justify-items: start;
+}
+.company-studio-cover .company-cover-actions {
+  justify-content: flex-start;
+}
+.about-brand-stage,
+.studio-placeholder {
+  min-height: clamp(310px, 38vw, 640px);
+  min-width: 0;
+  position: relative;
+  background: var(--surface);
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+}
+.about-brand-stage {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  cursor: crosshair;
+}
+.studio-grid {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--accent) 9%, transparent),
+      transparent 66%
+    ),
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--accent-light) 42%, transparent) 1px,
+      transparent 1.4px
+    );
+  background-size:
+    auto,
+    12px 12px;
+  mask-image: radial-gradient(
+    ellipse at center,
+    #000 12%,
+    #0009 58%,
+    transparent 96%
+  );
+  pointer-events: none;
+}
+.studio-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  opacity: 0;
+  background: var(--accent-light);
+  pointer-events: none;
+}
+.studio-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  top: 20px;
+  left: 20px;
+  border-left: 1px solid var(--accent-light);
+  border-top: 1px solid var(--accent-light);
+  pointer-events: none;
+}
+.studio-corner.bottom {
+  top: auto;
+  left: auto;
+  right: 20px;
+  bottom: 20px;
+  border: 0;
+  border-right: 1px solid var(--accent-light);
+  border-bottom: 1px solid var(--accent-light);
+}
+.studio-caption {
+  position: absolute;
+  inset: 22px var(--section-pad) auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+  color: var(--muted);
+  font: 11px/1.5 var(--font-mono);
+  letter-spacing: 0.065em;
+  z-index: 2;
+}
+.studio-caption-bottom {
+  inset: auto var(--section-pad) 22px;
+  justify-content: space-between;
+}
+.studio-scroll-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.about-letter-row {
+  position: relative;
+  z-index: 1;
+  width: min(85%, 1390px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(7px, 2.5vw, 48px);
+  perspective: 760px;
+  align-items: center;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+.about-pixel-letter {
+  display: block;
+  transform-style: preserve-3d;
+  transform-origin: center;
+  min-width: 0;
+}
+.about-pixel-letter > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+:root[data-theme='light'] .about-glyph-band.band-0 {
+  fill: #9e4326;
+}
+:root[data-theme='light'] .about-glyph-band.band-1 {
+  fill: #c0512d;
+}
+:root[data-theme='light'] .about-glyph-band.band-2 {
+  fill: #77331e;
+}
+.studio-trail {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.studio-stamp {
+  position: absolute;
+  width: 82px;
+  height: 82px;
+  margin: -41px 0 0 -41px;
+  background: color-mix(in srgb, var(--project-deep) 85%, var(--bg));
+  border: 2px solid var(--project-accent);
+  box-shadow: 5px 5px 0 var(--bg);
+  display: grid;
+  gap: 4px;
+  align-content: center;
+  justify-items: center;
+  color: var(--project-accent);
+  font: 10px var(--font-mono);
+}
+.studio-curtain {
+  position: absolute;
+  z-index: 4;
+  inset: -1px 0 -40px;
+  display: grid;
+  place-items: center;
+  color: #f7d4c4;
+  background:
+    radial-gradient(circle, #f7d4c430 1px, transparent 1.5px) 0 0 / 12px 12px,
+    #8c351e;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 91%,
+    83% 91%,
+    83% 95%,
+    66% 95%,
+    66% 99%,
+    34% 99%,
+    34% 95%,
+    17% 95%,
+    17% 91%,
+    0 91%
+  );
+  pointer-events: none;
+  font: 13px var(--font-mono);
+}
+@keyframes studio-curtain-out {
+  0%,
+  15% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-112%);
+  }
+}
+@keyframes studio-scan-in {
+  from {
+    transform: translateY(0);
+    opacity: 0.58;
+  }
+  to {
+    transform: translateY(var(--studio-scan-distance, 440px));
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-curtain {
+    animation: studio-curtain-out 680ms var(--ease-out) both;
+  }
+  .studio-scan {
+    animation: studio-scan-in 900ms 240ms var(--ease-out) both;
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .studio-curtain,
+  .studio-scan,
+  .studio-pointer-hint {
+    display: none;
+  }
+}
+/* Skiper 52-inspired actual layout expansion, not a static tabbed panel. */
+.company-workflow {
+  min-width: 0;
+  border-block: 1px solid var(--line);
+  padding: var(--section-pad);
+}
+.workflow-section-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: end;
+  gap: 24px;
+  margin-bottom: clamp(24px, 4vw, 52px);
+}
+.workflow-section-heading h2 {
+  font: 550 clamp(30px, 4.1vw, 65px)/1.08 var(--font-sans);
+  letter-spacing: -0.05em;
+  margin-top: 14px;
+}
+.workflow-section-heading > div:last-child {
+  color: var(--secondary);
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.workflow-section-heading .meta-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.workflow-gallery-placeholder {
+  min-height: 560px;
+}
+.workflow-gallery {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 2px;
+}
+.workflow-card {
+  min-width: 0;
+  grid-column: span 3;
+  min-height: clamp(225px, 18vw, 290px);
+  background:
+    radial-gradient(
+        circle,
+        color-mix(in srgb, var(--project-accent) 25%, transparent) 1px,
+        transparent 1.2px
+      )
+      right bottom / 12px 12px,
+    linear-gradient(
+      125deg,
+      var(--surface) 40%,
+      color-mix(in srgb, var(--project-deep) 62%, var(--surface))
+    );
+  border: 1px solid color-mix(in srgb, var(--project-accent) 36%, var(--line));
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+.workflow-gallery[data-expanded='true'] .workflow-card {
+  grid-column: span 2;
+  min-height: 155px;
+}
+.workflow-gallery .workflow-card[data-active='true'] {
+  grid-column: 1/-1;
+  order: -1;
+  min-height: 0;
+}
+.workflow-tile {
+  min-width: 0;
+  width: 100%;
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: clamp(18px, 2.5vw, 36px);
+  background: none;
+  border: 0;
+  text-align: start;
+  color: var(--fg);
+}
+.workflow-card-icon {
+  position: absolute;
+  right: clamp(22px, 4vw, 55px);
+  top: 32px;
+  display: grid;
+  place-items: center;
+  padding: 22px;
+  background: var(--bg);
+  border: 1px solid var(--project-accent);
+  color: var(--project-accent);
+  box-shadow: 8px 8px 0
+    color-mix(in srgb, var(--project-accent) 18%, transparent);
+  transition: transform 280ms var(--ease-out);
+  transform: rotate(-5deg);
+}
+.workflow-tile:hover .workflow-card-icon {
+  transform: rotate(0) translateY(-5px);
+}
+.workflow-card-title {
+  position: relative;
+  z-index: 1;
+  font: 550 clamp(32px, 4.1vw, 68px)/1.08 var(--font-sans);
+  letter-spacing: -0.055em;
+}
+.workflow-card-title i {
+  font-style: normal;
+  color: var(--project-accent);
+}
+.workflow-card-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--secondary);
+  font: 12px/1.45 var(--font-mono);
+  padding-right: 30px;
+}
+.workflow-card-expand {
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--project-accent);
+  background: var(--bg);
+  color: var(--project-accent);
+  font: 21px/1 var(--font-mono);
+}
+.workflow-gallery[data-expanded='true']
+  .workflow-card:not([data-active='true'])
+  .workflow-card-icon {
+  padding: 9px;
+  right: 14px;
+  top: 15px;
+  box-shadow: 3px 3px 0
+    color-mix(in srgb, var(--project-accent) 18%, transparent);
+}
+.workflow-gallery[data-expanded='true']
+  .workflow-card:not([data-active='true'])
+  .workflow-card-icon
+  > svg {
+  width: 22px;
+  height: 22px;
+}
+.workflow-gallery[data-expanded='true']
+  .workflow-card:not([data-active='true'])
+  .workflow-card-title {
+  font-size: clamp(19px, 2.4vw, 33px);
+}
+.workflow-gallery[data-expanded='true']
+  .workflow-card:not([data-active='true'])
+  .workflow-card-summary {
+  display: none;
+}
+.workflow-card[data-active='true'] .workflow-tile {
+  flex: none;
+  min-height: 110px;
+  padding-top: 48px;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--project-accent) 24%, var(--line));
+}
+.workflow-card[data-active='true'] .workflow-card-icon {
+  display: none;
+}
+.workflow-expanded-content {
+  min-height: 246px;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(24px, 4vw, 60px);
+  align-items: center;
+  padding: clamp(20px, 3vw, 42px);
+}
+.workflow-stage-copy {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+}
+.workflow-stage-copy p {
+  max-width: 64ch;
+  color: var(--secondary);
+  font-size: clamp(16px, 1.7vw, 21px);
+  line-height: 1.6;
+}
+.workflow-project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid color-mix(in srgb, var(--project-accent) 50%, var(--line));
+  padding: 12px 16px;
+  background: var(--surface);
+  color: var(--project-accent);
+  font: 12px var(--font-mono);
+}
+.workflow-project-link:hover {
+  background: color-mix(in srgb, var(--project-accent) 10%, var(--surface));
+}
+.workflow-route {
+  min-height: 170px;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(10px, 0.26fr) 80px minmax(10px, 0.26fr)
+    minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--project-accent) 30%, var(--line));
+}
+.workflow-route-node {
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 11px;
+  padding: 13px 5px;
+  min-height: 82px;
+  color: var(--project-accent);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.workflow-route-node span {
+  color: var(--secondary);
+  font: 11px/1.4 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+.workflow-route-mark {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--surface);
+  border: 1px solid var(--project-accent);
+  color: var(--project-accent);
+}
+.workflow-route i {
+  height: 1px;
+  position: relative;
+  background: var(--project-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workflow-route i::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -3px;
+    width: 100%;
+    height: 7px;
+    background: linear-gradient(var(--project-accent), var(--project-accent))
+      left center / 7px 7px no-repeat;
+    animation: workflow-packet 850ms 150ms steps(12, end) both;
+  }
+  .workflow-route i:nth-of-type(2)::after {
+    animation-delay: 480ms;
+  }
+  @keyframes workflow-packet {
+    0% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+    12%,
+    88% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(calc(100% - 7px));
+      opacity: 0;
+    }
+  }
+}
+.studio-credit {
+  margin-top: 14px;
+  text-align: end;
+  color: var(--muted);
+  font: 10px/1.5 var(--font-mono);
+}
+.studio-credit a:hover {
+  color: var(--accent-light);
+}
+.company-page .company-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: var(--section-pad);
+}
+.company-contact-copy {
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.company-community {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+.company-community .link-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.company-community .data-link {
+  justify-content: space-between;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .company-studio-cover .company-cover-copy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .company-cover-heading > h1 {
+    font-size: clamp(40px, 8vw, 70px);
+  }
+  .workflow-section-heading,
+  .workflow-expanded-content,
+  .company-page .company-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workflow-gallery {
+    gap: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .about-brand-stage,
+  .studio-placeholder {
+    min-height: 255px;
+  }
+  .studio-caption {
+    font-size: 9px;
+  }
+  .studio-caption-bottom {
+    justify-content: flex-end;
+  }
+  .studio-pointer-hint {
+    display: none;
+  }
+  .about-letter-row {
+    width: 84%;
+    gap: 7px;
+  }
+  .workflow-section-heading > div:last-child {
+    font-size: 15px;
+    gap: 10px;
+  }
+  .workflow-gallery {
+    gap: 6px;
+  }
+  .workflow-card {
+    min-height: 165px;
+  }
+  .workflow-card-icon {
+    top: 35px;
+    right: 10px;
+    padding: 9px;
+    box-shadow: 3px 3px 0
+      color-mix(in srgb, var(--project-accent) 18%, transparent);
+  }
+  .workflow-card-icon > svg {
+    width: 28px;
+    height: 28px;
+  }
+  .workflow-tile {
+    padding: 10px;
+    gap: 6px;
+  }
+  .workflow-card-title {
+    font-size: 28px;
+  }
+  .workflow-card-summary {
+    font-size: 9px;
+    line-height: 1.33;
+    gap: 3px;
+    padding-right: 0;
+    max-width: 90%;
+  }
+  .workflow-card-expand {
+    width: 19px;
+    height: 19px;
+    font-size: 15px;
+    right: 6px;
+    bottom: auto;
+    top: 7px;
+  }
+  .workflow-gallery[data-expanded='true']
+    .workflow-card:not([data-active='true']) {
+    min-height: 100px;
+  }
+  .workflow-gallery[data-expanded='true']
+    .workflow-card:not([data-active='true'])
+    .workflow-card-icon {
+    top: 26px;
+    right: 8px;
+    padding: 5px;
+  }
+  .workflow-gallery[data-expanded='true']
+    .workflow-card:not([data-active='true'])
+    .workflow-card-title {
+    font-size: 17px;
+  }
+  .workflow-card[data-active='true'] .workflow-tile {
+    min-height: 85px;
+    padding-top: 35px;
+  }
+  .workflow-expanded-content {
+    min-height: 0;
+    padding: 12px;
+    gap: 16px;
+  }
+  .workflow-stage-copy {
+    gap: 14px;
+  }
+  .workflow-route {
+    min-height: 110px;
+    grid-template-columns: minmax(0, 1fr) 9px 44px 9px minmax(0, 1fr);
+    padding: 6px;
+    gap: 3px;
+  }
+  .workflow-route-mark > svg {
+    width: 24px;
+    height: 24px;
+  }
+  .workflow-route-node {
+    min-height: 65px;
+    padding: 7px 3px;
+    gap: 5px;
+  }
+  .workflow-route-node svg {
+    width: 21px;
+    height: 21px;
+  }
+  .workflow-route-node span {
+    font-size: 9px;
+  }
+  .company-community .link-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (hover: none) {
+  .studio-pointer-hint {
+    display: none;
+  }
+  .about-brand-stage {
+    cursor: default;
+  }
+}
+
+.company-community .data-link-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+.company-community .data-link-identity > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.company-community .data-link svg {
+  flex: none;
+}
+.company-community .data-link svg.community-platform-icon {
+  color: var(--secondary);
+}
+.company-community .data-link:hover svg.community-platform-icon {
+  color: var(--accent-light);
+}

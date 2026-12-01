@@ -1,0 +1,36 @@
+/* Product diagrams are visible immediately; each scene owns its visual surface. */
+.product-hero-stage.product-hero-stage--snapshot {
+  padding-block: clamp(28px, 3.5vw, 50px);
+}
+.product-hero-stage > .product-snapshot {
+  --snapshot-ink: #74d4d0;
+  --snapshot-rule: #3a3735;
+  --snapshot-muted: #b7ada7;
+  display: grid;
+  gap: clamp(14px, 1.7vw, 23px);
+  min-height: 0;
+  padding: clamp(18px, 2.5vw, 32px);
+  border: 1px solid color-mix(in srgb, var(--snapshot-ink) 55%, #111010);
+  animation: none !important;
+  font-size: clamp(12px, 1.05vw, 14px);
+  line-height: 1.6;
+}
+.product-snapshot[data-kind='shield'] {
+  --snapshot-ink: #e0bd85;
+}
+.product-snapshot[data-kind='workspace'] {
+  --snapshot-ink: #bdabea;
+}
+.snapshot-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 7px 18px;
+  color: var(--snapshot-muted);
+}
+.snapshot-heading small {
+  color: var(--snapshot-ink);
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: 0.08em;
+}

@@ -254,6 +254,8 @@ type Props = {
    * goes home. The hover glow and the pointer cursor come with it either way.
    */
   onGlyphPress?: () => void
+  /** Contest starts with a readable wordmark and loads effects on demand. */
+  effectActivation?: 'legacy' | 'interaction'
 }
 
 export function HeroPixelField({
@@ -262,6 +264,7 @@ export function HeroPixelField({
   glyph = WORDMARK_GLYPH,
   stampGlyph,
   onGlyphPress,
+  effectActivation = 'legacy',
 }: Props) {
   // The press handler is read from inside an effect that must outlive every
   // render, so it arrives by ref: putting it in the dependency list would
@@ -365,12 +368,13 @@ export function HeroPixelField({
     // that the word had to be shown already, there is nothing to reveal,
     // and the effects wait for a theme change instead. Answered once for
     // the page: this setup runs again whenever the home page re-renders.
-    const held = wordWasHeld()
+    const legacy = effectActivation === 'legacy'
+    const held = legacy && wordWasHeld()
     /** Until the first cut has begun, the word's cells stay dark. */
     let awaitingFirstEtch = isHero && !reducedMotion && held
     let etchToken = 0
     let disposed = false
-    if (isHero && !reducedMotion) void loadMusic()
+    if (legacy && isHero && !reducedMotion) void loadMusic()
     const bandsNow = new Float32Array(BANDS)
     let beatPulse = 0
 
@@ -385,6 +389,7 @@ export function HeroPixelField({
         glyph.height,
         [palette.lit, palette.hover, palette.crest],
         resolveEffect(effect),
+        legacy ? undefined : './ttfx',
       )
         .then((next) => {
           if (token !== etchToken || disposed) {
@@ -416,7 +421,7 @@ export function HeroPixelField({
       buildRestInks()
       if (reducedMotion) {
         if (canDraw()) draw(0)
-      } else if (isHero) {
+      } else if (isHero && legacy) {
         if (pickerOpen) etchPending = true
         else beginEtch()
       }
@@ -1199,7 +1204,7 @@ export function HeroPixelField({
         pings = []
         bandsNow.fill(0)
         beatPulse = 0
-      } else if (isHero) void loadMusic()
+      } else if (legacy && isHero) void loadMusic()
       startDrawing()
     }
     motionMedia.addEventListener('change', onMotionPreference)
@@ -1261,7 +1266,7 @@ export function HeroPixelField({
       window.removeEventListener('contextmenu', onPointerCancel)
       if (isHero) window.dispatchEvent(new CustomEvent(GRID_CLEAR_EVENT))
     }
-  }, [onPainted, isHero, glyph, stampGlyph])
+  }, [onPainted, isHero, glyph, stampGlyph, effectActivation])
 
   return (
     <canvas

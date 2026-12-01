@@ -1,0 +1,1213 @@
+{
+  "soup-cli": {
+    "scene": {
+      "kind": "terminal",
+      "title": "Soup CLI command examples",
+      "steps": []
+    },
+    "detailStory": {
+      "title": "Fine-tune and export a model",
+      "text": "Prepare a training run, test the fine-tuned model and export it with Soup CLI.",
+      "secondaryTitle": "Import an existing configuration",
+      "secondaryText": "Import an existing configuration, then serve or export the trained model."
+    },
+    "featureSections": [],
+    "featureEvidence": {
+      "Teach a task": {
+        "label": "Supervised fine-tuning",
+        "items": [],
+        "source": "https://trysoup.dev/docs/getting-started",
+        "examples": [
+          {
+            "name": "Training data",
+            "title": "data/train.jsonl",
+            "code": "{\"instruction\":\"Classify the support ticket\",\"input\":\"My camera is not detected\",\"output\":\"Hardware\"}"
+          },
+          {
+            "name": "Configuration",
+            "title": "soup.yaml",
+            "code": "base: meta-llama/Llama-3.1-8B-Instruct\ntask: sft\ndata:\n  train: ./data/train.jsonl\n  format: alpaca\noutput: ./output"
+          },
+          {
+            "name": "Train",
+            "title": "Terminal · training entry point",
+            "code": "$ soup train --config soup.yaml",
+            "rows": [
+              {
+                "label": "Input",
+                "value": "Your examples + soup.yaml"
+              },
+              {
+                "label": "Artifact",
+                "value": "LoRA adapter"
+              },
+              {
+                "label": "Next step",
+                "value": "Evaluate the trained model"
+              }
+            ]
+          }
+        ]
+      },
+      "Align it": {
+        "label": "Preference data",
+        "items": [],
+        "source": "https://trysoup.dev/docs/dpo-training-guide",
+        "examples": [
+          {
+            "name": "DPO",
+            "title": "preference pair",
+            "rows": [
+              {
+                "label": "Prompt",
+                "value": "My camera is not detected. What should I do?"
+              },
+              {
+                "label": "Chosen",
+                "value": "Check the cable and device settings.",
+                "tone": "positive"
+              },
+              {
+                "label": "Rejected",
+                "value": "I do not know.",
+                "tone": "negative"
+              }
+            ],
+            "code": "$ soup train --config dpo.yaml"
+          },
+          {
+            "name": "ORPO",
+            "title": "Preference comparison",
+            "rows": [
+              {
+                "label": "Prompt",
+                "value": "How can I update my profile?"
+              },
+              {
+                "label": "Preferred",
+                "value": "Open account settings and edit your profile.",
+                "tone": "positive"
+              },
+              {
+                "label": "Non-preferred",
+                "value": "Try something else.",
+                "tone": "negative"
+              }
+            ]
+          },
+          {
+            "name": "KTO",
+            "title": "Example feedback records",
+            "rows": [
+              {
+                "label": "Response 01",
+                "value": "Useful and relevant",
+                "tone": "positive"
+              },
+              {
+                "label": "Response 02",
+                "value": "Unhelpful or off-topic",
+                "tone": "negative"
+              }
+            ]
+          }
+        ]
+      },
+      "Bring a config": {
+        "label": "Configuration migration",
+        "items": [],
+        "source": "https://trysoup.dev/docs/migration",
+        "examples": [
+          {
+            "name": "LLaMA-Factory",
+            "title": "Migration · YAML to YAML",
+            "code": "$ soup migrate --from llamafactory config.yaml",
+            "rows": [
+              {
+                "label": "Source",
+                "value": "config.yaml"
+              },
+              {
+                "label": "Output",
+                "value": "soup.yaml"
+              },
+              {
+                "label": "Next",
+                "value": "Review the mapped settings"
+              }
+            ]
+          },
+          {
+            "name": "Axolotl",
+            "title": "Migration · Axolotl",
+            "code": "$ soup migrate --from axolotl config.yml",
+            "rows": [
+              {
+                "label": "Source",
+                "value": "config.yml"
+              },
+              {
+                "label": "Output",
+                "value": "soup.yaml"
+              }
+            ]
+          },
+          {
+            "name": "Unsloth",
+            "title": "Migration · notebook",
+            "code": "$ soup migrate --from unsloth finetune.ipynb",
+            "rows": [
+              {
+                "label": "Source",
+                "value": "finetune.ipynb"
+              },
+              {
+                "label": "Output",
+                "value": "soup.yaml"
+              }
+            ]
+          }
+        ]
+      },
+      "Decide to ship": {
+        "label": "Evaluation before release",
+        "items": [],
+        "source": "https://trysoup.dev/docs/soup-ship",
+        "examples": [
+          {
+            "name": "Compare",
+            "title": "Terminal · evaluate base and adapter",
+            "code": "$ soup ship \\\n  --base meta-llama/Llama-3.1-8B \\\n  --adapter ./output/adapter \\\n  --task-eval tasks.jsonl",
+            "rows": [
+              {
+                "label": "Baseline",
+                "value": "Base model"
+              },
+              {
+                "label": "Candidate",
+                "value": "Trained adapter"
+              },
+              {
+                "label": "Evidence",
+                "value": "Your task evaluation set"
+              }
+            ]
+          },
+          {
+            "name": "SHIP example",
+            "title": "release verdict",
+            "rows": [
+              {
+                "label": "Task performance",
+                "value": "Improved",
+                "tone": "positive"
+              },
+              {
+                "label": "Regression check",
+                "value": "Passed",
+                "tone": "positive"
+              },
+              {
+                "label": "Verdict",
+                "value": "SHIP",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "name": "Do not ship",
+            "title": "regression verdict",
+            "rows": [
+              {
+                "label": "Task performance",
+                "value": "Improved",
+                "tone": "positive"
+              },
+              {
+                "label": "Regression check",
+                "value": "Failed",
+                "tone": "negative"
+              },
+              {
+                "label": "Verdict",
+                "value": "DON’T SHIP",
+                "tone": "negative"
+              }
+            ]
+          }
+        ]
+      },
+      "Serve or export": {
+        "label": "Deployment targets",
+        "items": [],
+        "source": "https://trysoup.dev/docs/export",
+        "examples": [
+          {
+            "name": "API",
+            "title": "Local serving",
+            "code": "$ soup serve --model ./output --port 8000",
+            "rows": [
+              {
+                "label": "Model",
+                "value": "./output"
+              },
+              {
+                "label": "Interface",
+                "value": "OpenAI-compatible API"
+              }
+            ]
+          },
+          {
+            "name": "GGUF",
+            "title": "Export to GGUF",
+            "code": "$ soup export --model ./output --format gguf --quant q4_k_m",
+            "rows": [
+              {
+                "label": "Format",
+                "value": "GGUF"
+              },
+              {
+                "label": "Target",
+                "value": "Ollama / llama.cpp"
+              }
+            ]
+          },
+          {
+            "name": "ONNX",
+            "title": "Export to ONNX",
+            "code": "$ soup export --model ./output --format onnx",
+            "rows": [
+              {
+                "label": "Format",
+                "value": "ONNX"
+              },
+              {
+                "label": "Input",
+                "value": "Trained model"
+              }
+            ]
+          },
+          {
+            "name": "TensorRT",
+            "title": "Export for TensorRT-LLM",
+            "code": "$ soup export --model ./output --format tensorrt",
+            "rows": [
+              {
+                "label": "Format",
+                "value": "TensorRT-LLM"
+              },
+              {
+                "label": "Input",
+                "value": "Trained model"
+              }
+            ]
+          }
+        ]
+      },
+      "Train on a Mac": {
+        "label": "Apple Silicon / MLX",
+        "items": [],
+        "source": "https://trysoup.dev/docs/mlx-backend",
+        "examples": [
+          {
+            "name": "Install",
+            "title": "Terminal · Apple Silicon",
+            "code": "$ pip install \"soup-cli[mlx]\"",
+            "rows": [
+              {
+                "label": "Backend",
+                "value": "MLX"
+              },
+              {
+                "label": "Hardware",
+                "value": "Apple Silicon"
+              }
+            ]
+          },
+          {
+            "name": "Configure",
+            "title": "soup.yaml · MLX excerpt",
+            "code": "base: mlx-community/Llama-3.1-8B-Instruct-4bit\nbackend: mlx\ntask: sft\ndata:\n  train: data.jsonl\n  format: chatml"
+          }
+        ]
+      }
+    },
+    "preview": {
+      "title": "Example training workflow",
+      "code": "$ soup train --config soup.yaml",
+      "rows": [
+        {
+          "label": "Data",
+          "value": "./data/train.jsonl"
+        },
+        {
+          "label": "Config",
+          "value": "soup.yaml"
+        },
+        {
+          "label": "Output",
+          "value": "Model adapter"
+        }
+      ],
+      "flow": ["Examples", "YAML", "Adapter"]
+    },
+    "lab": {
+      "commandPrefix": "soup",
+      "commands": [
+        {
+          "name": "init",
+          "args": "--template chat",
+          "caption": "Example configuration",
+          "rows": [
+            ["template", "chat"],
+            ["file", "soup.yaml"]
+          ]
+        },
+        {
+          "name": "doctor",
+          "args": "--config soup.yaml",
+          "caption": "Example preflight check",
+          "rows": [
+            ["config", "soup.yaml"],
+            ["dataset", "./data/train.jsonl"]
+          ]
+        },
+        {
+          "name": "train",
+          "args": "--config soup.yaml",
+          "caption": "Example training run",
+          "rows": [
+            ["task", "Supervised fine-tuning"],
+            ["adapter", "./output"]
+          ]
+        },
+        {
+          "name": "chat",
+          "args": "--model ./output",
+          "caption": "Example conversation",
+          "lang": "kk",
+          "rows": [
+            ["you", "Қошқардың мүйізіне ұқсайтын ою қалай аталады?"],
+            ["model", "Қошқармүйіз."]
+          ]
+        }
+      ],
+      "workflow": [
+        {
+          "label": "Train",
+          "icon": "terminal",
+          "feature": "Teach a task"
+        },
+        {
+          "label": "Evaluate",
+          "icon": "check",
+          "feature": "Decide to ship"
+        },
+        {
+          "label": "Deliver",
+          "icon": "chip",
+          "feature": "Serve or export"
+        }
+      ],
+      "migration": {
+        "feature": "Bring a config",
+        "command": "soup migrate",
+        "inputs": ["LLaMA-Factory", "Axolotl", "Unsloth"],
+        "outputs": ["GGUF", "ONNX", "TensorRT-LLM"]
+      },
+      "methodLabels": ["SFT", "DPO", "GRPO"]
+    },
+    "quickstartIntro": {
+      "title": "Train your first model",
+      "description": "Start in an empty folder and fine-tune a model you can chat with.",
+      "archiveLabel": "Archived guide",
+      "prerequisites": [
+        "Python 3.11–3.13 and a virtual environment.",
+        "CUDA-compatible GPU or Apple Silicon. CPU support is experimental.",
+        "Training data, separate test examples, and access to the base model."
+      ],
+      "source": "https://trysoup.dev/docs/getting-started"
+    },
+    "quickstart": [
+      {
+        "id": "install",
+        "title": "Install Soup",
+        "description": "Install the training dependencies in your Python environment and check your hardware.",
+        "file": "terminal",
+        "code": "soup doctor",
+        "navLabel": "Install",
+        "sceneLabel": "Environment setup"
+      },
+      {
+        "id": "configure",
+        "title": "Write the configuration",
+        "description": "Generate a YAML configuration, then set the model, task and dataset.",
+        "file": "terminal",
+        "code": "soup init --template chat",
+        "extra": {
+          "file": "soup.yaml · example excerpt",
+          "code": "base: meta-llama/Llama-3.1-8B-Instruct\ntask: sft\ndata:\n  train: ./data/train.jsonl\n  format: alpaca\noutput: ./output"
+        },
+        "navLabel": "Configure",
+        "sceneLabel": "Configuration"
+      },
+      {
+        "id": "data",
+        "title": "Add your examples",
+        "description": "Save examples in a local dataset with the input and the answer you want the model to learn.",
+        "file": "data/train.jsonl · example row",
+        "code": "{\"instruction\":\"Classify the support ticket\",\"input\":\"My camera is not detected\",\"output\":\"Hardware\"}",
+        "navLabel": "Data",
+        "sceneLabel": "Training examples"
+      },
+      {
+        "id": "train",
+        "title": "Train the model",
+        "description": "Check the configuration, then fine-tune the model on your own hardware.",
+        "file": "terminal",
+        "code": "soup doctor --config soup.yaml\nsoup train --config soup.yaml",
+        "navLabel": "Train",
+        "sceneLabel": "Fine-tuning"
+      },
+      {
+        "id": "check",
+        "title": "Check the trained model",
+        "description": "Use a held-out test set: examples the model did not train on. Compare the adapter with the base model on your task.",
+        "navLabel": "Check",
+        "sceneLabel": "Held-out evaluation"
+      },
+      {
+        "id": "adapter",
+        "title": "Use the adapter",
+        "description": "Chat with your trained model locally.",
+        "file": "terminal",
+        "code": "soup chat --model ./output",
+        "navLabel": "Use",
+        "sceneLabel": "Trained adapter"
+      }
+    ]
+  },
+  "layer-streaming": {
+    "scene": {
+      "kind": "layers",
+      "title": "Memory residency",
+      "steps": [
+        {
+          "label": "01",
+          "detail": "Layer 1 is in GPU memory. The other illustrated layers remain in ordinary memory."
+        },
+        {
+          "label": "02",
+          "detail": "Layer 2 is in GPU memory. The other illustrated layers remain in ordinary memory."
+        },
+        {
+          "label": "03",
+          "detail": "Layer 3 is in GPU memory. The other illustrated layers remain in ordinary memory."
+        },
+        {
+          "label": "04",
+          "detail": "Layer 4 is in GPU memory. The other illustrated layers remain in ordinary memory."
+        },
+        {
+          "label": "05",
+          "detail": "Layer 5 is in GPU memory. The other illustrated layers remain in ordinary memory."
+        }
+      ]
+    },
+    "detailStory": {
+      "title": "Keep the active layer in GPU memory",
+      "text": "The frozen weights stay outside VRAM. The current layer uses a reusable GPU buffer.",
+      "secondaryTitle": "Memory and throughput",
+      "secondaryText": "Activations, logits and trainable state still need memory. Moving frozen weights takes time, but frees GPU memory."
+    },
+    "featureSections": [
+      {
+        "title": "Stream the active layer",
+        "text": "Keep the frozen base outside VRAM and stream its layers through small reusable GPU buffers."
+      },
+      {
+        "title": "Measured laptop run",
+        "text": "8B fine-tuning on a laptop GPU."
+      },
+      {
+        "title": "Configure streaming",
+        "text": "Enable layer streaming in the training configuration and check the memory requirements."
+      },
+      {
+        "title": "Validation and limits",
+        "text": "Preprint, independent checks and limitations."
+      }
+    ],
+    "featureEvidence": {
+      "Stream the active layer": {
+        "label": "CPU store → VRAM buffers",
+        "items": [
+          "Keep LoRA adapters and optimizer state resident.",
+          "Overlap the next transfer with computation through buffered streaming."
+        ],
+        "source": "https://trysoup.dev/docs/layer-streaming",
+        "examples": [
+          {
+            "name": "CPU store",
+            "title": "Memory map · before transfer",
+            "rows": [
+              {
+                "label": "Frozen base",
+                "value": "One stored shard per decoder layer"
+              },
+              {
+                "label": "CPU RAM",
+                "value": "Holds the frozen weights"
+              },
+              {
+                "label": "GPU VRAM",
+                "value": "Reusable layer buffers + trainable state"
+              }
+            ]
+          },
+          {
+            "name": "Active layer",
+            "title": "Memory map · during computation",
+            "rows": [
+              {
+                "label": "CPU store",
+                "value": "Next layer ready for transfer"
+              },
+              {
+                "label": "GPU buffer",
+                "value": "Current layer weights"
+              },
+              {
+                "label": "Trainable state",
+                "value": "LoRA adapters and gradients"
+              }
+            ]
+          },
+          {
+            "name": "Next layer",
+            "title": "Memory map · reuse buffers",
+            "rows": [
+              {
+                "label": "Completed layer",
+                "value": "Frozen weights need not remain resident"
+              },
+              {
+                "label": "GPU buffer",
+                "value": "Reused for incoming weights"
+              },
+              {
+                "label": "CPU store",
+                "value": "Retains remaining frozen weights"
+              }
+            ]
+          }
+        ]
+      },
+      "Measured laptop run": {
+        "label": "Recorded experiment",
+        "items": [],
+        "source": "https://trysoup.dev/docs/layer-streaming",
+        "examples": [
+          {
+            "name": "Recorded result",
+            "title": "Laptop benchmark · published row",
+            "rows": [
+              {
+                "label": "Model",
+                "value": "Llama-3.1-8B-Instruct · NF4"
+              },
+              {
+                "label": "Hardware",
+                "value": "RTX 3050 Laptop"
+              },
+              {
+                "label": "Run settings",
+                "value": "Batch 1 · sequence length 512"
+              }
+            ]
+          }
+        ]
+      },
+      "Configure streaming": {
+        "label": "Training configuration",
+        "items": [
+          "Choose a supported quantization format and set the batch size."
+        ],
+        "source": "https://trysoup.dev/docs/layer-streaming",
+        "examples": [
+          {
+            "name": "Configuration",
+            "title": "soup.yaml · streaming excerpt",
+            "code": "training:\n  stream_layers: true\n  quantization: 4bit\n  stream_source: auto\n  stream_buffers: 2\n  batch_size: 1"
+          },
+          {
+            "name": "Train",
+            "title": "Terminal · same training entry point",
+            "code": "$ soup train --config soup.yaml",
+            "rows": [
+              {
+                "label": "Before training",
+                "value": "Pre-flight estimates peak memory"
+              },
+              {
+                "label": "Storage",
+                "value": "auto selects RAM or NVMe when appropriate"
+              },
+              {
+                "label": "Important",
+                "value": "Batch size must be concrete, not auto"
+              }
+            ]
+          }
+        ]
+      },
+      "Validation and limits": {
+        "label": "Independent verification",
+        "items": ["Check gradients separately from forward outputs."],
+        "source": "https://trysoup.dev/docs/external-validation",
+        "examples": [
+          {
+            "name": "Forward",
+            "title": "Verification · forward pass",
+            "rows": [
+              {
+                "label": "Reference",
+                "value": "Resident model with matching numerics"
+              },
+              {
+                "label": "Compare",
+                "value": "Output logits"
+              },
+              {
+                "label": "Environment",
+                "value": "Independent 8× H100 validation"
+              }
+            ]
+          },
+          {
+            "name": "Backward",
+            "title": "Verification · gradients",
+            "rows": [
+              {
+                "label": "Compare",
+                "value": "LoRA gradient tensors"
+              },
+              {
+                "label": "Historical finding",
+                "value": "NF4 defect at larger layers"
+              },
+              {
+                "label": "Follow-up",
+                "value": "Repair and verification documented"
+              }
+            ]
+          },
+          {
+            "name": "Limits",
+            "title": "What still consumes memory",
+            "rows": [
+              {
+                "label": "Weights",
+                "value": "Streaming reduces resident frozen weights"
+              },
+              {
+                "label": "Activations and logits",
+                "value": "Depend on batch and sequence length"
+              },
+              {
+                "label": "Storage",
+                "value": "Requires ordinary RAM or an appropriate disk tier"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "measurement": {
+      "expectedHighlights": [
+        {
+          "value": "3.32 GB",
+          "label": "peak video memory to fine-tune an 8B model"
+        },
+        {
+          "value": "4 GB",
+          "label": "laptop GPU used in the run"
+        },
+        {
+          "value": "119.6 tok/s",
+          "label": "training speed in that run"
+        }
+      ],
+      "requiredVersionSubstring": "0.72.2",
+      "featureTitle": "Measured laptop run",
+      "scope": "Soup CLI 0.72.2 · Llama-3.1-8B-Instruct (4-bit NF4) · RTX 3050 Laptop, 952 MHz · batch 1 · sequence 512 · before the NF4 gradient repair."
+    },
+    "preview": {
+      "title": "Measured training run · v0.72.2",
+      "showHighlights": true,
+      "flow": ["CPU RAM", "Active layer", "GPU"]
+    }
+  },
+  "soup-zero": {
+    "guideSlug": "soup-zero-guide",
+    "scene": {
+      "kind": "workspace",
+      "title": "Local AI workbench",
+      "steps": [
+        {
+          "label": "Teach",
+          "detail": "Teach the model a task using your examples."
+        },
+        {
+          "label": "Check",
+          "detail": "Compare model answers with the expected answers in your test set."
+        },
+        {
+          "label": "Run",
+          "detail": "Use the trained model locally."
+        }
+      ]
+    },
+    "detailStory": {
+      "title": "Soup CLI in a desktop app",
+      "text": "Soup Zero puts the existing Soup CLI tools in a desktop app.",
+      "secondaryTitle": "Available features",
+      "secondaryText": "Teach, Check and Run are available in Soup CLI. Soup Zero is in development."
+    },
+    "featureSections": [
+      {
+        "title": "Availability and plans"
+      }
+    ],
+    "featureEvidence": {
+      "Teach": {
+        "label": "Teach from your own files",
+        "items": [],
+        "examples": [
+          {
+            "name": "Training example",
+            "title": "teaching a task",
+            "rows": [
+              {
+                "label": "Input file",
+                "value": "examples.jsonl"
+              },
+              {
+                "label": "Task",
+                "value": "Classify support tickets"
+              },
+              {
+                "label": "Expected output",
+                "value": "Hardware / Billing / Account"
+              }
+            ]
+          }
+        ]
+      },
+      "Check": {
+        "label": "Test the answers",
+        "items": [],
+        "examples": [
+          {
+            "name": "Matching answer",
+            "title": "example evaluation",
+            "rows": [
+              {
+                "label": "Input",
+                "value": "My microphone is not working."
+              },
+              {
+                "label": "Expected",
+                "value": "Hardware"
+              },
+              {
+                "label": "Example answer",
+                "value": "Hardware",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "name": "Mismatch",
+            "title": "example evaluation",
+            "rows": [
+              {
+                "label": "Input",
+                "value": "How can I get a receipt?"
+              },
+              {
+                "label": "Expected",
+                "value": "Billing"
+              },
+              {
+                "label": "Example answer",
+                "value": "Account",
+                "tone": "negative"
+              }
+            ]
+          }
+        ]
+      },
+      "Run": {
+        "label": "Local model workflow",
+        "items": [],
+        "examples": [
+          {
+            "name": "Local answer",
+            "title": "local inference",
+            "rows": [
+              {
+                "label": "Model",
+                "value": "Your local trained model"
+              },
+              {
+                "label": "Example input",
+                "value": "How do I update my profile?"
+              },
+              {
+                "label": "Model answer",
+                "value": "Account"
+              }
+            ]
+          }
+        ]
+      },
+      "Availability and plans": {
+        "label": "Availability",
+        "items": [],
+        "source": "https://trysoup.dev/zero/guide",
+        "examples": [
+          {
+            "name": "Available today",
+            "title": "Available in Soup CLI",
+            "rows": [
+              {
+                "label": "Teach",
+                "value": "Train with your examples"
+              },
+              {
+                "label": "Check",
+                "value": "Evaluate against a test set"
+              },
+              {
+                "label": "Run",
+                "value": "Use a model locally"
+              }
+            ]
+          },
+          {
+            "name": "In development",
+            "title": "Planned desktop features",
+            "rows": [
+              {
+                "label": "Chat and files",
+                "value": "In development"
+              },
+              {
+                "label": "Tools and instructions",
+                "value": "In development"
+              },
+              {
+                "label": "Team features",
+                "value": "In development"
+              }
+            ]
+          }
+        ],
+        "badge": "STATUS"
+      }
+    },
+    "primaryProjectId": "soup-cli",
+    "featureConditions": {
+      "Availability and plans": {
+        "status": "in_development",
+        "statusNote": "In final testing, not on sale yet",
+        "descriptionIncludes": "Still being built:"
+      }
+    },
+    "preview": {
+      "title": "Local workbench concept",
+      "rows": [
+        {
+          "label": "Teach",
+          "value": "Your files → adapter"
+        },
+        {
+          "label": "Check",
+          "value": "Evaluate answers"
+        },
+        {
+          "label": "Run",
+          "value": "Use your model locally"
+        }
+      ]
+    },
+    "lab": {
+      "teach": {
+        "title": "Teach / support ticket classification",
+        "file": "examples.jsonl",
+        "rows": [
+          ["My camera is not detected.", "Hardware"],
+          ["I have a question about my invoice.", "Billing"],
+          ["How do I update my profile?", "Account"]
+        ]
+      },
+      "check": {
+        "title": "Check / held-out test set",
+        "rows": [
+          ["My microphone is not working.", "Hardware"],
+          ["How can I get a receipt?", "Billing"],
+          ["I need to change my email address.", "Account"]
+        ]
+      },
+      "run": {
+        "title": "Run / local model",
+        "rows": [
+          ["Example input", "My camera is not detected."],
+          ["Model answer", "Hardware"]
+        ]
+      }
+    }
+  },
+  "soup-wall": {
+    "scene": {
+      "kind": "shield",
+      "title": "Policy and decisions",
+      "steps": [
+        {
+          "label": "Agent",
+          "detail": "The local agent checks an action against the rules before allowing it."
+        },
+        {
+          "label": "Gateway",
+          "detail": "The gateway inspects model traffic according to the configured policy."
+        },
+        {
+          "label": "Console",
+          "detail": "Review decisions in the Console."
+        }
+      ]
+    },
+    "detailStory": {
+      "title": "Control what AI apps can access",
+      "text": "For connected AI apps, the Agent checks local actions and the Gateway checks model requests against your rules. Review both kinds of decision in the Console.",
+      "secondaryTitle": "Self-hosted and open source",
+      "secondaryText": "The Linux pilot covers connected Agent and Gateway components."
+    },
+    "featureSections": [
+      {
+        "title": "Deployment and status"
+      }
+    ],
+    "featureEvidence": {
+      "Agent": {
+        "label": "Local policy check",
+        "items": [],
+        "examples": [
+          {
+            "name": "Allowed",
+            "title": "Example · local action",
+            "rows": [
+              {
+                "label": "Action",
+                "value": "Read a project file"
+              },
+              {
+                "label": "Local rule",
+                "value": "Reads inside workspace are allowed"
+              },
+              {
+                "label": "Decision",
+                "value": "ALLOW",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "name": "Blocked",
+            "title": "Example · local action",
+            "rows": [
+              {
+                "label": "Action",
+                "value": "Read outside the workspace"
+              },
+              {
+                "label": "Local rule",
+                "value": "Restrict reads to workspace"
+              },
+              {
+                "label": "Decision",
+                "value": "BLOCK",
+                "tone": "negative"
+              }
+            ]
+          }
+        ]
+      },
+      "Gateway": {
+        "label": "Inspect model traffic",
+        "items": [],
+        "examples": [
+          {
+            "name": "Request",
+            "title": "Example · model request",
+            "rows": [
+              {
+                "label": "Source",
+                "value": "AI application"
+              },
+              {
+                "label": "Request",
+                "value": "General support question"
+              },
+              {
+                "label": "Policy decision",
+                "value": "ALLOW",
+                "tone": "positive"
+              }
+            ]
+          },
+          {
+            "name": "Restricted data",
+            "title": "Example · model request",
+            "rows": [
+              {
+                "label": "Source",
+                "value": "AI application"
+              },
+              {
+                "label": "Request",
+                "value": "Restricted workspace data"
+              },
+              {
+                "label": "Policy decision",
+                "value": "BLOCK",
+                "tone": "negative"
+              }
+            ]
+          }
+        ]
+      },
+      "Console": {
+        "label": "Decision record",
+        "items": [],
+        "examples": [
+          {
+            "name": "Decision log",
+            "title": "Decision log",
+            "rows": [
+              {
+                "label": "Agent · workspace read",
+                "value": "ALLOW",
+                "tone": "positive"
+              },
+              {
+                "label": "Agent · outside workspace",
+                "value": "BLOCK",
+                "tone": "negative"
+              },
+              {
+                "label": "Gateway · support request",
+                "value": "ALLOW",
+                "tone": "positive"
+              }
+            ]
+          }
+        ]
+      },
+      "Deployment and status": {
+        "label": "Deployment",
+        "items": [],
+        "source": "https://github.com/SoupTeam/soup-wall",
+        "examples": [
+          {
+            "name": "Pilot",
+            "title": "Project availability",
+            "rows": [
+              {
+                "label": "Platform",
+                "value": "Ubuntu 24.04"
+              },
+              {
+                "label": "Stage",
+                "value": "Linux pilot / beta"
+              },
+              {
+                "label": "License",
+                "value": "Apache-2.0"
+              },
+              {
+                "label": "Source",
+                "value": "Public GitHub repository"
+              }
+            ]
+          }
+        ],
+        "badge": "STATUS"
+      }
+    },
+    "primaryLinkLabel": "Pilot information (GitHub)",
+    "featureConditions": {
+      "Deployment and status": {
+        "status": "beta",
+        "statusNote": "Linux pilot",
+        "license": "Apache-2.0",
+        "descriptionIncludes": "Ubuntu 24.04"
+      }
+    },
+    "preview": {
+      "title": "Policy checkpoints",
+      "rows": [
+        {
+          "label": "Agent",
+          "value": "Local actions"
+        },
+        {
+          "label": "Gateway",
+          "value": "Model requests"
+        },
+        {
+          "label": "Console",
+          "value": "Decision record"
+        }
+      ]
+    },
+    "lab": {
+      "policyStages": [
+        {
+          "title": "Agent / local action",
+          "requests": ["Read a project file", "Read outside the workspace"],
+          "rule": "Allow reads only inside the workspace"
+        },
+        {
+          "title": "Gateway / model request",
+          "requests": [
+            "Send a general support question",
+            "Send restricted workspace data"
+          ],
+          "rule": "Only approved data may leave the app"
+        }
+      ],
+      "decisionLog": {
+        "title": "Console / decision log",
+        "rows": [
+          {
+            "label": "READ · Project file",
+            "value": "Allowed",
+            "tone": "positive"
+          },
+          {
+            "label": "READ · Outside workspace",
+            "value": "Blocked",
+            "tone": "negative"
+          },
+          {
+            "label": "MODEL · Approved request",
+            "value": "Allowed",
+            "tone": "positive"
+          }
+        ]
+      }
+    }
+  }
+}

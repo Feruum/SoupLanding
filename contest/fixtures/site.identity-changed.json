@@ -1,0 +1,225 @@
+{
+  "schema": 1,
+  "company": {
+    "name": "Soup",
+    "tagline": "Replacement company tagline for the offline catalogue.",
+    "about": "Replacement company profile for community organisers and local libraries.",
+    "contact": {
+      "email": "catalogue@example.com"
+    },
+    "links": [
+      {
+        "kind": "github",
+        "label": "GitHub",
+        "url": "https://github.com/MakazhanAlpamys/Soup"
+      },
+      {
+        "kind": "community",
+        "label": "Discord",
+        "url": "https://discord.gg/dgd2pJcjwP"
+      },
+      {
+        "kind": "community",
+        "label": "Telegram",
+        "url": "https://t.me/souptasters"
+      },
+      {
+        "kind": "video",
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@SoupCLI"
+      },
+      {
+        "kind": "social",
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/company/trysoup"
+      },
+      {
+        "kind": "social",
+        "label": "X",
+        "url": "https://x.com/trysoup_dev"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "soup-cli",
+      "name": "Soup CLI",
+      "status": "beta",
+      "tagline": "Replacement tagline 1",
+      "summary": "Replacement project summary 1: a local community information tool.",
+      "description": "Replacement project description 1: schedules and reading lists.",
+      "audience": "Community librarians",
+      "status_note": "Pilot 1",
+      "category": "Community software",
+      "tags": [
+        "Community tag 1"
+      ],
+      "license": "MIT",
+      "links": [
+        {
+          "kind": "site",
+          "label": "Get started",
+          "url": "https://trysoup.dev/docs/getting-started"
+        },
+        {
+          "kind": "docs",
+          "label": "CLI reference",
+          "url": "https://trysoup.dev/docs/cli-reference"
+        },
+        {
+          "kind": "github",
+          "label": "GitHub",
+          "url": "https://github.com/MakazhanAlpamys/Soup"
+        },
+        {
+          "kind": "download",
+          "label": "PyPI",
+          "url": "https://pypi.org/project/soup-cli/"
+        },
+        {
+          "kind": "social",
+          "label": "Product Hunt",
+          "url": "https://www.producthunt.com/products/soup-cli"
+        }
+      ],
+      "highlights": [
+        {
+          "value": "1",
+          "label": "Local example count"
+        }
+      ],
+      "features": [
+        {
+          "title": "Replacement feature 1",
+          "text": "Changed project feature text 1."
+        }
+      ],
+      "updated": "2026-11-29"
+    },
+    {
+      "id": "layer-streaming",
+      "name": "Layer streaming",
+      "status": "beta",
+      "tagline": "Replacement tagline 2",
+      "summary": "Replacement project summary 2: a local community information tool.",
+      "description": "Replacement project description 2: schedules and reading lists.",
+      "audience": "Community librarians",
+      "status_note": "Pilot 2",
+      "category": "Community software",
+      "tags": [
+        "Community tag 2"
+      ],
+      "license": "MIT",
+      "links": [
+        {
+          "kind": "docs",
+          "label": "How it works",
+          "url": "https://trysoup.dev/docs/layer-streaming"
+        },
+        {
+          "kind": "paper",
+          "label": "Paper",
+          "url": "https://trysoup.dev/docs/paper"
+        },
+        {
+          "kind": "docs",
+          "label": "External validation",
+          "url": "https://trysoup.dev/docs/external-validation"
+        },
+        {
+          "kind": "video",
+          "label": "8B run on video",
+          "url": "https://youtu.be/T1LCErE943E"
+        }
+      ],
+      "highlights": [
+        {
+          "value": "2",
+          "label": "Local example count"
+        }
+      ],
+      "features": [
+        {
+          "title": "Replacement feature 2",
+          "text": "Changed project feature text 2."
+        }
+      ],
+      "updated": "2026-11-29"
+    },
+    {
+      "id": "soup-zero",
+      "name": "Soup Zero",
+      "status": "beta",
+      "tagline": "Replacement tagline 3",
+      "summary": "Replacement project summary 3: a local community information tool.",
+      "description": "Replacement project description 3: schedules and reading lists.",
+      "audience": "Community librarians",
+      "status_note": "Pilot 3",
+      "category": "Community software",
+      "tags": [
+        "Community tag 3"
+      ],
+      "license": "MIT",
+      "links": [
+        {
+          "kind": "site",
+          "label": "About Soup Zero",
+          "url": "https://trysoup.dev/zero"
+        },
+        {
+          "kind": "docs",
+          "label": "Guide",
+          "url": "https://trysoup.dev/zero/guide"
+        }
+      ],
+      "highlights": [
+        {
+          "value": "3",
+          "label": "Local example count"
+        }
+      ],
+      "features": [
+        {
+          "title": "Replacement feature 3",
+          "text": "Changed project feature text 3."
+        }
+      ],
+      "updated": "2026-11-29"
+    },
+    {
+      "id": "soup-wall",
+      "name": "Soup Wall",
+      "status": "beta",
+      "tagline": "Replacement tagline 4",
+      "summary": "Replacement project summary 4: a local community information tool.",
+      "description": "Replacement project description 4: schedules and reading lists.",
+      "audience": "Community librarians",
+      "status_note": "Pilot 4",
+      "category": "Community software",
+      "tags": [
+        "Community tag 4"
+      ],
+      "license": "MIT",
+      "links": [
+        {
+          "kind": "github",
+          "label": "GitHub",
+          "url": "https://github.com/SoupTeam/soup-wall"
+        }
+      ],
+      "highlights": [
+        {
+          "value": "4",
+          "label": "Local example count"
+        }
+      ],
+      "features": [
+        {
+          "title": "Replacement feature 4",
+          "text": "Changed project feature text 4."
+        }
+      ],
+      "updated": "2026-11-29"
+    }
+  ]
+}

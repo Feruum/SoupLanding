@@ -230,3 +230,51 @@ test('pointer proximity fades out at the radius and caps the pull', async () => 
   assert.equal(half.x, 2)
   assert.ok(Math.hypot(proximity(30, 40).x, proximity(30, 40).y) <= 4)
 })
+
+test('marketing routes may opt in to scroll reveals without altering legacy deep links', () => {
+  const f = setup({ hash: '#/projects/example' }),
+    section = f.add('.panel', 1200)
+  const cleanup = initScrollMotion(
+    f.root,
+    [{ selector: '.panel', kind: 'panel' }],
+    true,
+  )
+  assert.equal(phase(section), 'pending')
+  f.observers[0].enter(section)
+  assert.equal(section.animations.length, 1)
+  cleanup()
+})
+
+test('editorial masks and illustration wipes reveal content without moving section geometry', () => {
+  const f = setup()
+  const title = f.add('.title', 1000),
+    artwork = f.add('.artwork', 1050)
+  const cleanup = initScrollMotion(f.root, [
+    { selector: '.title', kind: 'text-mask' },
+    { selector: '.artwork', kind: 'horizontal-wipe', delay: 70 },
+  ])
+  f.observers[0].enter(title)
+  f.observers[0].enter(artwork)
+  assert.equal(title.animations[0].frames[0].clipPath, 'inset(0 0 100% 0)')
+  assert.equal(artwork.animations[0].frames[0].clipPath, 'inset(0 100% 0 0)')
+  assert.equal(artwork.animations[0].frames[1].clipPath, 'inset(0 0 0 0)')
+  assert.equal(artwork.animations[0].options.delay, 70)
+  assert.ok(
+    artwork.animations[0].frames.every(
+      (frame) => !('width' in frame) && !('height' in frame),
+    ),
+  )
+  cleanup()
+})
+
+test('editorial sections enter when the reading area reaches them, even if their edge was already visible', () => {
+  const f = setup({ hash: '#/about' })
+  const visible = f.add('.copy', 400)
+  const edge = f.add('.copy', 750)
+  const cleanup = initScrollMotion(f.root, [{ selector: '.copy' }], true, 0.14)
+  assert.equal(phase(visible), 'done')
+  assert.equal(phase(edge), 'pending')
+  f.observers[0].enter(edge)
+  assert.equal(phase(edge), 'running')
+  cleanup()
+})

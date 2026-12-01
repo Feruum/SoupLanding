@@ -34,7 +34,12 @@ function eventTarget(extra = {}) {
   }
 }
 
-function mount({ reduced = false, width = 320, hidden = false } = {}) {
+function mount({
+  reduced = false,
+  width = 320,
+  hidden = false,
+  props = {},
+} = {}) {
   const effects = []
   const frames = new Map()
   const intersections = []
@@ -42,6 +47,8 @@ function mount({ reduced = false, width = 320, hidden = false } = {}) {
   let nextFrame = 0
   let refIndex = 0
   let draws = 0
+  let musicLoads = 0
+  const etchCalls = []
   const context = new Proxy(
     {
       fillRect(x, y, w, h) {
@@ -104,11 +111,22 @@ function mount({ reduced = false, width = 320, hidden = false } = {}) {
       if (name === '@/lib/pixel-field-geometry')
         return { measurePixelFieldGeometry }
       if (name === '@/lib/etch')
-        return { ETCH_EVENT: 'etch', effectFromLocation: () => 'default' }
+        return {
+          ETCH_EVENT: 'etch',
+          effectFromLocation: () => 'default',
+          resolveEffect: (effect) => effect,
+          startEtch: (...args) => {
+            etchCalls.push(args)
+            return Promise.resolve({ free() {}, advance: () => false })
+          },
+        }
       if (name === '@/lib/music')
         return {
           BANDS: 8,
-          loadMusic: () => Promise.resolve(),
+          loadMusic: () => {
+            musicLoads++
+            return Promise.resolve()
+          },
           music: { sample: () => ({ bands: new Float32Array(8), beat: 0 }) },
         }
       throw Error(`Unexpected import: ${name}`)
@@ -139,12 +157,17 @@ function mount({ reduced = false, width = 320, hidden = false } = {}) {
     },
   }
   vm.runInNewContext(compiled, sandbox)
-  sandbox.exports.HeroPixelField({})
+  sandbox.exports.HeroPixelField(props)
   const cleanups = effects.map((effect) => effect())
   return {
     frames,
     media,
     document,
+    window,
+    etchCalls,
+    get musicLoads() {
+      return musicLoads
+    },
     get draws() {
       return draws
     },
@@ -238,4 +261,35 @@ test('initial reduced motion stays static and hidden documents schedule no frame
   hidden.visibility(false)
   assert.equal(hidden.frames.size, 1)
   hidden.unmount()
+})
+
+test('interaction mode does not fetch the music timeline or etch until explicitly activated', async () => {
+  const view = mount({ props: { effectActivation: 'interaction' } })
+  view.advance()
+  assert.ok(view.draws > 0)
+  assert.equal(view.musicLoads, 0)
+  assert.equal(view.etchCalls.length, 0)
+  view.window.dispatch('theme')
+  view.preference(true)
+  view.preference(false)
+  assert.equal(view.musicLoads, 0)
+  assert.equal(view.etchCalls.length, 0)
+  view.window.dispatch('etch', { detail: 'beams' })
+  assert.equal(view.etchCalls.length, 1)
+  assert.equal(view.etchCalls[0][4], 'beams')
+  assert.equal(view.etchCalls[0][5], './ttfx')
+  assert.equal(view.musicLoads, 0)
+  view.preference(true)
+  view.window.dispatch('etch', { detail: 'beams' })
+  assert.equal(view.etchCalls.length, 1)
+  await Promise.resolve()
+  view.unmount()
+})
+
+test('default legacy mode retains its silent timeline and theme-triggered effects', () => {
+  const view = mount()
+  assert.equal(view.musicLoads, 1)
+  view.window.dispatch('theme')
+  assert.equal(view.etchCalls.length, 1)
+  view.unmount()
 })

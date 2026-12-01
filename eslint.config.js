@@ -28,6 +28,7 @@ export default [
       // Vendored and generated web assets, not source.
       'assets/**',
       'public/**',
+      'contest/public/**',
     ],
   },
 ]

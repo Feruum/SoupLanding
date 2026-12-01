@@ -1,12 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "astro",
+  "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist/client",
   "trailingSlash": true,
   "headers": [
     {
-      "source": "/_astro/(.*)",
+      "source": "/assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

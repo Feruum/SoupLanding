@@ -1,48 +1,43 @@
-# Soup landing
+# The new Soup website
 
-Soup-branded landing page built on the original Omarchy terminal animation and section primitives, with two source-derived HydraDB animations and 52 interface languages, including Kazakh.
+A static, data-driven project catalogue for the Soup frontend selection task.
 
-## Run locally
+[Live demo of the expanded catalogue](https://souplanding-omega.vercel.app/)
 
-Requires Node 24 or newer.
+## Build the submission
+
+With Node.js 24+ and Python 3 installed, run this command from a fresh checkout.
 
 ```sh
-npm ci
-npm run dev
+npm ci && npm run package:submission
 ```
 
-Open http://127.0.0.1:3113/. English is at `/`, Russian at `/ru/`, Kazakh at `/kk/`; use the header or full footer to switch languages. Language switching preserves the current page.
-
-Documentation: `/docs/` with 131 complete local articles, full-text keyword search, page contents, and 667 copyable code blocks. Article bodies preserve the original English source and are marked accordingly; the surrounding controls are localized. Soup Zero is at `/zero/`; the hire page for Madi Talgat is at `/hire/` (contacts and CV path in `src/soup/hire/SoupHire.tsx`). Black/white mode switches from the header with a pixel curtain transition (instant for reduced motion).
+This creates `dist.zip`, with `index.html` and the unchanged supplied `site.json` at its root. No backend or rewrite rules are required. To preview:
 
 ```sh
-npm test
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/submission
+```
+
+Open <http://127.0.0.1:8000/>. For the expanded site development experience, `npm run dev` starts Vite on port 3113; `npm run build` produces `dist/client`.
+
+## Checks
+
+```sh
+npm run test:contest
 npm run typecheck
-npm run build
-npm run preview -- --host 127.0.0.1 --port 3115
+npm run lint
+npm run test:browser:submission
+npm run test:browser
 ```
 
-Production output is `dist/client`. The build checks all 52 catalogues and generated pages, including metadata, text direction, local article links and anchors. All 7,020 localized routes are generated statically.
+Browser tests require a local Chromium/Chrome installation; use `CHROME_BIN` to override its path.
 
-## Deploy with Vercel CLI
+## Design notes
 
-Production: https://souplanding-omega.vercel.app/.
+I designed for visitors outside IT first, and engineers seeking technical detail second. The home page introduces the company and immediately presents every project with its purpose, audience and availability. Individual pages keep the supplied detail, relationships, links and commands. The pixel-art wordmark, Kazakh ornaments, warm palette, square geometry, local fonts and product colours preserve Soup's visual identity. The catalogue starts unfiltered and adapts to one to forty projects, with filters for larger catalogues. Themes follow system settings; motion respects reduced motion.
 
-`vercel.json` selects Astro, runs the complete verified build, and publishes `dist/client`. Fingerprinted Astro assets receive immutable caching. `.vercelignore` excludes local logs, QA screenshots, environment files and unused Omarchy assets.
+The compiled app reads `./site.json` at runtime. The submission uses the unchanged original JSON and a strict schema marker that ignores fields outside the contest contract. The expanded local site composes additional data for the existing product illustrations, documentation archive, team, statistics and game; optional content is never inferred from project names. Route-specific artwork loads on demand. Heavy effects and the world load on interaction. Both builds share the same frontend and compiled assets.
 
-```sh
-vercel link --project souplanding --scope ferumms-projects
-vercel deploy --prod --scope ferumms-projects
-```
+Next I would validate first-screen understanding with non-technical readers and measure the final design across browser engines. AI tools helped adapt the existing code and artwork, refine explanations, write tests, and review the implementation.
 
-The local `.vercel` project binding is ignored by Git. Deployments use Vercel's generated domain; connecting a custom domain is a separate step.
-
-## Source
-
-- `src/soup/`: translated landing, Zero workspace concept, documentation reader, two themes, original-style sections, Kazakh ornament, footer and isolated Hydra animation wrappers.
-- `public/soup/`: original Soup logo, integration logos, social image and local Hydra source.
-- `src/components/HeroPixelField.tsx`: original Omarchy field, extended with an optional oyu stamp bitmap.
-- `src/parked/`: preserved original Omarchy routes and unused assets, excluded from the published pages.
-- `docs/soup/`: implementation notes, animation provenance, retained ImageGen explorations and original upstream README.
-
-See [implementation notes](docs/soup/implementation.md) and [Hydra source provenance](docs/soup/hydra-provenance.md) for behavior and verification details.
+See [extended implementation notes](docs/soup/showcase-guide.md), [provenance](docs/soup/showcase-provenance.md) and the [previous Astro landing](docs/soup/legacy-readme.md).

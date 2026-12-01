@@ -1,0 +1,96 @@
+/* A full-bleed final signature: the links above stay readable and stationary. */
+.footer-pixel-wordmark {
+  position: relative;
+  isolation: isolate;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 50% 60%,
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(
+        to right,
+        color-mix(in srgb, var(--line) 48%, transparent) 1px,
+        transparent 1px
+      )
+      center / 64px 64px,
+    linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--line) 48%, transparent) 1px,
+        transparent 1px
+      )
+      center / 64px 64px,
+    var(--bg);
+}
+.footer-pixel-interaction {
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin-inline: auto;
+  width: var(--site-content-width, 100%);
+  height: clamp(220px, 32vw, 540px);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  overflow: hidden;
+}
+.footer-pixel-interaction:active {
+  cursor: grabbing;
+}
+.footer-pixel-interaction:focus-visible {
+  outline-offset: -4px;
+}
+.footer-pixel-fallback {
+  font: 700 clamp(56px, 20vw, 430px)/0.9 var(--font-sans);
+  letter-spacing: -0.06em;
+  color: var(--accent);
+  overflow: hidden;
+  max-width: 90%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.footer-pixel-interaction[data-painted='true'] .footer-pixel-fallback {
+  visibility: hidden;
+}
+.footer-pixel-interaction canvas {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.footer-pixel-hint {
+  position: absolute;
+  inset: auto var(--gutter) 18px auto;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font: 10px/1.4 var(--font-mono);
+  color: var(--muted);
+  letter-spacing: 0.08em;
+}
+.footer-pixel-hint > span {
+  color: var(--accent-light);
+}
+@media (max-width: 600px) {
+  .footer-pixel-wordmark {
+    background-size:
+      auto,
+      36px 36px,
+      36px 36px,
+      auto;
+  }
+  .footer-pixel-interaction {
+    height: clamp(190px, 65vw, 310px);
+  }
+  .footer-pixel-hint {
+    bottom: 12px;
+    font-size: 9px;
+  }
+}
