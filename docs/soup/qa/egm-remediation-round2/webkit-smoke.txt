@@ -1,0 +1,10 @@
+WebKit capabilities: {'browserName': 'MiniBrowser', 'browserVersion': '2.54.3', 'platformName': 'linux', 'acceptInsecureCerts': False, 'strictFileInteractability': False, 'setWindowRect': True, 'webkit:processID': 217528, 'unhandledPromptBehavior': 'dismiss and notify', 'pageLoadStrategy': 'normal', 'proxy': {}, 'timeouts': {'script': 30000, 'pageLoad': 300000, 'implicit': 0}}
+#/ {'width': 390, 'height': 774, 'title': 'Open-source tools to teach, check, run and protect AI models on your own hardware.', 'burger': 'grid', 'overflow': 0}
+#/projects/soup-cli {'width': 390, 'height': 774, 'title': 'Soup CLI: Your data and one YAML file in. A fine-tuned model out.', 'burger': 'grid', 'overflow': 0}
+#/projects/layer-streaming {'width': 390, 'height': 774, 'title': 'Layer streaming: Peak VRAM follows a layer, not the model.', 'burger': 'grid', 'overflow': 0}
+#/projects/soup-zero {'width': 390, 'height': 774, 'title': 'Soup Zero: Own your AI.', 'burger': 'grid', 'overflow': 0}
+#/projects/soup-wall {'width': 390, 'height': 774, 'title': 'Soup Wall: Open-source protection for AI apps and agents.', 'burger': 'grid', 'overflow': 0}
+#/about {'width': 390, 'height': 774, 'title': 'AI on your own terms.', 'burger': 'grid', 'overflow': 0}
+#/docs {'width': 390, 'height': 774, 'title': 'Documentation.', 'burger': 'grid', 'overflow': 0}
+#/docs/getting-started {'width': 390, 'height': 774, 'title': 'Getting Started', 'burger': 'grid', 'overflow': 0}
+Linux WebKitGTK smoke passed; not Safari/iOS

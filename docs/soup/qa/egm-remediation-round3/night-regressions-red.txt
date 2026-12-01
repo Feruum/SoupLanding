@@ -1,0 +1,17 @@
+npm notice run test:browser
+npm notice run node scripts/verify-contest-browser.mjs --overnight-regression-only
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Focused desktop project menu must not disappear on incidental mouse leave
+    at file:///home/ferum/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/soup/souplanding/scripts/verify-contest-browser.mjs:653:12 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.13.1

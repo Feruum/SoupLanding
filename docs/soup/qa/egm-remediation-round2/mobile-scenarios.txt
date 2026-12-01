@@ -1,0 +1,6 @@
+npm notice run test:browser
+npm notice run node scripts/verify-contest-browser.mjs --mobile-polish-only
+Solid-background mobile navigation contrast dark: [{"selector":".mobile-nav-row span","ratio":16.91},{"selector":".mobile-project-text strong","ratio":16.21},{"selector":".mobile-project-category","ratio":6.91},{"selector":".mobile-project-text .status span[lang]","ratio":10.07},{"selector":".mobile-project-text .status-availability","ratio":10.07}]
+Solid-background mobile navigation contrast light: [{"selector":".mobile-nav-row span","ratio":18.01},{"selector":".mobile-project-text strong","ratio":17.11},{"selector":".mobile-project-category","ratio":6.04},{"selector":".mobile-project-text .status span[lang]","ratio":5.98},{"selector":".mobile-project-text .status-availability","ratio":5.98}]
+Mobile catalogue jump, sticky docs, Escape, same-route keyboard focus, archive link labels, touch targets and 40-project navigation passed
+Local-only requests and browser errors: passed

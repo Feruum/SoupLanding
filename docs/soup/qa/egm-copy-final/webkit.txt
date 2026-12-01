@@ -1,0 +1,15 @@
+npm notice run test:browser:webkit
+npm notice run node scripts/verify-cross-browser.mjs webkit
+WebKitGTK 2.54.3
+Viewport { w: 360, h: 800 }
+webkit soup-cli: 18 actual example states
+webkit layer-streaming: 9 actual example states
+webkit soup-zero: 6 actual example states
+webkit soup-wall: 6 actual example states
+Inventory focus transfer { inventory: 'false', focus: 'theme-control' }
+Inventory after Tab { inventory: 'false', focus: 'mobile-menu-toggle' }
+webkit: WebGL game and exit passed
+PASS webkit 360: navigation, theme, 4 product examples, About, docs search/anchor, missing route
+Viewport { w: 1440, h: 800 }
+PASS webkit 1440: navigation, theme, 4 product examples, About, docs search/anchor, missing route
+webkit: functional cross-browser checks passed

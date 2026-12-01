@@ -1,0 +1,473 @@
+{
+  "records": [
+    {
+      "label": "public soup-cli 1440 dark",
+      "w": 1440,
+      "h": 900,
+      "theme": "dark",
+      "url": "#/projects/soup-cli",
+      "title": "Soup CLI — Soup",
+      "h1": "Soup CLI:\nYour data and one YAML file in. A fine-tuned model out.",
+      "overflow": -15,
+      "pageHeight": 8184,
+      "screen": [
+        "All projects",
+        "Soup CLI:\nYour data and one YAML file in. A fine-tuned model out.",
+        "A free command-line tool that teaches an open AI model a new skill from your own examples, on your own GPU or Mac. You describe the training run in one short file, and you get back a small add-on for the model (a LoRA adapter) that you can run, share or export.",
+        "Version 0.78.0",
+        "Get started",
+        "CLI reference",
+        "View features"
+      ],
+      "projectCards": [],
+      "candidates": []
+    },
+    {
+      "label": "public layer-streaming 1440 dark",
+      "w": 1440,
+      "h": 900,
+      "theme": "dark",
+      "url": "#/projects/layer-streaming",
+      "title": "Layer streaming — Soup",
+      "h1": "Layer streaming:\nPeak VRAM follows a layer, not the model.",
+      "overflow": -15,
+      "pageHeight": 6841,
+      "screen": [
+        "All projects",
+        "Layer streaming:\nPeak VRAM follows a layer, not the model.",
+        "A training technique inside Soup CLI that fine-tunes a model on a graphics card too small to hold the whole model. Only the layer being trained sits in video memory; the rest waits in ordinary memory.",
+        "Part of Soup CLI, in beta",
+        "How it works",
+        "View features"
+      ],
+      "projectCards": [],
+      "candidates": []
+    },
+    {
+      "label": "public soup-zero 1440 dark",
+      "w": 1440,
+      "h": 900,
+      "theme": "dark",
+      "url": "#/projects/soup-zero",
+      "title": "Soup Zero — Soup",
+      "h1": "Soup Zero:\nOwn your AI.",
+      "overflow": -15,
+      "pageHeight": 6047,
+      "screen": [
+        "All projects",
+        "Soup Zero:\nOwn your AI.",
+        "A desktop app to teach an AI with your files, check its answers and run it on your computer, without the command line.",
+        "In final testing, not on sale yet",
+        "Explore Soup CLI (available now)",
+        "About Soup Zero",
+        "Guide",
+        "View features"
+      ],
+      "projectCards": [],
+      "candidates": []
+    },
+    {
+      "label": "public soup-wall 1440 dark",
+      "w": 1440,
+      "h": 900,
+      "theme": "dark",
+      "url": "#/projects/soup-wall",
+      "title": "Soup Wall — Soup",
+      "h1": "Soup Wall:\nOpen-source protection for AI apps and agents.",
+      "overflow": -15,
+      "pageHeight": 6338,
+      "screen": [
+        "All projects",
+        "Soup Wall:\nOpen-source protection for AI apps and agents.",
+        "Soup Wall watches what an AI agent sends to its model and what actions it takes, applies your rules on your own machine, and keeps a record of every decision for review.",
+        "Linux pilot",
+        "Pilot information (GitHub)",
+        "View features"
+      ],
+      "projectCards": [],
+      "candidates": []
+    },
+    {
+      "label": "public about 1440 dark",
+      "w": 1440,
+      "h": 900,
+      "theme": "dark",
+      "url": "#/about",
+      "title": "About — Soup",
+      "h1": "AI on your own terms.",
+      "overflow": -15,
+      "pageHeight": 5218,
+      "screen": [
+        "COMPANY / ABOUT SOUP",
+        "AI on your own terms.",
+        "Open-source tools to teach, check, run and protect AI models on your own hardware.",
+        "Meet the team",
+        "All projects",
+        "OUR MISSION",
+        "The next AI should be yours.",
+        "Soup builds free, open-source tools for working with AI models on your own computer: teach a model a new skill from your examples, check its answers, run it, and keep the apps and agents built on it under control."
+      ],
+      "projectCards": [],
+      "candidates": []
+    },
+    {
+      "label": "public docs 1440 dark",
+      "w": 1440,
+      "h": 900,
+      "theme": "dark",
+      "url": "#/docs",
+      "title": "Documentation — Soup",
+      "h1": "Documentation.",
+      "overflow": -15,
+      "pageHeight": 13220,
+      "screen": [
+        "RESOURCES / DOCUMENTATION",
+        "Documentation.",
+        "Guides, reference material and original project resources for Soup.",
+        "Get started",
+        "Browse 131 guides",
+        "Soup CLI",
+        "A free command-line tool that teaches an open AI model a new skill from your own examples, on your own GPU or Mac. You describe the training run in one short file, and you get back a small add-on for the model (a LoRA adapter) that you can run, share or export.",
+        "Get started",
+        "CLI reference",
+        "GitHub",
+        "PyPI",
+        "Layer streaming",
+        "A training technique inside Soup CLI that fine-tunes a model on a graphics card too small to hold the whole model. Only the layer being trained sits in video memory; the rest waits in ordinary memory.",
+        "How it works",
+        "Paper",
+        "External validation",
+        "8B run on video",
+        "Soup Zero",
+        "Soup Wall"
+      ],
+      "projectCards": [],
+      "candidates": []
+    },
+    {
+      "label": "public doc-getting-started 1440 dark",
+      "w": 1440,
+      "h": 900,
+      "theme": "dark",
+      "url": "#/docs/getting-started",
+      "title": "Getting Started — Documentation",
+      "h1": "Getting Started",
+      "overflow": -15,
+      "pageHeight": 12741,
+      "screen": [
+        "Documentation",
+        "131 guides",
+        "GETTING STARTED",
+        "Installation",
+        "Configuration",
+        "DECIDE",
+        "Training Intelligence",
+        "soup advise: pre-flight decision engine",
+        "Pre-flight & Tooling",
+        "Fine-tune Doctor",
+        "Eval-Gated Training",
+        "soup eval design: derive evals from data",
+        "Eval Depth",
+        "Quant-Lobotomy Check",
+        "soup diagnose: post-training model report card",
+        "Post-train X-rays",
+        "Tracker & Eval Pro",
+        "TRAIN",
+        "Training Methods",
+        "Backends & Performance",
+        "Vision & Audio",
+        "Autopilot"
+      ],
+      "projectCards": [],
+      "candidates": []
+    },
+    {
+      "label": "public soup-cli 360 dark",
+      "w": 360,
+      "h": 800,
+      "theme": "dark",
+      "url": "#/projects/soup-cli",
+      "title": "Soup CLI — Soup",
+      "h1": "Soup CLI:\nYour data and one YAML file in. A fine-tuned model out.",
+      "overflow": -15,
+      "pageHeight": 12822,
+      "screen": [
+        "All projects",
+        "Soup CLI:\nYour data and one YAML file in. A fine-tuned model out.",
+        "A free command-line tool that teaches an open AI model a new skill from your own examples, on your own GPU or Mac. You describe the training run in one short file, and you get back a small add-on for the model (a LoRA adapter) that you can run, share or export.",
+        "Version 0.78.0",
+        "Get started",
+        "CLI reference",
+        "View features"
+      ],
+      "projectCards": [],
+      "candidates": [
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "Bring a config",
+          "left": 250,
+          "right": 375,
+          "top": 4390,
+          "bottom": 4446,
+          "width": 125,
+          "height": 56
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "Decide to ship",
+          "left": 375,
+          "right": 500,
+          "top": 4390,
+          "bottom": 4446,
+          "width": 125,
+          "height": 56
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "Serve or export",
+          "left": 500,
+          "right": 625,
+          "top": 4390,
+          "bottom": 4446,
+          "width": 125,
+          "height": 56
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "Train on a Mac",
+          "left": 625,
+          "right": 750,
+          "top": 4390,
+          "bottom": 4446,
+          "width": 125,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "label": "public layer-streaming 360 dark",
+      "w": 360,
+      "h": 800,
+      "theme": "dark",
+      "url": "#/projects/layer-streaming",
+      "title": "Layer streaming — Soup",
+      "h1": "Layer streaming:\nPeak VRAM follows a layer, not the model.",
+      "overflow": -15,
+      "pageHeight": 10229,
+      "screen": [
+        "All projects",
+        "Layer streaming:\nPeak VRAM follows a layer, not the model.",
+        "A training technique inside Soup CLI that fine-tunes a model on a graphics card too small to hold the whole model. Only the layer being trained sits in video memory; the rest waits in ordinary memory.",
+        "Part of Soup CLI, in beta",
+        "How it works",
+        "View features"
+      ],
+      "projectCards": [],
+      "candidates": [
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "Configure streaming",
+          "left": 250,
+          "right": 375,
+          "top": 3242,
+          "bottom": 3298,
+          "width": 125,
+          "height": 56
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "Validation and limits",
+          "left": 375,
+          "right": 500,
+          "top": 3242,
+          "bottom": 3298,
+          "width": 125,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "label": "public soup-zero 360 dark",
+      "w": 360,
+      "h": 800,
+      "theme": "dark",
+      "url": "#/projects/soup-zero",
+      "title": "Soup Zero — Soup",
+      "h1": "Soup Zero:\nOwn your AI.",
+      "overflow": -15,
+      "pageHeight": 8847,
+      "screen": [
+        "All projects",
+        "Soup Zero:\nOwn your AI.",
+        "A desktop app to teach an AI with your files, check its answers and run it on your computer, without the command line.",
+        "In final testing, not on sale yet",
+        "Explore Soup CLI (available now)",
+        "About Soup Zero",
+        "Guide",
+        "View features"
+      ],
+      "projectCards": [],
+      "candidates": [
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "Run",
+          "left": 250,
+          "right": 375,
+          "top": 2649,
+          "bottom": 2720,
+          "width": 125,
+          "height": 71
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "Today and what comes next",
+          "left": 375,
+          "right": 500,
+          "top": 2649,
+          "bottom": 2720,
+          "width": 125,
+          "height": 71
+        }
+      ]
+    },
+    {
+      "label": "public soup-wall 360 dark",
+      "w": 360,
+      "h": 800,
+      "theme": "dark",
+      "url": "#/projects/soup-wall",
+      "title": "Soup Wall — Soup",
+      "h1": "Soup Wall:\nOpen-source protection for AI apps and agents.",
+      "overflow": -15,
+      "pageHeight": 9237,
+      "screen": [
+        "All projects",
+        "Soup Wall:\nOpen-source protection for AI apps and agents.",
+        "Soup Wall watches what an AI agent sends to its model and what actions it takes, applies your rules on your own machine, and keeps a record of every decision for review.",
+        "Linux pilot",
+        "Pilot information (GitHub)",
+        "View features"
+      ],
+      "projectCards": [],
+      "candidates": [
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "Console",
+          "left": 250,
+          "right": 375,
+          "top": 2914,
+          "bottom": 2970,
+          "width": 125,
+          "height": 56
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "",
+          "text": "Deployment and status",
+          "left": 375,
+          "right": 500,
+          "top": 2914,
+          "bottom": 2970,
+          "width": 125,
+          "height": 56
+        }
+      ]
+    },
+    {
+      "label": "public about 360 dark",
+      "w": 360,
+      "h": 800,
+      "theme": "dark",
+      "url": "#/about",
+      "title": "About — Soup",
+      "h1": "AI on your own terms.",
+      "overflow": -15,
+      "pageHeight": 6877,
+      "screen": [
+        "COMPANY / ABOUT SOUP",
+        "AI on your own terms.",
+        "Open-source tools to teach, check, run and protect AI models on your own hardware.",
+        "Meet the team",
+        "All projects",
+        "OUR MISSION",
+        "The next AI should be yours."
+      ],
+      "projectCards": [],
+      "candidates": []
+    },
+    {
+      "label": "public docs 360 dark",
+      "w": 360,
+      "h": 800,
+      "theme": "dark",
+      "url": "#/docs",
+      "title": "Documentation — Soup",
+      "h1": "Documentation.",
+      "overflow": -15,
+      "pageHeight": 24428,
+      "screen": [
+        "RESOURCES / DOCUMENTATION",
+        "Documentation.",
+        "Guides, reference material and original project resources for Soup.",
+        "Get started",
+        "Browse 131 guides",
+        "Soup CLI",
+        "A free command-line tool that teaches an open AI model a new skill from your own examples, on your own GPU or Mac. You describe the training run in one short file, and you get back a small add-on for the model (a LoRA adapter) that you can run, share or export.",
+        "Get started",
+        "CLI reference",
+        "GitHub",
+        "PyPI"
+      ],
+      "projectCards": [],
+      "candidates": []
+    },
+    {
+      "label": "public doc-getting-started 360 dark",
+      "w": 360,
+      "h": 800,
+      "theme": "dark",
+      "url": "#/docs/getting-started",
+      "title": "Getting Started — Documentation",
+      "h1": "Getting Started",
+      "overflow": -15,
+      "pageHeight": 18138,
+      "screen": [
+        "Browse guides",
+        "All guides",
+        "Documentation",
+        "View original",
+        "English · Archived source 2026-10-30 · v0.77.0 · Not current release instructions",
+        "Getting Started",
+        "Installation",
+        "As of v0.71.0 the install is split. pip install soup-cli is a light, PyTorch-free CLI + data-tools install — soup init, soup data …, and the inspection commands all work on it. To fine-tune, add the [train] extra:",
+        "Copy command"
+      ],
+      "projectCards": [],
+      "candidates": []
+    },
+    {
+      "label": "site retry",
+      "recovered": true
+    },
+    {
+      "label": "docs search no result",
+      "passed": true
+    },
+    {
+      "label": "guide retry",
+      "recovered": true
+    }
+  ],
+  "docs": [],
+  "issues": [],
+  "transfer": []
+}

@@ -1,0 +1,239 @@
+                             Frontend: The New trysoup.dev
+                     Soup frontend selection task · version of 29 November 2026
+
+    Task              The new trysoup.dev: a site that presents every Soup project so that anyone
+                      understands what each one does, and that looks professional
+    Time              7 days: from 29 November 2026, 21:00 to 6 December 2026, 21:00 (UTC+5)
+    Stack             Any. The result is a static build that loads its content from site.json
+    Kit               site.json with the real content, site.stress.json with awkward data, images/
+    Deliverable       A public GitHub repository, a dist.zip release and a short README (section 5)
+    Outcome           This is a selection for an internship at Soup: the best participants are invited to it. There
+                      are no prizes
+
+
+
+1. What to build
+Soup makes open-source tools for AI models: a training tool, a training technique, a desktop app in
+the making and a security product for AI agents. The current trysoup.dev was written for one
+product and reads like documentation: a visitor who is not an ML engineer cannot tell what Soup is
+or what each project is for.
+Build the new trysoup.dev: a home page that presents the company and every project, and a page
+for each project. After the first screen a visitor who is not in IT knows what Soup is. After the home
+page they can say, for every project, what it does, who it is for and whether it can be used today.
+All content comes from site.json (section 2). You decide everything else: structure, design,
+wording of the interface, stack.
+
+1.1 Requirements
+•    Content from data. Every text about the company and its projects is read from ./site.json
+     when the page opens. The code holds only interface words such as “Docs”, “Read more” or “All
+     projects”. Rationale: we replace site.json with data you have not seen (section 4.1).
+•    All projects on the home page. The home page shows every project in the data, from 1 to 40,
+     without the visitor typing or clicking to reveal them. Scrolling is fine, pagination is not.
+•    A page for each project. /#/projects/<id> opens the full information of the project with
+     that id: a separate view or the home page scrolled to an expanded project, as you like. Every
+     field present in the data is shown somewhere.
+•    Status is clear. A visitor sees at once which projects can be used today and which are in beta, in
+     development or archived.
+•    Awkward data. Long and unbroken text, missing or null fields, a missing image, an unknown
+     status or parent do not break the layout and do not leave empty boxes or the words null and
+     undefined.
+•    Text stays text. Data is shown as plain text, never as HTML. Links from data open only http,
+     https and mailto addresses. Rationale: the hidden data contains HTML and javascript:
+     links.
+•    Every width. No horizontal page scroll at any width from 360 px up. We check 360×800,
+     768×1024, 1440×900.
+•    Browsers. Works in current Chrome, Firefox and Safari.
+•    Static build. The site is a folder of static files with index.html at its root (section 3).
+
+                                    Frontend: The New trysoup.dev · page 1
+1.2 Free choices
+•       Any framework or none, any CSS approach, any libraries, any UI kit.
+•       Your own visual style. You may keep things from the current trysoup.dev or ignore it.
+•       Interface words, section titles and calls to action are yours. You may write a short intro of your
+        own only if it does not name the company or its projects: those always come from the data.
+•       Decorative images, icons and illustrations that are not about a specific project. Fonts and images
+        you use must be licensed for this use.
+•       AI tools are allowed. You answer for the result: the jury reads your code (section 4.2).
+
+1.3 Extras
+Optional, worth up to 5 points together (section 4.2). Do the requirements first.
+•       Search and filters by status, category or tag that keep working with 40 projects.
+•       A dark theme that follows the system setting, with a switch.
+•       Motion that helps reading and turns off under prefers-reduced-motion.
+•       Copy button for the install command; links between a project and its parent and children.
+•       Full keyboard use with a visible focus.
+
+2. Data: site.json
+One JSON file in UTF-8 with the company and the list of projects. The kit contains the real content
+(site.json) and an example of awkward data in the same format (site.stress.json,
+company “Acme Labs”). Shortened example:
+    {
+      "schema": 1,
+      "company": {
+         "name": "Soup",
+         "tagline": "Open-source tools to teach, check, run and protect AI models ...",
+         "about": "Soup builds free, open-source tools ...\n\nSoup is made by MePlay, Inc. ...",
+         "contact": {"email": "team@trysoup.dev"},
+         "links": [{"kind": "github", "label": "GitHub", "url": "https://github.com/..."}]
+      },
+      "projects": [
+         {
+           "id": "soup-cli",
+           "name": "Soup CLI",
+           "tagline": "Your data and one YAML file in. A fine-tuned model out.",
+           "summary": "A free command-line tool that teaches an open AI model ...",
+           "status": "released",
+           "status_note": "Version 0.78.0",
+           "install": "pip install \"soup-cli[train]\"",
+           "links": [{"kind": "docs", "label": "CLI reference", "url": "https://..."}],
+           "highlights": [{"value": "23", "label": "training methods, from SFT to DPO and
+    GRPO"}],
+           "features": [{"title": "Teach a task", "text": "Train a model on your own examples
+    ..."}],
+           "image": null,
+           "parent": null,
+           "featured": true
+         }
+      ]
+    }
+
+2.1 Fields
+Only company.name, and id, name and status of a project, are always present. Any other field
+can be missing, null, an empty string or an empty list: treat all four the same way. Fields not in
+this table are ignored. Numbers in the right column are the maximum length in characters or items.
+
+
+                                     Frontend: The New trysoup.dev · page 2
+    Field                          Meaning                                                          Max
+    company.name                   Company name                                                     60
+    company.tagline                One line about the company                                       200
+    company.about                  About text, paragraphs separated by an empty line (\n\n)         1500
+    company.contact.email          Contact address                                                  —
+    company.links                  Links: kind, label, url (kinds below)                            —
+    id                             Unique, a-z, 0-9 and -. Used in the URL                          40
+    name                           Project name                                                     120
+    tagline                        One-line slogan                                                  200
+    summary                        What it is, in plain words. The main text for a non-technical    600
+                                   reader
+    description                    Longer text, paragraphs separated by \n\n                        6000
+    audience                       Who it is for                                                    300
+    status                         released, beta, in_development, archived. Any other              —
+                                   value is shown as given
+    status_note                    Detail of the status, e.g. a version or “Linux pilot”            120
+    category                       One category, e.g. “Research”                                    —
+    tags                           List of short tags, may repeat                                   12
+    license                        License name, e.g. Apache-2.0                                    —
+    install                        A command to copy                                                —
+    links                          kind, label, url. Kinds: site, docs, github, download,           12
+                                   paper, video, community, social; any other kind is a
+                                   plain link
+    highlights                     Key numbers: value (short, e.g. “3.32 GB”) and label             6
+    features                       title and text                                                   16
+    image                          Path relative to site.json or a full URL. The file may be        —
+                                   missing
+    parent                         id of the project this one belongs to. May point to an id that   —
+                                   does not exist
+    featured                       true: the company wants this project to stand out                —
+    updated                        Date of the last update, YYYY-MM-DD                              —
+
+
+The order of projects in the file has no meaning: choose your own. Text may be in any language
+and script, including right-to-left.
+
+3. Technical contract
+We check every submission the same way, whatever it is built with:
+•    We unpack dist.zip and serve the folder with a plain static file server at the root of
+     http://127.0.0.1:<port>/. The server has no rewrites, so /projects/soup-cli
+     without # returns 404. Rationale: the same check for every stack; hash routes work on any
+     hosting.
+•    Before opening the page we replace site.json in that folder with our data. site.json lies
+     next to index.html; your page loads it with a relative path, e.g. fetch("./site.json").
+•    The check runs without internet. Fonts, scripts and styles are inside dist. Links in the data are
+     not opened. Rationale: the result must not depend on third-party servers.
+•    The whole dist is at most 15 MB. The first load of the home page, not counting images from
+     the data, is at most 1500 KB. Our server does not compress files.
+•    The browser is current Chromium, widths 360×800, 768×1024, 1440×900.
+
+
+                                  Frontend: The New trysoup.dev · page 3
+4. Judging
+4.1 Automatic gate
+We run every submission on the public site.json and on 3 hidden sets in the same format, like
+site.stress.json but with another company, other projects and up to 40 projects. A submission
+that fails any check below leaves the contest.
+    #        Check
+    1        dist.zip unpacks to a folder with index.html at its root, and the page opens
+    2        With each hidden set the home page shows the company name and the name of every project; nothing
+             from the public site.json is left on the page
+    3        /#/projects/<id> shows that project's name and summary, for every project
+    4        No uncaught JavaScript errors. No failed requests for files of your build
+    5        No requests outside 127.0.0.1 while the page loads
+    6        HTML and javascript: links in the data do nothing: they appear as text or are not clickable
+    7        No horizontal page scroll at 360×800, 768×1024, 1440×900
+    8        Size limits of section 3
+
+
+4.2 Score
+Submissions that pass the gate get up to 100 points. The jury sees submissions without names.
+    Part                     Points    How it is measured
+    Clarity                  30        At least 3 readers who do not work in IT look at the first screen for 10
+                                       seconds, then at the home page, and answer: what is the company, what
+                                       does each project do, which projects can be used today. Points for correct
+                                       answers and for the jury's view of how fast the page explains itself
+    Design                   25        Jury: does it look like the site of a serious product company; typography,
+                                       spacing, hierarchy, consistency; how it looks with the hidden data and at
+                                       every width
+    Robustness               15        Automatic: share of passed checks on the hidden sets beyond the gate:
+                                       text not cut off without a way to read it, no overlapping elements, every
+                                       data field shown on the project page, no empty boxes
+    Performance and          15        Lighthouse, mobile preset: mean of the Performance and Accessibility
+    accessibility                      scores on the home page and one project page
+    Code                     10        Jury reads the repository: structure, readability, how data is handled,
+                                       README; the build runs from the README
+    Extras                   5         Section 1.3
+
+
+The final order is by score. Ties go to the higher Clarity score, then to the earlier submission.
+
+5. Submission
+•       Repository. A public GitHub repository with all source code.
+•       Build. A GitHub release named submission with the asset dist.zip: the built site with
+        index.html at the root of the archive, without a parent folder.
+•       README. How to build dist with one command; a link to a live copy if you have one
+        (GitHub Pages, Vercel, Netlify; not required); and notes of up to 300 words: who you designed
+        for, your main decisions, what you would change next, and what you used AI tools for.
+•       Link. Where to send the repository link is announced in the contest group.
+
+
+
+
+                                        Frontend: The New trysoup.dev · page 4
+The deadline is 6 December 2026, 21:00 (UTC+5). We take the submission release as it was at
+the deadline and the commit it points to. A release published or changed after the deadline is not
+judged.
+
+5.1 Rules
+•    One person, one submission.
+•    The work is your own. Libraries, UI kits and AI tools are fine; another participant's work or a
+     ready-made site template bought or copied whole is not.
+•    You keep the rights to your code. By submitting you allow us to run it, look at it and show
+     screenshots of it while judging. Using your work on the real trysoup.dev needs a separate
+     agreement with you.
+•    This is a selection for an internship at Soup: the best participants are invited to it. There are no
+     prizes.
+
+6. Dates
+    When                                      What
+    29 November 2026, 21:00                   Brief and kit published
+    6 December 2026, 21:00                    Deadline for the submission release and the link
+    After the automatic check and jury        Results; the best participants are invited to the internship
+    scoring
+
+
+All times are UTC+5.
+
+
+
+
+                                         Frontend: The New trysoup.dev · page 5
+

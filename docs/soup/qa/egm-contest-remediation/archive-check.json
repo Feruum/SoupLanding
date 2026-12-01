@@ -1,0 +1,12 @@
+{
+  "archiveSha256": "9b62ee8b355512bfec20fc39557aa7554c510ce46bfbe93128c0a00d63c293ff",
+  "bytes": 1980486,
+  "unpackedBytes": 5404317,
+  "files": 178,
+  "originalJsonExact": true,
+  "originalImagesExact": true,
+  "sharedBuildDifferences": [
+    "index.html",
+    "site.json"
+  ]
+}

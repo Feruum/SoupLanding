@@ -1,0 +1,22 @@
+Firefox 160.0.1
+Before Tab {
+  inventory: 'true',
+  focus: 'theme-control',
+  hasFocus: false,
+  events: []
+}
+After Tab {
+  inventory: 'false',
+  focus: 'world-canvas',
+  hasFocus: false,
+  events: [
+    {
+      type: 'keydown',
+      key: 'Tab',
+      target: 'theme-control',
+      active: 'theme-control',
+      hasFocus: false
+    }
+  ]
+}
+firefox: functional cross-browser checks passed

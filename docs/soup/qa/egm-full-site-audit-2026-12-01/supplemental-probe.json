@@ -1,0 +1,159 @@
+{
+  "records": [
+    {
+      "label": "public home extras 1440",
+      "controls": [
+        {
+          "text": "Projects",
+          "label": null,
+          "width": 80,
+          "height": 44
+        },
+        {
+          "text": "Documentation",
+          "label": null,
+          "width": 101,
+          "height": 44
+        },
+        {
+          "text": "About",
+          "label": null,
+          "width": 39,
+          "height": 44
+        },
+        {
+          "text": "Contact",
+          "label": null,
+          "width": 55,
+          "height": 44
+        }
+      ],
+      "sectionPositions": [
+        {
+          "section": "hero reference-hero classic-hero original-hero",
+          "top": 77,
+          "height": 824
+        },
+        {
+          "section": "home-story-frame wrap workflow-section",
+          "top": 901,
+          "height": 971
+        },
+        {
+          "section": "home-story-frame wrap platform-section",
+          "top": 1872,
+          "height": 1056
+        },
+        {
+          "section": "wrap catalogue section",
+          "top": 2928,
+          "height": 2492
+        },
+        {
+          "section": "ecosystem-dashboard",
+          "top": 5420,
+          "height": 897
+        },
+        {
+          "section": "home-story-frame wrap resources-section",
+          "top": 6316,
+          "height": 526
+        },
+        {
+          "section": "footer site-footer",
+          "top": 6929,
+          "height": 1962
+        },
+        {
+          "section": "footer-sandbox",
+          "top": 7992,
+          "height": 839
+        }
+      ]
+    },
+    {
+      "label": "public home extras 360",
+      "controls": [
+        {
+          "text": "Projects",
+          "label": null,
+          "width": 76,
+          "height": 36
+        },
+        {
+          "text": "Documentation",
+          "label": null,
+          "width": 94,
+          "height": 34
+        },
+        {
+          "text": "About",
+          "label": null,
+          "width": 36,
+          "height": 34
+        },
+        {
+          "text": "Contact",
+          "label": null,
+          "width": 50,
+          "height": 34
+        }
+      ],
+      "sectionPositions": [
+        {
+          "section": "hero reference-hero classic-hero original-hero",
+          "top": 108,
+          "height": 700
+        },
+        {
+          "section": "home-story-frame wrap workflow-section",
+          "top": 808,
+          "height": 716
+        },
+        {
+          "section": "home-story-frame wrap platform-section",
+          "top": 1524,
+          "height": 1376
+        },
+        {
+          "section": "wrap catalogue section",
+          "top": 2899,
+          "height": 3800
+        },
+        {
+          "section": "ecosystem-dashboard",
+          "top": 6699,
+          "height": 1162
+        },
+        {
+          "section": "home-story-frame wrap resources-section",
+          "top": 7861,
+          "height": 774
+        },
+        {
+          "section": "footer site-footer",
+          "top": 8683,
+          "height": 2719
+        },
+        {
+          "section": "footer-sandbox",
+          "top": 10587,
+          "height": 756
+        }
+      ]
+    },
+    {
+      "label": "stress menu 1440",
+      "frame": {
+        "width": 1269,
+        "expected": 1282.5,
+        "left": 70.5,
+        "viewport": 1425,
+        "scrollbar": 15
+      }
+    }
+  ],
+  "docs": [],
+  "issues": [],
+  "transfer": []
+}

@@ -1,0 +1,79 @@
+{
+  "home": {
+    "performance": [
+      75,
+      82,
+      81
+    ],
+    "accessibility": [
+      100,
+      100,
+      100
+    ],
+    "lcpMs": [
+      4822.8969,
+      4808.22395,
+      4953.564899999999
+    ],
+    "fcpMs": [
+      1353.3969,
+      1352.1493,
+      1354.3766
+    ],
+    "tbtMs": [
+      330,
+      54.99999999999909,
+      80
+    ],
+    "cls": [
+      0,
+      0,
+      0
+    ],
+    "performanceMedian": 81,
+    "accessibilityMedian": 100,
+    "lcpMsMedian": 4822.8969,
+    "fcpMsMedian": 1353.3969,
+    "tbtMsMedian": 80,
+    "clsMedian": 0
+  },
+  "cli": {
+    "performance": [
+      85,
+      84,
+      85
+    ],
+    "accessibility": [
+      100,
+      100,
+      100
+    ],
+    "lcpMs": [
+      4352.4756,
+      4504.2264000000005,
+      4396.23895
+    ],
+    "fcpMs": [
+      1351.6504,
+      1352.8175999999999,
+      1352.1593
+    ],
+    "tbtMs": [
+      19,
+      22,
+      37.03982499999984
+    ],
+    "cls": [
+      0,
+      0,
+      0
+    ],
+    "performanceMedian": 85,
+    "accessibilityMedian": 100,
+    "lcpMsMedian": 4396.23895,
+    "fcpMsMedian": 1352.1593,
+    "tbtMsMedian": 22,
+    "clsMedian": 0
+  },
+  "contestPointsMedian": 13.725
+}

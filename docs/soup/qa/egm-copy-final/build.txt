@@ -1,0 +1,171 @@
+npm notice run build
+npm notice run vite build --config contest/vite.config.ts && node scripts/compose-showcase-site.mjs && node scripts/verify-submission.mjs
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 637 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/index.html                                                       0.99 kB │ gzip:   0.53 kB
+dist/client/assets/jetbrains-mono-cyrillic-ext-wght-normal-EocZY2iu.woff2    2.02 kB
+dist/client/assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2             7.42 kB
+dist/client/assets/jetbrains-mono-vietnamese-wght-normal-Bt-aOZkq.woff2      7.50 kB
+dist/client/assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2               8.00 kB
+dist/client/assets/jetbrains-mono-greek-wght-normal-Bw9x6K1M.woff2           9.00 kB
+dist/client/assets/jetbrains-mono-cyrillic-wght-normal-D73BlboJ.woff2       12.10 kB
+dist/client/assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2                15.08 kB
+dist/client/assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2      15.19 kB
+dist/client/assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2               16.51 kB
+dist/client/assets/geist-latin-wght-normal-BgDaEnEv.woff2                   29.40 kB
+dist/client/assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2          40.40 kB
+dist/client/assets/FooterSandbox-TEV_ZY9u.css                                7.42 kB │ gzip:   2.28 kB
+dist/client/assets/DocCenter-JmIZn5YX.css                                    9.67 kB │ gzip:   2.38 kB
+dist/client/assets/CliJourney-Crf0Xlto.css                                  12.80 kB │ gzip:   3.22 kB
+dist/client/assets/index-DZIWESM7.css                                      178.79 kB │ gzip:  35.15 kB
+dist/client/assets/live-dashboard-ux-9-4FT_sc.js                             1.58 kB │ gzip:   0.84 kB
+dist/client/assets/model-catalog-v051-g8_hwsIa.js                            3.97 kB │ gzip:   1.81 kB
+dist/client/assets/recipe-expansion-DMSxRNsf.js                              5.16 kB │ gzip:   2.16 kB
+dist/client/assets/soup-cans-DXPLLDyn.js                                     5.44 kB │ gzip:   2.37 kB
+dist/client/assets/v0532-modality-live-DCoisrmn.js                           5.54 kB │ gzip:   2.39 kB
+dist/client/assets/agent-forge-Buc8eV0G.js                                   5.60 kB │ gzip:   2.41 kB
+dist/client/assets/ProductHeroLab-qfLAqpmz.js                                5.66 kB │ gzip:   1.65 kB
+dist/client/assets/v053-live-writers-CZggtx9Q.js                             6.15 kB │ gzip:   2.60 kB
+dist/client/assets/multipack-D6pVtD4z.js                                     6.22 kB │ gzip:   3.00 kB
+dist/client/assets/data-augment-BPN78cZH.js                                  6.35 kB │ gzip:   2.56 kB
+dist/client/assets/v0538-10-remote-hubs-RaDDJuo4.js                          6.89 kB │ gzip:   2.96 kB
+dist/client/assets/data-mix-KbnXxU3-.js                                      7.16 kB │ gzip:   2.92 kB
+dist/client/assets/fine-tune-qwen-3-zhiR1oXp.js                              7.34 kB │ gzip:   3.17 kB
+dist/client/assets/observability-EUoaq2os.js                                 7.74 kB │ gzip:   3.27 kB
+dist/client/assets/multi-trainer-speed-memory-BMCBUfKb.js                    7.92 kB │ gzip:   3.17 kB
+dist/client/assets/fine-tune-gemma-3-qlora-mNGgTPb6.js                       8.03 kB │ gzip:   3.38 kB
+dist/client/assets/multi-gpu-deepspeed-6KkJNsOI.js                           8.27 kB │ gzip:   3.46 kB
+dist/client/assets/long-context-CJzbQsYb.js                                  8.53 kB │ gzip:   3.20 kB
+dist/client/assets/adapter-arithmetic-Dv3KFRHN.js                            8.58 kB │ gzip:   3.44 kB
+dist/client/assets/multimodal-Cp0qdWBh.js                                    8.87 kB │ gzip:   3.34 kB
+dist/client/assets/quant-menu-DChB0fHp.js                                    8.90 kB │ gzip:   3.64 kB
+dist/client/assets/VoxelProjectVisual-BekFVHyx.js                            8.95 kB │ gzip:   3.75 kB
+dist/client/assets/tool-calling-BJ5fnd3E.js                                  9.15 kB │ gzip:   3.49 kB
+dist/client/assets/fine-tune-llama-3-1-lora-Cx4RNm_Z.js                      9.32 kB │ gzip:   3.72 kB
+dist/client/assets/quant-check-BmQFG9sW.js                                   9.60 kB │ gzip:   3.76 kB
+dist/client/assets/spectrum-targeted-training-DQzZ29ah.js                    9.64 kB │ gzip:   3.97 kB
+dist/client/assets/migrate-from-axolotl-DDhFUXx6.js                          9.97 kB │ gzip:   3.43 kB
+dist/client/assets/rewind-BtClx2fC.js                                       10.13 kB │ gzip:   4.04 kB
+dist/client/assets/autopilot-BTe7XjUt.js                                    10.41 kB │ gzip:   4.15 kB
+dist/client/assets/seeds-and-reproducibility-osqP_Bi7.js                    10.43 kB │ gzip:   4.04 kB
+dist/client/assets/v0539-live-ux-n7CjJu30.js                                10.72 kB │ gzip:   4.30 kB
+dist/client/assets/trace-to-preference-CUnPWfGK.js                          10.73 kB │ gzip:   4.03 kB
+dist/client/assets/v0536-7-plugins-anthropic-t03nuvd4.js                    10.91 kB │ gzip:   4.23 kB
+dist/client/assets/CliJourney-BS_pK1Gv.js                                   10.93 kB │ gzip:   3.78 kB
+dist/client/assets/correctness-first-BNotsbBD.js                            10.96 kB │ gzip:   4.52 kB
+dist/client/assets/prm-guided-grpo-DGzzDpV_.js                              10.99 kB │ gzip:   4.27 kB
+dist/client/assets/tracker-eval-pro-BSw813SP.js                             11.01 kB │ gzip:   4.51 kB
+dist/client/assets/advise-DcUmoVCP.js                                       11.16 kB │ gzip:   4.49 kB
+dist/client/assets/data-forge-DL5i2bqU.js                                   11.37 kB │ gzip:   4.26 kB
+dist/client/assets/export-to-gguf-ollama-CLAw5oq5.js                        11.85 kB │ gzip:   4.43 kB
+dist/client/assets/asr-fine-tuning-CuiA4W1-.js                              11.86 kB │ gzip:   4.73 kB
+dist/client/assets/v05311-grpo-prm-longlora-DU3c9Umt.js                     11.87 kB │ gzip:   4.81 kB
+dist/client/assets/hf-hub-integration-FcMt-c-6.js                           11.92 kB │ gzip:   4.68 kB
+dist/client/assets/quant-menu-ii-BN8nLmiV.js                                11.98 kB │ gzip:   4.74 kB
+dist/client/assets/soup-shrink-C12izLdo.js                                  12.49 kB │ gzip:   4.89 kB
+dist/client/assets/migrate-from-llamafactory-b2sTZ58i.js                    12.58 kB │ gzip:   4.22 kB
+dist/client/assets/eval-design-lBa9j1pr.js                                  12.72 kB │ gzip:   4.77 kB
+dist/client/assets/soup-cans-v2-Dgt0LXIn.js                                 12.86 kB │ gzip:   5.19 kB
+dist/client/assets/training-stability-B2YVUbZ-.js                           12.90 kB │ gzip:   4.76 kB
+dist/client/assets/post-train-xrays-D0gijIAF.js                             12.92 kB │ gzip:   5.01 kB
+dist/client/assets/online-dpo-DHHIL2VE.js                                   12.93 kB │ gzip:   5.05 kB
+dist/client/assets/rlvr-C4tWK4GO.js                                         13.19 kB │ gzip:   5.25 kB
+dist/client/assets/best-of-n-evolve-e4dpY_7q.js                             13.45 kB │ gzip:   4.98 kB
+dist/client/assets/multi-gpu-DxwGYDv8.js                                    13.46 kB │ gzip:   5.12 kB
+dist/client/assets/migration-BK4rAl-Z.js                                    13.58 kB │ gzip:   4.82 kB
+dist/client/assets/lisa-COoswV4f.js                                         13.84 kB │ gzip:   5.12 kB
+dist/client/assets/optimizer-zoo-xiUUHego.js                                14.15 kB │ gzip:   5.02 kB
+dist/client/assets/diagnose-BuWEBMuv.js                                     14.16 kB │ gzip:   5.35 kB
+dist/client/assets/dpo-training-guide-D7gvOhjS.js                           14.41 kB │ gzip:   5.47 kB
+dist/client/assets/data-moat-ii-CpyAxC34.js                                 14.49 kB │ gzip:   5.56 kB
+dist/client/assets/training-intelligence-BbU1XWsi.js                        14.59 kB │ gzip:   4.65 kB
+dist/client/assets/eval-depth-BQauJfcu.js                                   14.71 kB │ gzip:   5.67 kB
+dist/client/assets/fine-tune-doctor-BMPmvZw0.js                             14.89 kB │ gzip:   5.65 kB
+dist/client/assets/plugins-DQuaPTQi.js                                      15.01 kB │ gzip:   5.79 kB
+dist/client/assets/adapter-lifecycle-Y7uqDvTC.js                            15.09 kB │ gzip:   6.00 kB
+dist/client/assets/anti-trend-insurance-Ya9tATaP.js                         15.40 kB │ gzip:   5.88 kB
+dist/client/assets/speculative-decoding-CNPRFMaT.js                         15.44 kB │ gzip:   5.77 kB
+dist/client/assets/adapters-B-dU24l4.js                                     15.67 kB │ gzip:   5.76 kB
+dist/client/assets/soup-bench-BGPNQ0as.js                                   15.69 kB │ gzip:   5.74 kB
+dist/client/assets/lora-quality-BNcyDglC.js                                 16.25 kB │ gzip:   6.02 kB
+dist/client/assets/ship-gate-repairs-tZ5mrwA1.js                            16.93 kB │ gzip:   6.07 kB
+dist/client/assets/registry-DTN99Ygw.js                                     16.96 kB │ gzip:   5.91 kB
+dist/client/assets/adapter-check-X04tx8FE.js                                17.19 kB │ gzip:   5.84 kB
+dist/client/assets/reward-verifier-Af-NnCV5.js                              17.24 kB │ gzip:   6.18 kB
+dist/client/assets/preflight-tooling-B5g31JrC.js                            18.06 kB │ gzip:   6.83 kB
+dist/client/assets/unlearning-DtGGiQKz.js                                   18.25 kB │ gzip:   6.92 kB
+dist/client/assets/preference-variety-CdZLCsYI.js                           18.32 kB │ gzip:   6.38 kB
+dist/client/assets/private-addresses-refused-DtkMS6zD.js                    18.81 kB │ gzip:   6.43 kB
+dist/client/assets/data-clean-Ct-6FG81.js                                   18.88 kB │ gzip:   6.25 kB
+dist/client/assets/rag-and-steering-CLURKmYM.js                             18.96 kB │ gzip:   6.62 kB
+dist/client/assets/soup-draft-C0_m-tGk.js                                   19.28 kB │ gzip:   7.15 kB
+dist/client/assets/data-engineering-pro-Du6VYrZ4.js                         19.49 kB │ gzip:   7.35 kB
+dist/client/assets/reward-hack-mitigation-BOF_VGUR.js                       19.65 kB │ gzip:   6.77 kB
+dist/client/assets/grpo-plus-CKCEYiKY.js                                    19.93 kB │ gzip:   7.26 kB
+dist/client/assets/training-speed-memory-DFqajW4-.js                        20.02 kB │ gzip:   7.10 kB
+dist/client/assets/eval-gate-aLMCnN53.js                                    20.25 kB │ gzip:   7.47 kB
+dist/client/assets/free-gpu-tier-BkI0g9G7.js                                20.32 kB │ gzip:   7.54 kB
+dist/client/assets/flags-that-did-nothing-BqiGvQDI.js                       20.43 kB │ gzip:   7.65 kB
+dist/client/assets/supply-chain-security-DuWBdzP-.js                        20.48 kB │ gzip:   7.83 kB
+dist/client/assets/export-CUZhS0ne.js                                       20.99 kB │ gzip:   7.25 kB
+dist/client/assets/soup-loop-BHRdbKWt.js                                    21.62 kB │ gzip:   8.04 kB
+dist/client/assets/governance-CfAWlO7a.js                                   22.16 kB │ gzip:   8.24 kB
+dist/client/assets/recipes-Bw8l0Ag9.js                                      22.39 kB │ gzip:   7.90 kB
+dist/client/assets/borrowed-hardware-CSG8CXgR.js                            23.32 kB │ gzip:   9.07 kB
+dist/client/assets/modality-ii-DWF5vm3r.js                                  23.39 kB │ gzip:   8.19 kB
+dist/client/assets/compliance-pack-DEG4EJ3W.js                              23.72 kB │ gzip:   8.87 kB
+dist/client/assets/streaming-moe-C80hwVlI.js                                24.08 kB │ gzip:   8.35 kB
+dist/client/assets/an-empty-adapter-BD8e3X59.js                             24.19 kB │ gzip:   9.12 kB
+dist/client/assets/data-tools-cQfAiWGC.js                                   24.56 kB │ gzip:   8.38 kB
+dist/client/assets/trace-ecosystem-BeW7PqAY.js                              24.98 kB │ gzip:   9.06 kB
+dist/client/assets/streaming-preference-BmUrsl_v.js                         25.72 kB │ gzip:   9.26 kB
+dist/client/assets/data-formats-BHBRN9iK.js                                 26.10 kB │ gzip:   8.53 kB
+dist/client/assets/loop-hardening-CvNhUFVc.js                               26.19 kB │ gzip:   9.22 kB
+dist/client/assets/data-pipeline-pro-BiCdRG0d.js                            26.85 kB │ gzip:   9.27 kB
+dist/client/assets/dpo-examples-train-again-tnTxXLvZ.js                     27.31 kB │ gzip:   8.90 kB
+dist/client/assets/FooterSandbox-BcyJR7RZ.js                                27.46 kB │ gzip:   9.85 kB
+dist/client/assets/mcp-server-BD2e6r4G.js                                   27.78 kB │ gzip:  10.00 kB
+dist/client/assets/getting-started-Bbb6dNPV.js                              28.48 kB │ gzip:   9.97 kB
+dist/client/assets/external-validation-CE_fb0i3.js                          32.93 kB │ gzip:  11.73 kB
+dist/client/assets/streaming-disk-tier-D7N80UYJ.js                          34.10 kB │ gzip:  11.74 kB
+dist/client/assets/serving-rZPwCdcr.js                                      35.38 kB │ gzip:  11.91 kB
+dist/client/assets/lean-install-live-wiring-BWJdipOg.js                     35.45 kB │ gzip:  12.72 kB
+dist/client/assets/paper-BEfNr4hy.js                                        35.74 kB │ gzip:  12.40 kB
+dist/client/assets/environment-variables-DrrzK8zQ.js                        36.20 kB │ gzip:  11.43 kB
+dist/client/assets/experiments-G_-WjfsZ.js                                  37.61 kB │ gzip:  13.20 kB
+dist/client/assets/whats-new-DNHa8bd4.js                                    39.13 kB │ gzip:  13.91 kB
+dist/client/assets/backends-c_hxwcJ_.js                                     42.24 kB │ gzip:  14.17 kB
+dist/client/assets/soup-ship-BuhKH-AC.js                                    44.05 kB │ gzip:  14.84 kB
+dist/client/assets/loaded-in-fp32-DjxOkNtw.js                               44.19 kB │ gzip:  16.15 kB
+dist/client/assets/mlx-backend-BEkWA6N1.js                                  44.22 kB │ gzip:  14.58 kB
+dist/client/assets/training-BTP28CC2.js                                     46.32 kB │ gzip:  15.26 kB
+dist/client/assets/mlx-honours-its-config-DrRSPfgN.js                       47.09 kB │ gzip:  16.92 kB
+dist/client/assets/streaming-scaling-BJ__yJCX.js                            47.10 kB │ gzip:  16.30 kB
+dist/client/assets/web-ui-Kb0Huk0Z.js                                       49.58 kB │ gzip:  15.69 kB
+dist/client/assets/configuration-NVkkpu6W.js                                54.40 kB │ gzip:  16.71 kB
+dist/client/assets/recipe-catalog-DdAv2UoO.js                               58.06 kB │ gzip:  12.94 kB
+dist/client/assets/contributing-BylzL4PN.js                                 62.75 kB │ gzip:  21.08 kB
+dist/client/assets/faq-V7aU57Zn.js                                          63.84 kB │ gzip:  22.79 kB
+dist/client/assets/warnings-now-refused-BlKKqv2Q.js                         69.68 kB │ gzip:  22.15 kB
+dist/client/assets/config-refusals-k3unRa-m.js                              72.21 kB │ gzip:  18.38 kB
+dist/client/assets/exit-codes-DhKGo-3T.js                                   76.98 kB │ gzip:  19.59 kB
+dist/client/assets/settings-refused-at-load-BtFUr5Sb.js                     77.98 kB │ gzip:  25.72 kB
+dist/client/assets/cli-reference-BqvfJ9Mq.js                                99.58 kB │ gzip:  31.71 kB
+dist/client/assets/track-Cth9wlOo.js                                       102.72 kB │ gzip:  73.14 kB
+dist/client/assets/layer-streaming-D0YuvN_P.js                             102.90 kB │ gzip:  33.68 kB
+dist/client/assets/measurement-records-3TAtLsze.js                         134.19 kB │ gzip:  39.97 kB
+dist/client/assets/DocCenter-C7DeE7te.js                                   146.15 kB │ gzip:  55.12 kB
+dist/client/assets/search-index-B1qFFCVp.js                                462.10 kB │ gzip: 132.71 kB
+dist/client/assets/index-B_jn3G_1.js                                       538.26 kB │ gzip: 170.04 kB
+
+✓ built in 2.15s
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Extended runtime site.json composed from local sources
+Extended build: 167 files · 5470.4 KB total · 5469.6 KB non-image upper bound

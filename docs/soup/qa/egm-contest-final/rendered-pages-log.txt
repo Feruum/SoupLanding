@@ -1,0 +1,7 @@
+strict home 360 normal 10s
+strict home 768 normal 10s
+strict home 1440 normal 10s
+extended home 360 normal 10s
+extended home 768 normal 10s
+extended home 1440 normal 10s
+Captured 76 states; issues 0

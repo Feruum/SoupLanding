@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "fixture": "public",
+      "width": 1440,
+      "transfer": 1502548,
+      "overflow": 0
+    },
+    {
+      "fixture": "public",
+      "width": 768,
+      "transfer": 1502548,
+      "overflow": 0
+    },
+    {
+      "fixture": "public",
+      "width": 360,
+      "transfer": 1502548,
+      "overflow": 0
+    }
+  ],
+  "gateFailures": [
+    "public initial load 1440: 1502548 bytes",
+    "public initial load 768: 1502548 bytes",
+    "public initial load 360: 1502548 bytes"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "failedRequests": []
+}

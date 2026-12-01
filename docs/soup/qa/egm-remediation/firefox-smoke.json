@@ -1,0 +1,23 @@
+[
+  {
+    "name": "home-desktop",
+    "exit": 0,
+    "screenshot": "firefox-home-desktop.png",
+    "exists": true,
+    "stderr": "*** You are running in headless mode.\n[WARN  rkv::backend::impl_safe::environment] `load_ratio()` is irrelevant for this storage backend.\n[WARN  glean_core] Shutdown called before Glean is initialized. Waiting.\n"
+  },
+  {
+    "name": "home-mobile",
+    "exit": 0,
+    "screenshot": "firefox-home-mobile.png",
+    "exists": true,
+    "stderr": "*** You are running in headless mode.\n[WARN  rkv::backend::impl_safe::environment] `load_ratio()` is irrelevant for this storage backend.\n[WARN  glean_core] Shutdown called before Glean is initialized. Waiting.\n"
+  },
+  {
+    "name": "cli-mobile",
+    "exit": 0,
+    "screenshot": "firefox-cli-mobile.png",
+    "exists": true,
+    "stderr": "*** You are running in headless mode.\n[WARN  rkv::backend::impl_safe::environment] `load_ratio()` is irrelevant for this storage backend.\n[WARN  glean_core] Shutdown called before Glean is initialized. Waiting.\n"
+  }
+]

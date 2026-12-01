@@ -1,0 +1,49 @@
+import http.server, socket, threading, subprocess, urllib.request, json, time, os, sys, pathlib
+root = pathlib.Path(sys.argv[1]).resolve()
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self,*a,**kw): super().__init__(*a,directory=str(root),**kw)
+    def log_message(self,*a): pass
+httpd=http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler)
+threading.Thread(target=httpd.serve_forever,daemon=True).start()
+with socket.socket() as s: s.bind(('127.0.0.1',0)); port=s.getsockname()[1]
+log=open('/tmp/soup-webkit-driver.log','w')
+process=subprocess.Popen(['WebKitWebDriver',f'--port={port}'],stdout=log,stderr=log)
+base=f'http://127.0.0.1:{port}'
+sid=None
+
+def call(path, data=None, method=None):
+    req=urllib.request.Request(base+path, data=None if data is None else json.dumps(data).encode(),headers={'Content-Type':'application/json'},method=method)
+    try:
+        with urllib.request.urlopen(req,timeout=25) as res:
+            val=json.load(res)['value']; return val
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(e.read().decode()) from e
+
+def js(code): return call(f'/session/{sid}/execute/sync', {'script':code,'args':[]})
+try:
+    for i in range(30):
+        try: call('/status');break
+        except Exception: time.sleep(.2)
+    session=call('/session',{'capabilities':{'alwaysMatch':{}}})
+    sid=session['sessionId']; print('WebKit capabilities:',session['capabilities'],flush=True)
+    call(f'/session/{sid}/window/rect',{'x':5,'y':5,'width':390,'height':850})
+    for path,selector in [('#/','.hero-headline'),('#/projects/soup-cli','.product-page h1'),('#/projects/layer-streaming','.product-page h1'),('#/projects/soup-zero','.product-page h1'),('#/projects/soup-wall','.product-page h1'),('#/about','.company-page h1'),('#/docs','.docs-intro h1'),('#/docs/getting-started','.docs-article h1')]:
+        call(f'/session/{sid}/url',{'url':f'http://127.0.0.1:{httpd.server_port}/'+path})
+        for _ in range(75):
+            if js(f'return Boolean(document.querySelector({json.dumps(selector)}));'):break
+            time.sleep(.15)
+        else: raise RuntimeError(f'{path}: no meaningful main content')
+        result=js('return {width:innerWidth,height:innerHeight,title:document.querySelector("main h1")?.textContent,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,burger:getComputedStyle(document.querySelector(".mobile-menu-toggle")).display};')
+        if result['overflow']>1: raise RuntimeError(f'{path}: horizontal overflow {result}')
+        if result['width']<=767:
+            js('document.querySelector(".mobile-menu-toggle").click(); return true;');time.sleep(.1)
+            menu=js('const p=document.querySelector(".mobile-menu"); return {open:!p.hidden,width:p.getBoundingClientRect().width,bottom:p.getBoundingClientRect().bottom,viewport:innerHeight};')
+            if not menu['open'] or menu['bottom']>menu['viewport']+1: raise RuntimeError(f'{path}: menu {menu}')
+            js('document.querySelector(".mobile-menu-toggle").click();return true;')
+        print(path,result,flush=True)
+    print('Linux WebKitGTK smoke passed; not Safari/iOS',flush=True)
+finally:
+    if sid:
+        try:call(f'/session/{sid}',method='DELETE')
+        except Exception: pass
+    process.terminate();httpd.shutdown();log.close()

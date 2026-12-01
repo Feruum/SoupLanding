@@ -1,0 +1,11 @@
+npm notice run test:browser:firefox
+npm notice run node scripts/verify-cross-browser.mjs firefox
+Firefox 160.0.1
+Viewport { w: 360, h: 800 }
+Inventory focus transfer { inventory: 'true', focus: 'theme-control' }
+Inventory after Tab { inventory: 'false', focus: 'world-canvas' }
+firefox: WebGL game and exit passed
+PASS firefox 360: navigation, theme, 4 product examples, About, docs search/anchor, missing route
+Viewport { w: 1440, h: 800 }
+PASS firefox 1440: navigation, theme, 4 product examples, About, docs search/anchor, missing route
+firefox: functional cross-browser checks passed

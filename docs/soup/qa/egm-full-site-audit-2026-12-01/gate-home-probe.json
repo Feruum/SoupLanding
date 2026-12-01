@@ -1,0 +1,151 @@
+{
+  "records": [
+    {
+      "label": "public exact home 1440",
+      "companyName": "Soup",
+      "companyVisible": true,
+      "expectedCount": 4,
+      "actualCount": 4,
+      "missing": [],
+      "stale": [],
+      "overflow": 0,
+      "heroText": "Your model. Your data. Your rules.\n\nThe post-training stack in one CLI. Prepare your data, fine-tune your model, and know when it is ready to ship.\n\n$\npip install \"soup-cli[train]\"\nStart training\nSee how it works\n\nFree and Apache-2.0 licensed. No account. No vendor lock-in.\n\n◈\nBUILT IN KAZAKHSTAN\nSCROLL TO EXPLORE",
+      "aboutVisible": false
+    },
+    {
+      "label": "public exact home 768",
+      "companyName": "Soup",
+      "companyVisible": true,
+      "expectedCount": 4,
+      "actualCount": 4,
+      "missing": [],
+      "stale": [],
+      "overflow": 0,
+      "heroText": "Your model. Your data. Your rules.\n\nThe post-training stack in one CLI. Prepare your data, fine-tune your model, and know when it is ready to ship.\n\n$\npip install \"soup-cli[train]\"\nStart training\nSee how it works\n\nFree and Apache-2.0 licensed. No account. No vendor lock-in.\n\n◈\nBUILT IN KAZAKHSTAN\nSCROLL TO EXPLORE",
+      "aboutVisible": false
+    },
+    {
+      "label": "public exact home 360",
+      "companyName": "Soup",
+      "companyVisible": true,
+      "expectedCount": 4,
+      "actualCount": 4,
+      "missing": [],
+      "stale": [],
+      "overflow": 0,
+      "heroText": "Your model. Your data. Your rules.\n\nThe post-training stack in one CLI. Prepare your data, fine-tune your model, and know when it is ready to ship.\n\n$\npip install \"soup-cli[train]\"\nStart training\nSee how it works\n\nFree and Apache-2.0 licensed. No account. No vendor lock-in.\n\n◈\nBUILT IN KAZAKHSTAN\nSCROLL TO EXPLORE",
+      "aboutVisible": false
+    },
+    {
+      "label": "stress exact home 1440",
+      "companyName": "Acme Labs",
+      "companyVisible": true,
+      "expectedCount": 18,
+      "actualCount": 18,
+      "missing": [],
+      "stale": [],
+      "overflow": 0,
+      "heroText": "Graph stream token query fast file serve cloud secure.\n\nSecure agent memory file edge fast review export layer token model agent team. Run run small agent review query run graph batch. Team query private private export policy team batch.\n\n$\npip install acme-01\nGet started\nSee how it works\n\nFast batch memory.\n\nAcme Labs\nSCROLL TO EXPLORE",
+      "aboutVisible": true
+    },
+    {
+      "label": "stress exact home 768",
+      "companyName": "Acme Labs",
+      "companyVisible": true,
+      "expectedCount": 18,
+      "actualCount": 18,
+      "missing": [],
+      "stale": [],
+      "overflow": 0,
+      "heroText": "Graph stream token query fast file serve cloud secure.\n\nSecure agent memory file edge fast review export layer token model agent team. Run run small agent review query run graph batch. Team query private private export policy team batch.\n\n$\npip install acme-01\nGet started\nSee how it works\n\nFast batch memory.\n\nAcme Labs\nSCROLL TO EXPLORE",
+      "aboutVisible": true
+    },
+    {
+      "label": "stress exact home 360",
+      "companyName": "Acme Labs",
+      "companyVisible": true,
+      "expectedCount": 18,
+      "actualCount": 18,
+      "missing": [],
+      "stale": [],
+      "overflow": 0,
+      "heroText": "Graph stream token query fast file serve cloud secure.\n\nSecure agent memory file edge fast review export layer token model agent team. Run run small agent review query run graph batch. Team query private private export policy team batch.\n\n$\npip install acme-01\nGet started\nSee how it works\n\nFast batch memory.\n\nAcme Labs\nSCROLL TO EXPLORE",
+      "aboutVisible": true
+    },
+    {
+      "label": "forty exact home 1440",
+      "companyName": "Independent Research Collective",
+      "companyVisible": true,
+      "expectedCount": 40,
+      "actualCount": 40,
+      "missing": [],
+      "stale": [],
+      "overflow": 0,
+      "heroText": "A catalogue that changes at runtime.\nAll projects\nIndependent Research Collective\nSCROLL TO EXPLORE",
+      "aboutVisible": false
+    },
+    {
+      "label": "forty exact home 768",
+      "companyName": "Independent Research Collective",
+      "companyVisible": true,
+      "expectedCount": 40,
+      "actualCount": 40,
+      "missing": [],
+      "stale": [],
+      "overflow": 0,
+      "heroText": "A catalogue that changes at runtime.\nAll projects\nIndependent Research Collective\nSCROLL TO EXPLORE",
+      "aboutVisible": false
+    },
+    {
+      "label": "forty exact home 360",
+      "companyName": "Independent Research Collective",
+      "companyVisible": true,
+      "expectedCount": 40,
+      "actualCount": 40,
+      "missing": [],
+      "stale": [],
+      "overflow": 0,
+      "heroText": "A catalogue that changes at runtime.\nAll projects\nIndependent Research Collective\nSCROLL TO EXPLORE",
+      "aboutVisible": false
+    },
+    {
+      "label": "sparse-one exact home 1440",
+      "companyName": "North Studio",
+      "companyVisible": true,
+      "expectedCount": 1,
+      "actualCount": 1,
+      "missing": [],
+      "stale": [],
+      "overflow": 0,
+      "heroText": "North Studio\nAll projects\nNorth Studio\nSCROLL TO EXPLORE",
+      "aboutVisible": false
+    },
+    {
+      "label": "sparse-one exact home 768",
+      "companyName": "North Studio",
+      "companyVisible": true,
+      "expectedCount": 1,
+      "actualCount": 1,
+      "missing": [],
+      "stale": [],
+      "overflow": 0,
+      "heroText": "North Studio\nAll projects\nNorth Studio\nSCROLL TO EXPLORE",
+      "aboutVisible": false
+    },
+    {
+      "label": "sparse-one exact home 360",
+      "companyName": "North Studio",
+      "companyVisible": true,
+      "expectedCount": 1,
+      "actualCount": 1,
+      "missing": [],
+      "stale": [],
+      "overflow": 0,
+      "heroText": "North Studio\nAll projects\nNorth Studio\nSCROLL TO EXPLORE",
+      "aboutVisible": false
+    }
+  ],
+  "docs": [],
+  "issues": [],
+  "transfer": []
+}

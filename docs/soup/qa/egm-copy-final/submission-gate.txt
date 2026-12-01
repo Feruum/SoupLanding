@@ -1,0 +1,25 @@
+npm notice run test:browser:submission
+npm notice run node scripts/verify-submission-browser.mjs --root dist/submission
+Testing exact static assets under /home/ferum/Проекты/soup/souplanding/dist/submission
+Cold home 360×800 normal motion, 10 s: 858,818 bytes (0 actual data image bytes excluded)
+Cold home 768×1024 normal motion, 10 s: 858,114 bytes (0 actual data image bytes excluded)
+Cold home 1440×900 normal motion, 10 s: 858,114 bytes (0 actual data image bytes excluded)
+built input: 4 projects and about · 360 px passed
+built input: 4 projects and about · 768 px passed
+built input: 4 projects and about · 1440 px passed
+sparse: 4 projects and about · 360 px passed
+sparse: 4 projects and about · 768 px passed
+sparse: 4 projects and about · 1440 px passed
+one: 1 projects and about · 360 px passed
+one: 1 projects and about · 768 px passed
+one: 1 projects and about · 1440 px passed
+stress: 18 projects and about · 360 px passed
+stress: 18 projects and about · 768 px passed
+stress: 18 projects and about · 1440 px passed
+forty: 40 projects and about · 360 px passed
+forty: 40 projects and about · 768 px passed
+forty: 40 projects and about · 1440 px passed
+identity-changed: 4 projects and about · 360 px passed
+identity-changed: 4 projects and about · 768 px passed
+identity-changed: 4 projects and about · 1440 px passed
+Offline submission browser gate passed (1, 4, 18, 40, same-ID replacement; all required widths)

@@ -1,0 +1,4 @@
+npm notice run test:browser
+npm notice run node scripts/verify-contest-browser.mjs --footer-only
+Soup World inline on all routes, mouse look, walk, jump, flight, mine, build, inventory, focus release and mobile controls: passed
+Local-only requests and browser errors: passed

@@ -1,0 +1,5 @@
+Testing exact static assets under /home/ferum/Проекты/soup/souplanding/dist/client
+Archived docs 360×800: 131/131 passed, 130 anchors, 1385 headings, 0 failures
+Archived docs 768×1024: 131/131 passed, 130 anchors, 1385 headings, 0 failures
+Archived docs 1440×900: 131/131 passed, 130 anchors, 1385 headings, 0 failures
+Wrote /home/ferum/Проекты/soup/souplanding/docs/soup/qa/egm-remediation/docs-sweep.json

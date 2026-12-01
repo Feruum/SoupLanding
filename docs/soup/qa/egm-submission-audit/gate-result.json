@@ -1,0 +1,84 @@
+{
+  "results": [
+    {
+      "fixture": "public",
+      "width": 1440,
+      "transfer": 1501305,
+      "overflow": 0
+    },
+    {
+      "fixture": "public",
+      "width": 768,
+      "transfer": 1501305,
+      "overflow": 0
+    },
+    {
+      "fixture": "public",
+      "width": 360,
+      "transfer": 1501305,
+      "overflow": 0
+    },
+    {
+      "fixture": "stress",
+      "width": 1440,
+      "transfer": 790533,
+      "overflow": 0
+    },
+    {
+      "fixture": "stress",
+      "width": 768,
+      "transfer": 790533,
+      "overflow": 0
+    },
+    {
+      "fixture": "stress",
+      "width": 360,
+      "transfer": 790533,
+      "overflow": 0
+    },
+    {
+      "fixture": "40-project",
+      "width": 1440,
+      "transfer": 761743,
+      "overflow": 0
+    },
+    {
+      "fixture": "40-project",
+      "width": 768,
+      "transfer": 761743,
+      "overflow": 0
+    },
+    {
+      "fixture": "40-project",
+      "width": 360,
+      "transfer": 761743,
+      "overflow": 0
+    },
+    {
+      "fixture": "minimal",
+      "width": 1440,
+      "transfer": 755382,
+      "overflow": 0
+    },
+    {
+      "fixture": "minimal",
+      "width": 768,
+      "transfer": 755382,
+      "overflow": 0
+    },
+    {
+      "fixture": "minimal",
+      "width": 360,
+      "transfer": 755382,
+      "overflow": 0
+    }
+  ],
+  "gateFailures": [
+    "public initial load 1440: 1501305 bytes",
+    "public initial load 768: 1501305 bytes",
+    "public initial load 360: 1501305 bytes"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "failedRequests": []
+}

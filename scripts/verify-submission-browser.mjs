@@ -311,6 +311,16 @@ async function homeCheck(label) {
       normalized(lead),
       `${label}: complete first company paragraph`,
     )
+  const ready = site.projects.find(
+    (project) => project.status === 'released' && project.install,
+  )
+  assert.equal(
+    await evaluate(
+      'document.querySelector(".hero-install code")?.textContent ?? null',
+    ),
+    ready?.install ?? null,
+    `${label}: quick install uses the current released project's command`,
+  )
   const cards = await evaluate(
     `[...document.querySelectorAll('main [data-project-id]')].map(el=>({id:el.dataset.projectId, name:el.querySelector('h3 a')?.textContent, summary:el.querySelector('.card-summary')?.textContent, audience:el.querySelector('.audience p')?.textContent, status:el.querySelector('.status')?.textContent, note:el.querySelector('.status-note')?.textContent}))`,
   )

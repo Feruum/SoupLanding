@@ -1,0 +1,13 @@
+{
+  "checkedAt": "2026-11-30T21:45:17.545358+00:00",
+  "fileCount": 167,
+  "zipBytes": 1972203,
+  "unpackedBytes": 5400059,
+  "zipSha256": "749c4d804145b56000366f927650796ede6d02a87403674a4990fa7ca50bdf39",
+  "siteSha256": "92e92947bbb25287078056efe1f70ce3189ddaf14440d6ccfba26d35ec795e7a",
+  "kitSha256": "43f8242e85f45bd9b804f0ed4d6137662576e723dc1d90bbb8c15c8e6f81b7cc",
+  "archiveIntegrity": true,
+  "rootIndex": true,
+  "allUnpackedFilesMatchStagingBytes": true,
+  "originalSiteMatchesKitMember": true
+}

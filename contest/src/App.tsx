@@ -31,6 +31,7 @@ import {
   Status,
   glyphFor,
 } from './CatalogueContent'
+import { CopyCommand } from './CopyCommand'
 import { LazySectionBoundary } from './LazySectionBoundary'
 import { FooterLanguages, useLocale } from './locale'
 import { EcosystemDashboard, ProjectPopularity } from './PopularityPanel'
@@ -831,6 +832,9 @@ function Hero({
           <p className="classic-hero-lead" data-hero-quiet lang="" dir="auto">
             {lead}
           </p>
+        )}
+        {ready?.install && (
+          <CopyCommand key={ready.install} command={ready.install} compact />
         )}
         <div className="hero-actions" data-hero-quiet>
           <SectionLink section="projects" className="button primary">

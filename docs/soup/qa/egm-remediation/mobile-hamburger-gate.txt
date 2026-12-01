@@ -1,0 +1,4 @@
+npm notice run test:browser
+npm notice run node scripts/verify-contest-browser.mjs --mobile-menu-only
+Mobile hamburger, touch dismissal, project disclosure, Escape focus, and project/docs/company navigation: passed
+Local-only requests and browser errors: passed

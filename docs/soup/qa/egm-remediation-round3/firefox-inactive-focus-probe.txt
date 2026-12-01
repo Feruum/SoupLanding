@@ -1,0 +1,35 @@
+Firefox 160.0.1
+Before Tab {
+  inventory: 'true',
+  focus: 'theme-control',
+  hasFocus: false,
+  events: []
+}
+After Tab {
+  inventory: 'true',
+  focus: 'world-inventory',
+  hasFocus: false,
+  events: [
+    {
+      type: 'keydown',
+      key: 'Tab',
+      target: 'theme-control',
+      active: 'theme-control',
+      hasFocus: false
+    }
+  ]
+}
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(
+
+    at inventoryProbe (file:///home/ferum/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/soup/souplanding/scripts/verify-cross-browser.mjs:563:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async file:///home/ferum/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D1%8B/soup/souplanding/scripts/verify-cross-browser.mjs:571:51 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

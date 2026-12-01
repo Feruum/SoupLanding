@@ -11,6 +11,7 @@ import {
   Status,
   glyphFor,
 } from './CatalogueContent'
+import { CopyCommand } from './CopyCommand'
 import { LazySectionBoundary } from './LazySectionBoundary'
 import { DocumentationScope, ProjectLinkScope } from './docs-context'
 import { localDocumentationHref } from './docs-routing'
@@ -47,51 +48,6 @@ const ProductHeroLab = lazy(() =>
     default: module.ProductHeroLab,
   })),
 )
-
-function useCommandCopy(command: string) {
-  const [message, setMessage] = useState('')
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(command)
-      setMessage('Copied to clipboard')
-    } catch {
-      setMessage('Could not copy. Select the command to copy it manually.')
-    }
-  }
-  return { message, copy }
-}
-function CopyCommand({ command }: { command: string }) {
-  const { message, copy } = useCommandCopy(command)
-  const { language, copy: labels } = useLocale()
-  return (
-    <div className="command">
-      <div className="command-bar">
-        <span className="terminal-dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span lang="en">Install command</span>
-        <button onClick={() => void copy()} type="button" lang={language}>
-          <PixelIcon
-            name={message === 'Copied to clipboard' ? 'check' : 'copy'}
-          />{' '}
-          {message === 'Copied to clipboard' ? labels.copied : labels.copy}
-        </button>
-      </div>
-      <pre dir="ltr">
-        <code>{command}</code>
-      </pre>
-      <p className="copy-feedback" role="status" lang={language}>
-        {message === 'Copied to clipboard'
-          ? labels.copied
-          : message
-            ? labels.copyFailed
-            : ''}
-      </p>
-    </div>
-  )
-}
 
 function DataImage({ value, name }: { value: string; name: string }) {
   const resource = imageResource(value, __LOCAL_IMAGES__)

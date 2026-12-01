@@ -1,0 +1,22 @@
+npm notice run test:browser
+npm notice run node scripts/verify-contest-browser.mjs
+Home 1920, reduced motion: 887.4 KB uncompressed initial home transfer
+real · 1920×980 · home, mega menu, metrics, about and 4 project routes passed
+Home 1285, reduced motion: 887.4 KB uncompressed initial home transfer
+real · 1285×906 · home, mega menu, metrics, about and 4 project routes passed
+Home 1440, reduced motion: 887.4 KB uncompressed initial home transfer
+real · 1440×900 · home, mega menu, metrics, about and 4 project routes passed
+Home 768, reduced motion: 887.4 KB uncompressed initial home transfer
+real · 768×1024 · home, mega menu, metrics, about and 4 project routes passed
+Home 360, reduced motion: 887.4 KB uncompressed initial home transfer
+real · 360×800 · home, mega menu, metrics, about and 4 project routes passed
+stress · 1440×900 · home, mega menu, metrics, about and 18 project routes passed
+stress · 768×1024 · home, mega menu, metrics, about and 18 project routes passed
+stress · 360×800 · home, mega menu, metrics, about and 18 project routes passed
+40 projects · 1440×900 · home, mega menu, metrics, about and 40 project routes passed
+40 projects · 768×1024 · home, mega menu, metrics, about and 40 project routes passed
+40 projects · 360×800 · home, mega menu, metrics, about and 40 project routes passed
+All 52 interface languages preserve supplied content and fit a 360 px viewport
+Home, normal motion: 901.5 KB uncompressed initial home transfer
+Chart draw, one-time scroll reveal, project mask entrance, About sections and mobile interruption: passed
+Direct and missing routes, clipboard, keyboard focus, project navigation, documentation search, theme, local-only requests, and browser errors: passed

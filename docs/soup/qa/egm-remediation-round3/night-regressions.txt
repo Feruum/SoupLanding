@@ -1,0 +1,4 @@
+npm notice run test:browser
+npm notice run node scripts/verify-contest-browser.mjs --overnight-regression-only
+Desktop hover/keyboard coexistence, current route focus, locale focus, repeated article anchor, chart announcement, nonmodal inventory and theme transition race: passed
+Local-only requests and browser errors: passed

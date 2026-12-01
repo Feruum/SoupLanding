@@ -1,0 +1,6 @@
+Firefox 160.0.1
+firefox soup-cli: 18 actual example states
+firefox layer-streaming: 9 actual example states
+firefox soup-zero: 6 actual example states
+firefox soup-wall: 6 actual example states
+firefox: functional cross-browser checks passed

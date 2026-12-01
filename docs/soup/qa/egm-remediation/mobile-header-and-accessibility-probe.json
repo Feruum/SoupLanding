@@ -1,0 +1,287 @@
+{
+  "records": [
+    {
+      "label": "header 360",
+      "w": 360,
+      "metrics": {
+        "headerHeight": 94,
+        "overflow": 0,
+        "controls": [
+          {
+            "name": "Projects",
+            "height": 44,
+            "offset": 0.09375,
+            "top": 49,
+            "left": 18,
+            "right": 93.609375
+          },
+          {
+            "name": "Documentation",
+            "height": 44,
+            "offset": 0.09375,
+            "top": 49,
+            "left": 111.390625,
+            "right": 205
+          },
+          {
+            "name": "About",
+            "height": 44,
+            "offset": 0.09375,
+            "top": 49,
+            "left": 222.796875,
+            "right": 258.8125
+          },
+          {
+            "name": "Contact",
+            "height": 44,
+            "offset": 0.09375,
+            "top": 49,
+            "left": 276.59375,
+            "right": 327
+          }
+        ]
+      }
+    },
+    {
+      "label": "header 390",
+      "w": 390,
+      "metrics": {
+        "headerHeight": 94,
+        "overflow": 0,
+        "controls": [
+          {
+            "name": "Projects",
+            "height": 44,
+            "offset": 0.09375,
+            "top": 49,
+            "left": 19.5,
+            "right": 95.109375
+          },
+          {
+            "name": "Documentation",
+            "height": 44,
+            "offset": 0.09375,
+            "top": 49,
+            "left": 121.890625,
+            "right": 215.5
+          },
+          {
+            "name": "About",
+            "height": 44,
+            "offset": 0.09375,
+            "top": 49,
+            "left": 242.296875,
+            "right": 278.3125
+          },
+          {
+            "name": "Contact",
+            "height": 44,
+            "offset": 0.09375,
+            "top": 49,
+            "left": 305.09375,
+            "right": 355.5
+          }
+        ]
+      }
+    },
+    {
+      "label": "header 430",
+      "w": 430,
+      "metrics": {
+        "headerHeight": 94,
+        "overflow": 0,
+        "controls": [
+          {
+            "name": "Projects",
+            "height": 44,
+            "offset": 0.09375,
+            "top": 49,
+            "left": 20,
+            "right": 95.609375
+          },
+          {
+            "name": "Documentation",
+            "height": 44,
+            "offset": 0.09375,
+            "top": 49,
+            "left": 135.390625,
+            "right": 229
+          },
+          {
+            "name": "About",
+            "height": 44,
+            "offset": 0.09375,
+            "top": 49,
+            "left": 268.796875,
+            "right": 304.8125
+          },
+          {
+            "name": "Contact",
+            "height": 44,
+            "offset": 0.09375,
+            "top": 49,
+            "left": 344.59375,
+            "right": 395
+          }
+        ]
+      }
+    },
+    {
+      "label": "header 1440",
+      "w": 1440,
+      "metrics": {
+        "headerHeight": 77,
+        "overflow": 0,
+        "controls": [
+          {
+            "name": "Projects",
+            "height": 44,
+            "offset": 0.25,
+            "top": 16,
+            "left": 258.828125,
+            "right": 339.234375
+          },
+          {
+            "name": "Documentation",
+            "height": 43.5,
+            "offset": 0.25,
+            "top": 16.25,
+            "left": 373.78125,
+            "right": 475.1875
+          },
+          {
+            "name": "About",
+            "height": 43.5,
+            "offset": 0.25,
+            "top": 16.25,
+            "left": 509.734375,
+            "right": 548.75
+          },
+          {
+            "name": "Contact",
+            "height": 43.5,
+            "offset": 0.25,
+            "top": 16.25,
+            "left": 583.296875,
+            "right": 637.90625
+          }
+        ]
+      }
+    },
+    {
+      "label": "contrast dark",
+      "contrast": [
+        {
+          "foreground": "--fg",
+          "background": "--bg",
+          "ratio": 16.91
+        },
+        {
+          "foreground": "--secondary",
+          "background": "--bg",
+          "ratio": 10.16
+        },
+        {
+          "foreground": "--muted",
+          "background": "--bg",
+          "ratio": 7.21
+        },
+        {
+          "foreground": "--muted",
+          "background": "--surface",
+          "ratio": 6.91
+        },
+        {
+          "foreground": "--accent-light",
+          "background": "--bg",
+          "ratio": 8.43
+        },
+        {
+          "foreground": "--button-fg",
+          "background": "--button-bg",
+          "ratio": null
+        },
+        {
+          "foreground": "--released",
+          "background": "--surface",
+          "ratio": 11.07
+        },
+        {
+          "foreground": "--beta",
+          "background": "--surface",
+          "ratio": 11.38
+        },
+        {
+          "foreground": "--development",
+          "background": "--surface",
+          "ratio": 9.86
+        }
+      ]
+    },
+    {
+      "label": "contrast light",
+      "contrast": [
+        {
+          "foreground": "--fg",
+          "background": "--bg",
+          "ratio": null
+        },
+        {
+          "foreground": "--secondary",
+          "background": "--bg",
+          "ratio": null
+        },
+        {
+          "foreground": "--muted",
+          "background": "--bg",
+          "ratio": null
+        },
+        {
+          "foreground": "--muted",
+          "background": "--surface",
+          "ratio": 6.04
+        },
+        {
+          "foreground": "--accent-light",
+          "background": "--bg",
+          "ratio": null
+        },
+        {
+          "foreground": "--button-fg",
+          "background": "--button-bg",
+          "ratio": null
+        },
+        {
+          "foreground": "--released",
+          "background": "--surface",
+          "ratio": 6.5
+        },
+        {
+          "foreground": "--beta",
+          "background": "--surface",
+          "ratio": 6.26
+        },
+        {
+          "foreground": "--development",
+          "background": "--surface",
+          "ratio": 6.83
+        }
+      ]
+    },
+    {
+      "label": "nested static replay",
+      "replayPassed": true,
+      "requests": [
+        "nested/ttfx/0.3.2/ttfx.js",
+        "nested/ttfx/effects/all.wasm"
+      ]
+    },
+    {
+      "label": "sidebar search",
+      "passed": true
+    }
+  ],
+  "docs": [],
+  "issues": [],
+  "transfer": []
+}
