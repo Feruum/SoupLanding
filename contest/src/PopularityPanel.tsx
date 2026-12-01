@@ -1,3 +1,4 @@
+import { useLocale } from './locale'
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { initChartReveal } from './chart-reveal'
@@ -94,6 +95,7 @@ function DownloadChart({
   metric: DownloadMetric
   mode: DownloadMode
 }) {
+  const { tr } = useLocale()
   const series = downloadSeries(metric.points, mode)
   const [selected, setSelected] = useState<number>()
   const [announceSelection, setAnnounceSelection] = useState(false)
@@ -135,7 +137,7 @@ function DownloadChart({
           <>
             <span>
               {mode === 'cumulative'
-                ? 'Cumulative downloads'
+                ? tr('Cumulative downloads')
                 : 'Downloads per day'}
             </span>
             <strong>
@@ -359,6 +361,7 @@ function PopularityDashboard({
   data: ReturnType<typeof cataloguePopularity>
   snapshot: PopularitySnapshot
 }) {
+  const { tr } = useLocale()
   const selected = data.downloads[0]
   const repo = selected
     ? data.repositories.find((r) => r.project.id === selected.project.id)
@@ -399,7 +402,7 @@ function PopularityDashboard({
                 </div>
               ))}
             </div>
-            <p className="metrics-caption">GitHub stars</p>
+            <p className="metrics-caption">{tr('GitHub stars')}</p>
           </div>
         </div>
       </>
@@ -412,7 +415,7 @@ function PopularityDashboard({
             <span lang="" dir="auto">
               {selected.project.name}
             </span>{' '}
-            downloads in the recorded period
+            {tr('downloads in the recorded period')}
           </span>
           <AnimatedNumber
             key={selected.url}
@@ -428,7 +431,9 @@ function PopularityDashboard({
           <div className="metrics-chart-head">
             <div className="popularity-chart-title">
               <PixelIcon name="arrowDown" size={16} />
-              <span dir="auto">{selected.project.name} downloads</span>
+              <span dir="auto">
+                {selected.project.name} {tr('downloads')}
+              </span>
             </div>
           </div>
           <DownloadChart
@@ -445,7 +450,7 @@ function PopularityDashboard({
             value={selected.weekly}
             metric="weekly-downloads"
           />
-          <span>Weekly PyPI downloads</span>
+          <span>{tr('Weekly PyPI downloads')}</span>
           <a
             className="metrics-source"
             href={selected.source}
@@ -463,7 +468,7 @@ function PopularityDashboard({
                 value={repo.stars}
                 metric="github-stars"
               />
-              <span>GitHub stars</span>
+              <span>{tr('GitHub stars')}</span>
               <a
                 className="metrics-source"
                 href={repo.url}
@@ -524,6 +529,7 @@ export function EcosystemDashboard({
   projects: Project[]
   snapshot?: PopularitySnapshot
 }) {
+  const { tr, language } = useLocale()
   const data = snapshot ? cataloguePopularity(projects, snapshot) : null
   const available =
     data && (data.downloads.length > 0 || data.repositories.length > 0)
@@ -531,17 +537,17 @@ export function EcosystemDashboard({
     <section
       id="ecosystem"
       className="ecosystem-dashboard"
-      lang="en"
+      lang={language}
       aria-labelledby="ecosystem-title"
     >
       <div className="panel-heading">
-        <p className="eyebrow">Ecosystem</p>
+        <p className="eyebrow">{tr('Ecosystem')}</p>
         <h2 id="ecosystem-title">
           {available && data?.downloads[0]
-            ? `${data.downloads[0].project.name} in numbers`
+            ? tr(`${data.downloads[0].project.name} in numbers`)
             : available
-              ? 'Public repository activity'
-              : 'Catalogue overview'}
+              ? tr('Public repository activity')
+              : tr('Catalogue overview')}
           <span className="heading-dot">.</span>
         </h2>
       </div>
@@ -564,6 +570,7 @@ export function ProjectPopularity({
   detail?: boolean
   snapshot?: PopularitySnapshot
 }) {
+  const { tr } = useLocale()
   if (!snapshot) return null
   const { downloads, repositories } = projectPopularity(project, snapshot)
   if (!downloads.length && !repositories.length) return null
@@ -605,7 +612,7 @@ export function ProjectPopularity({
           <PixelIcon name={item.icon} size={16} />
           <strong>{number(item.value)}</strong>
           <span className="metric-link-label">
-            {item.label} · {item.source}
+            {tr(item.label)} · {item.source}
           </span>
           <small className="metric-snapshot-date">
             {dateText(snapshot.retrievedAt)}

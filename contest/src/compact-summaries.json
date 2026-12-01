@@ -1,0 +1,6 @@
+{
+  "A free command-line tool that teaches an open AI model a new skill from your own examples, on your own GPU or Mac. You describe the training run in one short file, and you get back a small add-on for the model (a LoRA adapter) that you can run, share or export.": "Fine-tune open models on your GPU or Mac. One YAML file.",
+  "A training technique inside Soup CLI that fine-tunes a model on a graphics card too small to hold the whole model. Only the layer being trained sits in video memory; the rest waits in ordinary memory.": "Fine-tune larger models on GPUs with less memory.",
+  "Soup Wall watches what an AI agent sends to its model and what actions it takes, applies your rules on your own machine, and keeps a record of every decision for review.": "Protect local AI apps and agents with policy checks.",
+  "A desktop app to teach an AI with your files, check its answers and run it on your computer, without the command line.": "Teach, check and run models in a desktop app."
+}

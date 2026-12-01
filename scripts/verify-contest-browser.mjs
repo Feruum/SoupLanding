@@ -1535,7 +1535,7 @@ try {
     async function assertModelLayer(active) {
       assert.deepEqual(
         await evaluate(
-          `Array.from(document.querySelectorAll('.cli-model-layer')).map(layer => [layer.dataset.layer, layer.dataset.phase]).sort((a, b) => a[0].localeCompare(b[0]))`,
+          `Array.from(document.querySelectorAll('.cli-core-part')).map(layer => [layer.dataset.chapter, layer.dataset.phase]).sort((a, b) => a[0].localeCompare(b[0]))`,
         ),
         chapters
           .map((chapter, index) => [
@@ -1547,14 +1547,14 @@ try {
                 : 'pending',
           ])
           .sort((a, b) => a[0].localeCompare(b[0])),
-        'The six assembly layers track the current Quickstart chapter',
+        'The six integrated core components track the current Quickstart chapter',
       )
       assert.equal(
         await evaluate(
-          `document.querySelector('.cli-model-label[data-phase="active"]')?.dataset.layer`,
+          `document.querySelector('.cli-core-part[data-phase="active"]')?.dataset.chapter`,
         ),
         chapters[active],
-        'The highlighted annotation matches the active model layer',
+        'The highlighted core component matches the active chapter',
       )
     }
     for (const [theme, width, height] of [
@@ -1810,6 +1810,13 @@ try {
         await command('Page.navigate', { url: 'about:blank' })
         await open('#/')
         await until(`!!document.querySelector('.portfolio-section')`)
+        assert.ok(
+          await evaluate(
+            `document.querySelector('.catalogue').nextElementSibling?.classList.contains('portfolio-section') && [...document.querySelectorAll('.catalogue .project-card .card-summary')].every(summary => summary.textContent.trim().length <= 112) && !document.querySelector('.catalogue .project-card .audience')`,
+          ),
+          'The concise catalogue is immediately followed by the product stack',
+        )
+
         await evaluate(
           `if(document.documentElement.dataset.theme !== '${theme}') document.querySelector('.theme-control').click();true`,
         )
@@ -2009,6 +2016,36 @@ try {
     await until(
       `document.documentElement.lang==='en' && document.querySelector('.header-language select').value==='en'`,
     )
+    await rect(390, 844)
+    for (const [language, localizedSummary, localizedTitle] of [
+      ['zh-CN', '在 GPU 或 Mac 上微调开放模型', '训练你的第一个模型'],
+      ['ar', 'اضبط النماذج المفتوحة', 'درّب نموذجك الأول'],
+      ['kk', 'Ашық модельдерді GPU', 'Алғашқы моделіңізді үйретіңіз'],
+    ]) {
+      await command('Page.navigate', {
+        url: base + '?lang=' + language + '#/projects',
+      })
+      await until(
+        `document.documentElement.lang === '${language}' && !!document.querySelector('.card-summary')`,
+      )
+      assert.ok(
+        await evaluate(
+          `document.querySelector('#showcase-soup-cli .card-summary').textContent.includes(${JSON.stringify(localizedSummary)})`,
+        ),
+        'Marketing content is actually translated',
+      )
+      await checkPage(`Translated catalogue ${language}`)
+      await screenshot(`catalogue-${language}-390`)
+      await evaluate(`location.hash='#/projects/soup-cli';true`)
+      await until(`!!document.querySelector('#cli-guide-heading')`)
+      assert.ok(
+        await evaluate(
+          `document.querySelector('#cli-guide-heading').textContent.includes(${JSON.stringify(localizedTitle)})`,
+        ),
+        'The Quickstart title is translated',
+      )
+      await checkPage(`Translated CLI ${language}`)
+    }
   } else if (process.argv.includes('--home-story-only')) {
     for (const theme of ['light', 'dark']) {
       for (const [width, height] of [

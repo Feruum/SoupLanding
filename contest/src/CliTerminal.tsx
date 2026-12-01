@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { PixelIcon } from '../../src/soup/PixelIcon'
+import { useLocale } from './locale'
 
 export function CliCopy({
   value,
@@ -8,6 +9,7 @@ export function CliCopy({
   value: string
   label?: string
 }) {
+  const { tr } = useLocale()
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
@@ -26,15 +28,17 @@ export function CliCopy({
       className="cli-copy"
       type="button"
       onClick={() => void copy()}
-      aria-label={label}
+      aria-label={tr(label)}
     >
       <PixelIcon name={status === 'copied' ? 'check' : 'copy'} size={14} />
       <span aria-live="polite">
-        {status === 'copied'
-          ? 'Copied'
-          : status === 'failed'
-            ? 'Copy failed'
-            : label}
+        {tr(
+          status === 'copied'
+            ? 'Copied'
+            : status === 'failed'
+              ? 'Copy failed'
+              : label,
+        )}
       </span>
     </button>
   )

@@ -1,0 +1,735 @@
+{
+  "Fine-tune open models on your GPU or Mac. One YAML file.": [
+    "在 GPU 或 Mac 上微调开放模型，只需一个 YAML 文件。",
+    "اضبط النماذج المفتوحة على جهازك باستخدام ملف YAML واحد.",
+    "Ашық модельдерді GPU немесе Mac-та бір YAML файлымен бейімдеңіз."
+  ],
+  "Fine-tune larger models on GPUs with less memory.": [
+    "在显存较小的 GPU 上微调更大的模型。",
+    "اضبط نماذج أكبر على بطاقات رسومات بذاكرة أقل.",
+    "Жады аз GPU арқылы үлкен модельдерді бейімдеңіз."
+  ],
+  "Protect local AI apps and agents with policy checks.": [
+    "通过策略检查保护本地 AI 应用和智能体。",
+    "احمِ تطبيقات ووكلاء الذكاء الاصطناعي المحليين بفحص السياسات.",
+    "Жергілікті AI қолданбалары мен агенттерін саясатпен қорғаңыз."
+  ],
+  "Teach, check and run models in a desktop app.": [
+    "在桌面应用中训练、检查和运行模型。",
+    "درّب النماذج واختبرها وشغّلها في تطبيق مكتبي.",
+    "Модельдерді үстелдік қолданбада үйретіңіз, тексеріңіз және іске қосыңыз."
+  ],
+  "Released": ["已发布", "متاح", "Шыққан"],
+  "Beta": ["测试版", "تجريبي", "Бета"],
+  "In development": ["开发中", "قيد التطوير", "Әзірленуде"],
+  "Archived": ["已归档", "مؤرشف", "Мұрағатталған"],
+  "Featured": ["精选", "مميّز", "Таңдаулы"],
+  "Developer tool": ["开发工具", "أداة للمطورين", "Әзірлеуші құралы"],
+  "Research": ["研究", "بحث", "Зерттеу"],
+  "Security": ["安全", "الأمان", "Қауіпсіздік"],
+  "Desktop app": ["桌面应用", "تطبيق مكتبي", "Үстелдік қолданба"],
+  "Version 0.78.0": ["版本 0.78.0", "الإصدار 0.78.0", "0.78.0 нұсқасы"],
+  "Part of Soup CLI, in beta": [
+    "Soup CLI 的测试版功能",
+    "جزء تجريبي من Soup CLI",
+    "Soup CLI құрамындағы бета нұсқа"
+  ],
+  "Linux pilot": [
+    "Linux 试用版",
+    "إصدار Linux تجريبي",
+    "Linux пилоттық нұсқасы"
+  ],
+  "In final testing, not on sale yet": [
+    "最终测试中，尚未发售",
+    "في الاختبار النهائي، غير متاح للبيع بعد",
+    "Соңғы сынақта, әлі сатылымда жоқ"
+  ],
+  "Who it's for": ["适用人群", "لمن صُمم", "Кімге арналған"],
+  "Category": ["类别", "الفئة", "Санат"],
+  "All categories": ["所有类别", "كل الفئات", "Барлық санаттар"],
+  "Filter by status": ["按状态筛选", "التصفية حسب الحالة", "Күй бойынша сүзу"],
+  "Filter by category": [
+    "按类别筛选",
+    "التصفية حسب الفئة",
+    "Санат бойынша сүзу"
+  ],
+  "Reset": ["重置", "إعادة ضبط", "Қалпына келтіру"],
+  "Evidence": ["数据依据", "الأدلة", "Дәйектер"],
+  "Ecosystem": ["生态系统", "المنظومة", "Экожүйе"],
+  "Local training": ["本地训练", "التدريب المحلي", "Жергілікті оқыту"],
+  "Fine-tuning with Soup CLI": [
+    "使用 Soup CLI 微调",
+    "الضبط الدقيق مع Soup CLI",
+    "Soup CLI арқылы бейімдеу"
+  ],
+  "CLI workflow": ["CLI 工作流程", "مسار العمل في CLI", "CLI жұмыс барысы"],
+  "Set up a training run": ["配置训练任务", "إعداد التدريب", "Оқытуды баптау"],
+  "Choose an open model and set up your training data and settings in a YAML file.": [
+    "选择开放模型，并在 YAML 文件中配置训练数据和参数。",
+    "اختر نموذجًا مفتوحًا وحدّد البيانات والإعدادات في ملف YAML.",
+    "Ашық модельді таңдап, деректер мен параметрлерді YAML файлында баптаңыз."
+  ],
+  "Hardware support": ["硬件支持", "دعم الأجهزة", "Жабдық қолдауы"],
+  "Train on a GPU or an Apple Silicon Mac, then serve or export the result.": [
+    "在 GPU 或 Apple Silicon Mac 上训练，然后部署或导出结果。",
+    "درّب على GPU أو Apple Silicon Mac ثم شغّل النتيجة أو صدّرها.",
+    "GPU немесе Apple Silicon Mac-та үйретіп, нәтижені іске қосыңыз не экспорттаңыз."
+  ],
+  "Training workflow": ["训练流程", "مسار التدريب", "Оқыту барысы"],
+  "Read archived guide": [
+    "阅读归档指南",
+    "اقرأ الدليل المؤرشف",
+    "Мұрағаттық нұсқаулық"
+  ],
+  "Read the guide": ["阅读指南", "اقرأ الدليل", "Нұсқаулықты оқу"],
+  "Archived guide": ["归档指南", "دليل مؤرشف", "Мұрағаттық нұсқаулық"],
+  "Documentation": ["文档", "التوثيق", "Құжаттама"],
+  "Website": ["网站", "الموقع", "Веб-сайт"],
+  "Guide": ["指南", "دليل", "Нұсқаулық"],
+  "Get started": ["开始使用", "ابدأ", "Бастау"],
+  "CLI reference": ["CLI 参考", "مرجع CLI", "CLI анықтамалығы"],
+  "How it works": ["工作原理", "كيف يعمل", "Жұмыс істеу жолы"],
+  "Paper": ["论文", "البحث", "Мақала"],
+  "External validation": ["外部验证", "تحقّق خارجي", "Сыртқы тексеру"],
+  "8B run on video": ["8B 运行视频", "فيديو تشغيل 8B", "8B жұмысының видеосы"],
+  "About Soup Zero": ["关于 Soup Zero", "عن Soup Zero", "Soup Zero туралы"],
+  "Explore": ["探索", "استكشف", "Зерттеу"],
+  "Guides & resources": [
+    "指南与资源",
+    "الأدلة والموارد",
+    "Нұсқаулықтар мен ресурстар"
+  ],
+  "Resources": ["资源", "الموارد", "Ресурстар"],
+  "Previous resource": ["上一个资源", "المورد السابق", "Алдыңғы ресурс"],
+  "Next resource": ["下一个资源", "المورد التالي", "Келесі ресурс"],
+  "Select slide": ["选择卡片", "اختر بطاقة", "Картаны таңдау"],
+  "Project documentation and resources": [
+    "项目文档与资源",
+    "توثيق وموارد المشاريع",
+    "Жоба құжаттары мен ресурстары"
+  ],
+  "Company": ["公司", "الشركة", "Компания"],
+  "About": ["关于", "نبذة", "Біз туралы"],
+  "Teach, check and run": [
+    "训练、检查与运行",
+    "درّب واختبر وشغّل",
+    "Үйрету, тексеру және іске қосу"
+  ],
+  "Part of Soup CLI": [
+    "Soup CLI 的一部分",
+    "جزء من Soup CLI",
+    "Soup CLI құрамында"
+  ],
+  "Desktop app in development": [
+    "开发中的桌面应用",
+    "تطبيق مكتبي قيد التطوير",
+    "Әзірленіп жатқан үстелдік қолданба"
+  ],
+  "Protect connected AI apps": [
+    "保护已连接的 AI 应用",
+    "احمِ تطبيقات الذكاء الاصطناعي المتصلة",
+    "Қосылған AI қолданбаларын қорғау"
+  ],
+  "Example training workflow": [
+    "训练流程示例",
+    "مثال لمسار التدريب",
+    "Оқыту барысының мысалы"
+  ],
+  "Data": ["数据", "البيانات", "Деректер"],
+  "Config": ["配置", "الإعدادات", "Баптау"],
+  "Output": ["输出", "المخرجات", "Нәтиже"],
+  "Model adapter": ["模型适配器", "محوّل النموذج", "Модель адаптері"],
+  "Examples": ["示例", "أمثلة", "Мысалдар"],
+  "Adapter": ["适配器", "محوّل", "Адаптер"],
+  "Open model": ["开放模型", "نموذج مفتوح", "Ашық модель"],
+  "Base weights": ["基础权重", "الأوزان الأساسية", "Бастапқы салмақтар"],
+  "Fine-tuned output": ["微调结果", "نتيجة الضبط الدقيق", "Бейімделген нәтиже"],
+  "LoRA adapter": ["LoRA 适配器", "محوّل LoRA", "LoRA адаптері"],
+  "Local workbench concept": [
+    "本地工作台概念",
+    "تصوّر بيئة العمل المحلية",
+    "Жергілікті жұмыс ортасының тұжырымдамасы"
+  ],
+  "Your files → adapter": [
+    "你的文件 → 适配器",
+    "ملفاتك ← محوّل",
+    "Файлдарыңыз → адаптер"
+  ],
+  "Evaluate answers": ["评估回答", "قيّم الإجابات", "Жауаптарды бағалау"],
+  "Use your model locally": [
+    "本地使用模型",
+    "استخدم نموذجك محليًا",
+    "Модельді жергілікті қолдану"
+  ],
+  "Measured training run · v0.72.2": [
+    "实测训练 · v0.72.2",
+    "تدريب مقاس · v0.72.2",
+    "Өлшенген оқыту · v0.72.2"
+  ],
+  "Active layer": ["活动层", "الطبقة النشطة", "Белсенді қабат"],
+  "Policy checkpoints": [
+    "策略检查点",
+    "نقاط فحص السياسات",
+    "Саясатты тексеру нүктелері"
+  ],
+  "Agent": ["智能体", "الوكيل", "Агент"],
+  "Gateway": ["网关", "البوابة", "Шлюз"],
+  "Console": ["控制台", "وحدة التحكم", "Консоль"],
+  "Local actions": ["本地操作", "إجراءات محلية", "Жергілікті әрекеттер"],
+  "Model requests": ["模型请求", "طلبات النموذج", "Модель сұраулары"],
+  "Decision record": ["决策记录", "سجل القرارات", "Шешімдер журналы"],
+  "View features": ["查看功能", "عرض الميزات", "Мүмкіндіктерді көру"],
+  "Features": ["功能", "الميزات", "Мүмкіндіктер"],
+  "Project information": ["项目信息", "معلومات المشروع", "Жоба туралы ақпарат"],
+  "Project ID": ["项目 ID", "معرّف المشروع", "Жоба ID"],
+  "Project asset": ["项目资源", "أصل المشروع", "Жоба ресурсы"],
+  "License": ["许可证", "الرخصة", "Лицензия"],
+  "Catalogue updated": ["目录更新", "تحديث الدليل", "Каталог жаңартылды"],
+  "Parent project": ["上级项目", "المشروع الرئيسي", "Негізгі жоба"],
+  "Yes": ["是", "نعم", "Иә"],
+  "No": ["否", "لا", "Жоқ"],
+  "Get started with": ["开始使用", "ابدأ مع", "Бастау:"],
+  "Install": ["安装", "التثبيت", "Орнату"],
+  "Configure": ["配置", "الإعداد", "Баптау"],
+  "Train": ["训练", "التدريب", "Үйрету"],
+  "Check": ["检查", "التحقق", "Тексеру"],
+  "Use": ["使用", "الاستخدام", "Қолдану"],
+  "Teach": ["训练", "التعليم", "Үйрету"],
+  "Run": ["运行", "التشغيل", "Іске қосу"],
+  "Quickstart": ["快速开始", "البدء السريع", "Жылдам бастау"],
+  "Before you install": ["安装前准备", "قبل التثبيت", "Орнату алдында"],
+  "Train your first model": [
+    "训练你的第一个模型",
+    "درّب نموذجك الأول",
+    "Алғашқы моделіңізді үйретіңіз"
+  ],
+  "Start in an empty folder and fine-tune a model you can chat with.": [
+    "从空文件夹开始，微调一个可对话的模型。",
+    "ابدأ في مجلد فارغ واضبط نموذجًا يمكنك محادثته.",
+    "Бос қалтадан бастап, сөйлесе алатын модельді бейімдеңіз."
+  ],
+  "Install Soup": ["安装 Soup", "ثبّت Soup", "Soup орнатыңыз"],
+  "Install the training dependencies in your Python environment and check your hardware.": [
+    "安装 Python 训练依赖，并检查硬件。",
+    "ثبّت تبعيات التدريب في بيئة Python وافحص أجهزتك.",
+    "Python ортасына оқыту тәуелділіктерін орнатып, жабдықты тексеріңіз."
+  ],
+  "Write the configuration": [
+    "编写配置",
+    "اكتب الإعدادات",
+    "Конфигурацияны жазыңыз"
+  ],
+  "Generate a YAML configuration, then set the model, task and dataset.": [
+    "生成 YAML 配置，然后设置模型、任务和数据集。",
+    "أنشئ إعداد YAML وحدّد النموذج والمهمة والبيانات.",
+    "YAML конфигурациясын жасап, модельді, тапсырманы және деректерді таңдаңыз."
+  ],
+  "Add your examples": ["添加示例", "أضف أمثلتك", "Мысалдарыңызды қосыңыз"],
+  "Save examples in a local dataset with the input and the answer you want the model to learn.": [
+    "将输入和希望模型学习的回答保存到本地数据集。",
+    "احفظ المدخلات والإجابات المطلوبة في مجموعة بيانات محلية.",
+    "Кіріс пен қажетті жауаптарды жергілікті деректер жинағына сақтаңыз."
+  ],
+  "Train the model": ["训练模型", "درّب النموذج", "Модельді үйретіңіз"],
+  "Check the configuration, then fine-tune the model on your own hardware.": [
+    "检查配置，然后在自己的硬件上微调模型。",
+    "افحص الإعدادات ثم اضبط النموذج على جهازك.",
+    "Конфигурацияны тексеріп, модельді өз жабдығыңызда бейімдеңіз."
+  ],
+  "Check the trained model": [
+    "检查训练后的模型",
+    "اختبر النموذج المدرّب",
+    "Үйретілген модельді тексеріңіз"
+  ],
+  "Use a held-out test set: examples the model did not train on. Compare the adapter with the base model on your task.": [
+    "使用未参与训练的测试集，在你的任务上比较适配器和基础模型。",
+    "استخدم أمثلة اختبار لم يتدرّب عليها النموذج وقارن المحوّل بالنموذج الأساسي.",
+    "Оқытуға қатыспаған мысалдармен адаптерді бастапқы модельмен салыстырыңыз."
+  ],
+  "Use the adapter": ["使用适配器", "استخدم المحوّل", "Адаптерді қолданыңыз"],
+  "Chat with your trained model locally.": [
+    "在本地与你训练的模型聊天。",
+    "تحدث مع النموذج المدرّب محليًا.",
+    "Үйретілген модельмен жергілікті сөйлесіңіз."
+  ],
+  "Environment setup": ["环境设置", "إعداد البيئة", "Ортаны баптау"],
+  "Configuration": ["配置", "الإعدادات", "Конфигурация"],
+  "Training examples": ["训练示例", "أمثلة التدريب", "Оқыту мысалдары"],
+  "Fine-tuning": ["微调", "الضبط الدقيق", "Бейімдеу"],
+  "Held-out evaluation": [
+    "独立测试集评估",
+    "تقييم بأمثلة مستقلة",
+    "Бөлек мысалдармен бағалау"
+  ],
+  "Trained adapter": [
+    "训练后的适配器",
+    "المحوّل المدرّب",
+    "Үйретілген адаптер"
+  ],
+  "Illustrative": ["示意", "توضيحي", "Көрнекі мысал"],
+  "Workflow / local": [
+    "工作流程 / 本地",
+    "مسار العمل / محلي",
+    "Жұмыс барысы / жергілікті"
+  ],
+  "Python 3.11–3.13 and a virtual environment.": [
+    "Python 3.11–3.13 和虚拟环境。",
+    "Python 3.11–3.13 وبيئة افتراضية.",
+    "Python 3.11–3.13 және виртуалды орта."
+  ],
+  "CUDA-compatible GPU or Apple Silicon. CPU support is experimental.": [
+    "兼容 CUDA 的 GPU 或 Apple Silicon。CPU 支持为实验性。",
+    "GPU متوافق مع CUDA أو Apple Silicon. دعم CPU تجريبي.",
+    "CUDA үйлесімді GPU немесе Apple Silicon. CPU қолдауы эксперименттік."
+  ],
+  "Training data, separate test examples, and access to the base model.": [
+    "训练数据、独立测试示例和基础模型访问权限。",
+    "بيانات تدريب وأمثلة اختبار منفصلة وإمكانية الوصول إلى النموذج الأساسي.",
+    "Оқыту деректері, бөлек сынақ мысалдары және бастапқы модельге қол жеткізу."
+  ],
+  "AI tools built in Astana": [
+    "在阿斯塔纳打造的 AI 工具",
+    "أدوات ذكاء اصطناعي من أستانا",
+    "Астанада жасалған AI құралдары"
+  ],
+  "Train and run AI locally": [
+    "在本地训练与运行 AI",
+    "درّب وشغّل الذكاء الاصطناعي محليًا",
+    "AI-ды жергілікті үйрету және іске қосу"
+  ],
+  "Meet the team": ["认识团队", "تعرّف على الفريق", "Командамен танысу"],
+  "Our mission": ["我们的使命", "مهمتنا", "Миссиямыз"],
+  "Our company": ["我们的公司", "شركتنا", "Компаниямыз"],
+  "What we do": ["我们的工作", "ما نقوم به", "Не істейміз"],
+  "Contribute to Soup": ["为 Soup 做贡献", "ساهم في Soup", "Soup-қа үлес қосу"],
+  "Contact us": ["联系我们", "تواصل معنا", "Бізбен байланысу"],
+  "Open menu": ["打开菜单", "افتح القائمة", "Мәзірді ашу"],
+  "Close menu": ["关闭菜单", "أغلق القائمة", "Мәзірді жабу"],
+  "Mobile navigation": ["移动导航", "التنقل على الجوال", "Мобильді навигация"],
+  "Main navigation": ["主导航", "التنقل الرئيسي", "Негізгі навигация"],
+  "Weekly PyPI downloads": [
+    "PyPI 每周下载量",
+    "تنزيلات PyPI الأسبوعية",
+    "PyPI апталық жүктеулері"
+  ],
+  "GitHub stars": ["GitHub 星标", "نجوم GitHub", "GitHub жұлдыздары"],
+  "Stars": ["星标", "النجوم", "Жұлдыздар"],
+  "Contributors": ["贡献者", "المساهمون", "Үлес қосушылар"],
+  "Forks": ["分叉", "التفرعات", "Тармақтар"],
+  "Weekly downloads": [
+    "每周下载量",
+    "التنزيلات الأسبوعية",
+    "Апталық жүктеулер"
+  ],
+  "Cumulative downloads": ["累计下载量", "إجمالي التنزيلات", "Жалпы жүктеулер"],
+  "downloads in the recorded period": [
+    "记录期间的下载量",
+    "التنزيلات خلال الفترة المسجّلة",
+    "Тіркелген кезеңдегі жүктеулер"
+  ],
+  "Start here": ["从这里开始", "ابدأ هنا", "Осы жерден бастаңыз"],
+  "Search results": ["搜索结果", "نتائج البحث", "Іздеу нәтижелері"],
+  "No matching guides.": [
+    "没有匹配的指南。",
+    "لا توجد أدلة مطابقة.",
+    "Сәйкес нұсқаулықтар жоқ."
+  ],
+  "No documentation available.": [
+    "没有可用文档。",
+    "لا يوجد توثيق متاح.",
+    "Құжаттама қолжетімсіз."
+  ],
+  "Your data and one YAML file in. A fine-tuned model out.": [
+    "输入数据和一个 YAML 文件，输出微调模型。",
+    "بياناتك وملف YAML واحد، والنتيجة نموذج مضبوط.",
+    "Деректер мен бір YAML файлынан бейімделген модель шығады."
+  ],
+  "Peak VRAM follows a layer, not the model.": [
+    "显存峰值取决于单层，而非整个模型。",
+    "ذروة ذاكرة GPU تتبع طبقة واحدة لا النموذج كله.",
+    "VRAM шыңы бүкіл модельге емес, бір қабатқа байланысты."
+  ],
+  "Own your AI.": [
+    "掌控自己的 AI。",
+    "امتلك ذكاءك الاصطناعي.",
+    "Өз AI-ыңызға ие болыңыз."
+  ],
+  "Open-source protection for AI apps and agents.": [
+    "为 AI 应用和智能体提供开源保护。",
+    "حماية مفتوحة المصدر لتطبيقات ووكلاء الذكاء الاصطناعي.",
+    "AI қолданбалары мен агенттерін ашық кодпен қорғау."
+  ],
+  "A free command-line tool that teaches an open AI model a new skill from your own examples, on your own GPU or Mac. You describe the training run in one short file, and you get back a small add-on for the model (a LoRA adapter) that you can run, share or export.": [
+    "免费的命令行工具，在自己的 GPU 或 Mac 上用示例教会开放模型新技能。通过一个配置文件获得可运行、分享或导出的 LoRA 适配器。",
+    "أداة مجانية لسطر الأوامر تعلّم نموذجًا مفتوحًا مهارة من أمثلتك على GPU أو Mac. ملف إعداد واحد ينتج محوّل LoRA للتشغيل أو المشاركة أو التصدير.",
+    "Өз GPU немесе Mac құрылғыңызда мысалдар арқылы ашық модельге жаңа дағды үйрететін тегін CLI. Бір баптау файлынан іске қосуға, бөлісуге не экспорттауға болатын LoRA адаптері шығады."
+  ],
+  "A training technique inside Soup CLI that fine-tunes a model on a graphics card too small to hold the whole model. Only the layer being trained sits in video memory; the rest waits in ordinary memory.": [
+    "Soup CLI 的训练技术，可在无法容纳完整模型的 GPU 上进行微调。只有正在训练的层位于显存，其余保存在普通内存中。",
+    "تقنية تدريب في Soup CLI تضبط نموذجًا على بطاقة لا تتسع له بالكامل. الطبقة النشطة وحدها في ذاكرة GPU والباقي في الذاكرة العادية.",
+    "Soup CLI ішіндегі толық модель сыймайтын GPU-да бейімдеуге арналған әдіс. GPU жадында тек ағымдағы қабат, қалғандары жүйелік жадта тұрады."
+  ],
+  "Soup Wall watches what an AI agent sends to its model and what actions it takes, applies your rules on your own machine, and keeps a record of every decision for review.": [
+    "Soup Wall 检查 AI 智能体的模型请求和操作，在你的设备上应用规则，并记录每次决策供审查。",
+    "يراقب Soup Wall طلبات النموذج وإجراءات الوكيل، ويطبّق قواعدك على جهازك ويسجّل كل قرار للمراجعة.",
+    "Soup Wall AI агентінің модель сұраулары мен әрекеттерін бақылап, құрылғыңызда ережелерді қолданады және әр шешімді тексеруге сақтайды."
+  ],
+  "A desktop app to teach an AI with your files, check its answers and run it on your computer, without the command line.": [
+    "无需命令行的桌面应用，用文件训练 AI、检查回答并在自己的电脑上运行。",
+    "تطبيق مكتبي يعلّم الذكاء الاصطناعي من ملفاتك ويختبر إجاباته ويشغّله على حاسوبك دون سطر أوامر.",
+    "Файлдарыңызбен AI үйретуге, жауаптарын тексеруге және компьютерде пәрмен жолынсыз іске қосуға арналған үстелдік қолданба."
+  ],
+  "Developers and ML engineers who want to fine-tune open models on their own hardware.": [
+    "希望在自己的硬件上微调开放模型的开发者和机器学习工程师。",
+    "للمطورين ومهندسي تعلم الآلة الذين يضبطون النماذج المفتوحة على أجهزتهم.",
+    "Ашық модельдерді өз жабдығында бейімдейтін әзірлеушілер мен ML инженерлеріне."
+  ],
+  "People with a small or laptop GPU, and researchers in efficient training.": [
+    "使用小型或笔记本 GPU 的用户，以及高效训练研究人员。",
+    "لأصحاب GPU صغير أو محمول والباحثين في التدريب الكفء.",
+    "Жады аз не ноутбук GPU пайдаланушыларына және тиімді оқыту зерттеушілеріне."
+  ],
+  "Teams that run AI agents or model-backed apps and need to keep them under control.": [
+    "需要控制 AI 智能体或模型应用的团队。",
+    "للفرق التي تشغّل وكلاء أو تطبيقات مدعومة بالنماذج وتحتاج إلى ضبطها.",
+    "AI агенттерін немесе модельге негізделген қолданбаларды бақылайтын командаларға."
+  ],
+  "Anyone who wants an AI that learns from their own files and runs on their own computer.": [
+    "希望 AI 从自己的文件学习并在本地运行的人。",
+    "لمن يريد ذكاءً اصطناعيًا يتعلّم من ملفاته ويعمل محليًا.",
+    "AI-ы өз файлдарынан үйреніп, жергілікті жұмыс істесін дейтіндерге."
+  ],
+  "training methods, from SFT to DPO and GRPO": [
+    "训练方法：从 SFT 到 DPO、GRPO",
+    "طرق تدريب من SFT إلى DPO وGRPO",
+    "SFT-тен DPO мен GRPO-ға дейінгі әдістер"
+  ],
+  "ready-made recipes": ["现成训练方案", "وصفات جاهزة", "Дайын рецептер"],
+  "project templates": ["项目模板", "قوالب المشاريع", "Жоба үлгілері"],
+  "peak video memory to fine-tune an 8B model": [
+    "微调 8B 模型的显存峰值",
+    "ذروة ذاكرة GPU لضبط نموذج 8B",
+    "8B модельді бейімдеудегі VRAM шыңы"
+  ],
+  "laptop GPU used in the run": [
+    "实测笔记本 GPU 显存",
+    "ذاكرة GPU المحمول في التجربة",
+    "Сынақтағы ноутбук GPU жады"
+  ],
+  "training speed in that run": [
+    "实测训练速度",
+    "سرعة التدريب في التجربة",
+    "Сынақтағы оқыту жылдамдығы"
+  ],
+  "Keep the active layer in GPU memory": [
+    "将活动层保留在显存中",
+    "أبقِ الطبقة النشطة في ذاكرة GPU",
+    "Белсенді қабатты GPU жадында ұстау"
+  ],
+  "Soup CLI in a desktop app": [
+    "桌面应用中的 Soup CLI",
+    "Soup CLI في تطبيق مكتبي",
+    "Үстелдік қолданбадағы Soup CLI"
+  ],
+  "Control what AI apps can access": [
+    "控制 AI 应用的访问权限",
+    "تحكم في وصول تطبيقات الذكاء الاصطناعي",
+    "AI қолданбаларының қолжетімділігін басқару"
+  ],
+  "Fine-tune and export a model": [
+    "微调并导出模型",
+    "اضبط نموذجًا وصدّره",
+    "Модельді бейімдеу және экспорттау"
+  ],
+  "Memory and throughput": [
+    "内存与吞吐量",
+    "الذاكرة والإنتاجية",
+    "Жад және өткізу қабілеті"
+  ],
+  "Available features": [
+    "可用功能",
+    "الميزات المتاحة",
+    "Қолжетімді мүмкіндіктер"
+  ],
+  "Self-hosted and open source": [
+    "自托管与开源",
+    "استضافة ذاتية ومصدر مفتوح",
+    "Өз серверіңізде және ашық кодпен"
+  ],
+  "Import an existing configuration": [
+    "导入现有配置",
+    "استورد إعدادًا موجودًا",
+    "Бар конфигурацияны импорттау"
+  ],
+  "Teach a task": ["训练任务", "علّم مهمة", "Тапсырма үйрету"],
+  "Align it": ["对齐模型", "واءم النموذج", "Модельді туралау"],
+  "Bring a config": ["导入配置", "استورد إعدادًا", "Конфигурацияны әкелу"],
+  "Decide to ship": ["决定是否发布", "قرّر الإطلاق", "Шығаруды шешу"],
+  "Serve or export": ["服务或导出", "شغّل أو صدّر", "Іске қосу не экспорттау"],
+  "Train on a Mac": ["在 Mac 上训练", "درّب على Mac", "Mac-та үйрету"],
+  "Train a model on your own examples from one soup.yaml file.": [
+    "用一个 soup.yaml 文件和你的示例训练模型。",
+    "درّب نموذجًا بأمثلتك من ملف soup.yaml واحد.",
+    "Бір soup.yaml файлымен өз мысалдарыңыздан модель үйретіңіз."
+  ],
+  "Tune answers to preferences with DPO, ORPO, KTO and other methods.": [
+    "使用 DPO、ORPO、KTO 等方法按偏好调整回答。",
+    "اضبط الإجابات وفق التفضيلات عبر DPO وORPO وKTO وغيرها.",
+    "DPO, ORPO, KTO және басқа әдістермен жауаптарды қалауға бейімдеңіз."
+  ],
+  "Move a run over from LLaMA-Factory, Axolotl or Unsloth with soup migrate.": [
+    "使用 soup migrate 从 LLaMA-Factory、Axolotl 或 Unsloth 迁移训练。",
+    "انقل تدريبًا من LLaMA-Factory أو Axolotl أو Unsloth عبر soup migrate.",
+    "soup migrate арқылы LLaMA-Factory, Axolotl не Unsloth жұмысын көшіріңіз."
+  ],
+  "soup ship compares the new model with the old one and gives a SHIP or DON'T SHIP verdict.": [
+    "soup ship 比较新旧模型并给出发布或不发布结论。",
+    "يقارن soup ship النموذج الجديد بالقديم ويعطي حكم SHIP أو DON'T SHIP.",
+    "soup ship жаңа және ескі модельді салыстырып, SHIP не DON'T SHIP шешімін береді."
+  ],
+  "Run an OpenAI-compatible API, or export to GGUF, ONNX or TensorRT-LLM.": [
+    "运行兼容 OpenAI 的 API，或导出为 GGUF、ONNX、TensorRT-LLM。",
+    "شغّل API متوافقًا مع OpenAI أو صدّر إلى GGUF أو ONNX أو TensorRT-LLM.",
+    "OpenAI-мен үйлесімді API іске қосыңыз немесе GGUF, ONNX, TensorRT-LLM-ге экспорттаңыз."
+  ],
+  "Set backend: mlx to train on Apple Silicon.": [
+    "设置 backend: mlx 在 Apple Silicon 上训练。",
+    "اضبط backend: mlx للتدريب على Apple Silicon.",
+    "Apple Silicon-да үйрету үшін backend: mlx орнатыңыз."
+  ],
+  "Teach a model with your files. Works today through Soup CLI.": [
+    "用你的文件训练模型。现可通过 Soup CLI 使用。",
+    "علّم نموذجًا بملفاتك. متاح الآن عبر Soup CLI.",
+    "Модельді файлдарыңызбен үйретіңіз. Қазір Soup CLI арқылы қолжетімді."
+  ],
+  "Check its answers against your own test set. Works today through Soup CLI.": [
+    "用自己的测试集检查回答。现可通过 Soup CLI 使用。",
+    "اختبر إجاباته بمجموعة اختبارك. متاح عبر Soup CLI.",
+    "Жауаптарын өз сынақ жинағыңызбен тексеріңіз. Soup CLI арқылы қолжетімді."
+  ],
+  "Run the model on your computer. Works today through Soup CLI.": [
+    "在电脑上运行模型。现可通过 Soup CLI 使用。",
+    "شغّل النموذج على حاسوبك. متاح عبر Soup CLI.",
+    "Модельді компьютеріңізде іске қосыңыз. Soup CLI арқылы қолжетімді."
+  ],
+  "Runs next to the AI tool and checks each action against local policy.": [
+    "在 AI 工具旁运行，按本地策略检查每次操作。",
+    "يعمل بجوار أداة الذكاء الاصطناعي ويفحص كل إجراء وفق السياسة المحلية.",
+    "AI құралының жанында жұмыс істеп, әр әрекетті жергілікті саясатпен тексереді."
+  ],
+  "Sits between apps and models and inspects model traffic.": [
+    "位于应用和模型之间，检查模型流量。",
+    "يقع بين التطبيقات والنماذج ويفحص حركة طلبات النموذج.",
+    "Қолданба мен модель арасында сұрауларды тексереді."
+  ],
+  "Self-hosted control plane for rules and the decision record.": [
+    "自托管规则和决策记录控制台。",
+    "لوحة تحكم ذاتية الاستضافة للقواعد وسجل القرارات.",
+    "Ережелер мен шешімдер журналын өз серверінде басқару."
+  ],
+  "Open-source tools to teach, check, run and protect AI models on your own hardware.": [
+    "在自己的硬件上训练、检查、运行和保护 AI 模型的开源工具。",
+    "أدوات مفتوحة المصدر لتعليم نماذج الذكاء الاصطناعي واختبارها وتشغيلها وحمايتها على أجهزتك.",
+    "AI модельдерін өз жабдығыңызда үйретуге, тексеруге, іске қосуға және қорғауға арналған ашық кодты құралдар."
+  ],
+  "Soup builds free, open-source tools for working with AI models on your own computer: teach a model a new skill from your examples, check its answers, run it, and keep the apps and agents built on it under control.\n\nSoup is made by MePlay, Inc., a Delaware corporation. The team is based in Astana, Kazakhstan.": [
+    "Soup 构建免费的开源工具，在自己的电脑上使用 AI 模型：用示例训练新技能、检查回答、运行模型，以及管理基于模型的应用和智能体。\n\nSoup 由特拉华州公司 MePlay, Inc. 开发，团队位于哈萨克斯坦阿斯塔纳。",
+    "تطوّر Soup أدوات مجانية ومفتوحة المصدر للعمل مع نماذج الذكاء الاصطناعي على حاسوبك: تعليم مهارات من أمثلتك واختبار الإجابات وتشغيل النماذج وضبط التطبيقات والوكلاء المبنيين عليها.\n\nتطوّرها شركة MePlay, Inc. المسجلة في ديلاوير، ويقع الفريق في أستانا، كازاخستان.",
+    "Soup өз компьютеріңізде AI модельдерімен жұмыс істеуге арналған тегін, ашық кодты құралдар жасайды: мысалдардан жаңа дағды үйрету, жауаптарын тексеру, модельді іске қосу және қолданбалар мен агенттерді бақылау.\n\nSoup-ты Делавэрде тіркелген MePlay, Inc. компаниясы жасайды. Команда Қазақстанның Астана қаласында."
+  ],
+  "Soup CLI covers the whole path of a fine-tune: pick a recipe, train, check whether the new model is good enough to ship, then serve it or export it.\n\nIt supports 23 training methods, from plain supervised fine-tuning to preference methods such as DPO and reinforcement methods such as GRPO. Configs from LLaMA-Factory, Axolotl and Unsloth can be migrated with one command. Training also runs on Apple Silicon Macs through MLX.": [
+    "Soup CLI 涵盖微调全过程：选择训练方案、训练、检查模型是否适合发布，然后提供服务或导出。\n\n支持 23 种训练方法，包括 SFT、DPO 和 GRPO。可用一个命令迁移 LLaMA-Factory、Axolotl 和 Unsloth 的配置。通过 MLX，也支持 Apple Silicon Mac 上的训练。",
+    "يغطي Soup CLI مسار الضبط بالكامل: اختر وصفة ودرّب واختبر صلاحية النموذج للإطلاق ثم شغّله أو صدّره.\n\nيدعم 23 طريقة تدريب من SFT إلى DPO وGRPO. يمكن ترحيل إعدادات LLaMA-Factory وAxolotl وUnsloth بأمر واحد. ويدعم تدريب Apple Silicon Mac عبر MLX.",
+    "Soup CLI бейімдеудің толық жолын қамтиды: рецепт таңдау, үйрету, шығаруға жарамдылығын тексеру, іске қосу немесе экспорттау.\n\nSFT, DPO және GRPO қоса 23 әдіс қолдау табады. LLaMA-Factory, Axolotl, Unsloth конфигурациялары бір пәрменмен көшіріледі. MLX арқылы Apple Silicon Mac-та үйретуге болады."
+  ],
+  "In a measured run, Llama-3.1-8B-Instruct (4-bit NF4) was fine-tuned on a 4 GB RTX 3050 laptop GPU with a peak of 3.32 GB of video memory, at 119.6 tokens per second (Soup CLI 0.72.2, batch 1, sequence length 512).\n\nThe method is described in a preprint and was checked independently on 8× H100.": [
+    "在实测中，Llama-3.1-8B-Instruct (4-bit NF4) 在 4 GB RTX 3050 笔记本 GPU 上微调，显存峰值为 3.32 GB，速度为 119.6 tokens/s（Soup CLI 0.72.2，batch 1，序列长度 512）。\n\n该方法见预印本，并在 8× H100 上获得独立验证。",
+    "في تجربة مقاسة، ضُبط Llama-3.1-8B-Instruct (4-bit NF4) على GPU محمول RTX 3050 بسعة 4 GB بذروة 3.32 GB وسرعة 119.6 توكن/ثانية (Soup CLI 0.72.2، دفعة 1، طول تسلسل 512).\n\nالطريقة موصوفة في بحث أولي وتم التحقق منها مستقلًا على 8× H100.",
+    "Өлшенген сынақта Llama-3.1-8B-Instruct (4-bit NF4) 4 GB RTX 3050 ноутбук GPU-да 3.32 GB жад шыңымен, 119.6 токен/сек жылдамдықпен бейімделді (Soup CLI 0.72.2, batch 1, sequence length 512).\n\nӘдіс препринтте сипатталған және 8× H100-де тәуелсіз тексерілген."
+  ],
+  "Soup Wall has three parts: a local Agent next to the AI tool, a Gateway for model traffic, and a self-hosted Console to manage rules and review decisions. All of the source code is open under Apache-2.0.\n\nToday it runs as a Linux pilot on Ubuntu 24.04.": [
+    "Soup Wall 包括三个部分：AI 工具旁的本地 Agent、处理模型流量的 Gateway，以及管理规则和审查决策的自托管 Console。源代码采用 Apache-2.0。\n\n目前在 Ubuntu 24.04 上进行 Linux 试用。",
+    "يتكوّن Soup Wall من Agent محلي قرب أداة الذكاء الاصطناعي وGateway لحركة النموذج وConsole ذاتية الاستضافة لإدارة القواعد ومراجعة القرارات. الكود مفتوح برخصة Apache-2.0.\n\nيعمل اليوم كإصدار Linux تجريبي على Ubuntu 24.04.",
+    "Soup Wall үш бөліктен тұрады: AI құралының жанындағы Agent, модель трафигіне арналған Gateway, ережелер мен шешімдерді қарауға арналған Console. Код Apache-2.0 лицензиясымен ашық.\n\nҚазір Ubuntu 24.04 жүйесінде Linux пилоттық нұсқа ретінде жұмыс істейді."
+  ],
+  "Soup Zero is a workbench built on top of Soup CLI. Its three parts, Teach, Check and Run, already work today through the free CLI; the app puts them behind one window.\n\nStill being built: chatting with open models, your files, instructions, knowledge, tools, watching a model at work, and team features.": [
+    "Soup Zero 基于 Soup CLI。Teach、Check 和 Run 已可通过免费 CLI 使用，桌面应用将它们放在一个窗口中。\n\n仍在开发：与开放模型聊天、文件、指令、知识、工具、查看模型工作，以及团队功能。",
+    "Soup Zero بيئة عمل مبنية على Soup CLI. تعمل أجزاء Teach وCheck وRun اليوم عبر CLI المجاني؛ يجمعها التطبيق في نافذة واحدة.\n\nقيد التطوير: محادثة النماذج المفتوحة والملفات والتعليمات والمعرفة والأدوات ومراقبة عمل النموذج وميزات الفرق.",
+    "Soup Zero — Soup CLI негізіндегі жұмыс ортасы. Teach, Check және Run қазір тегін CLI арқылы жұмыс істейді; қолданба оларды бір терезеге жинайды.\n\nӘзірленуде: ашық модельдермен чат, файлдар, нұсқаулар, білім, құралдар, модель жұмысын бақылау, командалық мүмкіндіктер."
+  ],
+  "Soup CLI in numbers": [
+    "Soup CLI 数据概览",
+    "Soup CLI بالأرقام",
+    "Soup CLI сандармен"
+  ],
+  "Workflow": ["工作流程", "مسار العمل", "Жұмыс барысы"],
+  "Public repository activity": [
+    "公开仓库活动",
+    "نشاط المستودع العام",
+    "Ашық репозиторий белсенділігі"
+  ],
+  "Catalogue overview": ["目录概览", "نظرة عامة على الدليل", "Каталог шолуы"],
+  "Team": ["团队", "الفريق", "Команда"],
+  "Founders": ["创始人", "المؤسسون", "Құрылтайшылар"],
+  "Based in Astana, with contributors around the world.": [
+    "团队位于阿斯塔纳，贡献者遍布全球。",
+    "مقرنا في أستانا ولدينا مساهمون حول العالم.",
+    "Астанада орналасқан, әлемнің түкпір-түкпірінен үлес қосушылар бар."
+  ],
+  "Co-Founder & CEO": [
+    "联合创始人兼 CEO",
+    "مؤسس مشارك ومدير تنفيذي",
+    "Тең құрылтайшы және CEO"
+  ],
+  "Founder & CTO": ["创始人兼 CTO", "مؤسس ومدير تقني", "Құрылтайшы және CTO"],
+  "Open-source contributor": [
+    "开源贡献者",
+    "مساهم في المصدر المفتوح",
+    "Ашық кодқа үлес қосушы"
+  ],
+  "Leads the company behind Soup.": [
+    "领导 Soup 背后的公司。",
+    "يقود الشركة القائمة على Soup.",
+    "Soup компаниясын басқарады."
+  ],
+  "Creator and lead maintainer of Soup CLI.": [
+    "Soup CLI 的创建者和主要维护者。",
+    "منشئ Soup CLI ومسؤول صيانته الرئيسي.",
+    "Soup CLI авторы және негізгі қолдаушысы."
+  ],
+  "CLI tooling, diagnostics and Docker support.": [
+    "CLI 工具、诊断与 Docker 支持。",
+    "أدوات CLI والتشخيص ودعم Docker.",
+    "CLI құралдары, диагностика және Docker қолдауы."
+  ],
+  "Training examples, recipes and tests.": [
+    "训练示例、方案与测试。",
+    "أمثلة التدريب والوصفات والاختبارات.",
+    "Оқыту мысалдары, рецептер және сынақтар."
+  ],
+  "Model training and vocabulary support.": [
+    "模型训练与词汇支持。",
+    "تدريب النماذج ودعم المفردات.",
+    "Модель үйрету және сөздік қолдауы."
+  ],
+  "Training recipes, configuration and tests.": [
+    "训练方案、配置与测试。",
+    "وصفات التدريب والإعدادات والاختبارات.",
+    "Оқыту рецептері, конфигурация және сынақтар."
+  ],
+  "Open source": ["开源", "المصدر المفتوح", "Ашық код"],
+  "Tell us what you’d like to work on, or contribute to an open-source project.": [
+    "告诉我们你想参与的方向，或为开源项目做贡献。",
+    "أخبرنا بما ترغب في العمل عليه أو ساهم في مشروع مفتوح المصدر.",
+    "Немен айналысқыңыз келетінін айтыңыз немесе ашық кодты жобаға үлес қосыңыз."
+  ],
+  "Email us": ["发送邮件", "راسلنا", "Хат жазыңыз"],
+  "Contribute on GitHub": [
+    "在 GitHub 贡献",
+    "ساهم على GitHub",
+    "GitHub-та үлес қосу"
+  ],
+  "Ways to contribute": ["贡献方式", "طرق المساهمة", "Үлес қосу жолдары"],
+  "AI engineering and model tooling": [
+    "AI 工程与模型工具",
+    "هندسة الذكاء الاصطناعي وأدوات النماذج",
+    "AI инженериясы және модель құралдары"
+  ],
+  "Frontend, backend and infrastructure": [
+    "前端、后端与基础设施",
+    "الواجهة والخلفية والبنية التحتية",
+    "Фронтенд, бэкенд және инфрақұрылым"
+  ],
+  "Testing, documentation and open source": [
+    "测试、文档与开源",
+    "الاختبار والتوثيق والمصدر المفتوح",
+    "Сынақтар, құжаттама және ашық код"
+  ],
+  "Documentation library": ["文档库", "مكتبة التوثيق", "Құжаттама кітапханасы"],
+  "Project resources": ["项目资源", "موارد المشاريع", "Жоба ресурстары"],
+  "Archived quickstart": [
+    "归档快速开始",
+    "بدء سريع مؤرشف",
+    "Мұрағаттық жылдам бастау"
+  ],
+  "Soup Zero guide": [
+    "Soup Zero 指南",
+    "دليل Soup Zero",
+    "Soup Zero нұсқаулығы"
+  ],
+  "Browse guides": ["浏览指南", "تصفّح الأدلة", "Нұсқаулықтарды шолу"],
+  "Clear search": ["清除搜索", "امسح البحث", "Іздеуді тазалау"],
+  "No matching guides. Try a project name or a shorter search.": [
+    "没有匹配的指南。请尝试项目名称或更短的搜索词。",
+    "لا توجد أدلة مطابقة. جرّب اسم المشروع أو بحثًا أقصر.",
+    "Сәйкес нұсқаулық жоқ. Жоба атауын не қысқа сұрауды қолданып көріңіз."
+  ],
+  "The frozen weights stay outside VRAM. The current layer uses a reusable GPU buffer.": [
+    "冻结权重保留在显存之外，当前层使用可复用的 GPU 缓冲区。",
+    "تبقى الأوزان المجمّدة خارج VRAM وتستخدم الطبقة الحالية مخزن GPU قابلًا لإعادة الاستخدام.",
+    "Қатырылған салмақтар VRAM-нан тыс қалады. Ағымдағы қабат қайталама GPU буферін пайдаланады."
+  ],
+  "Activations, logits and trainable state still need memory. Moving frozen weights takes time, but frees GPU memory.": [
+    "激活值、logits 和可训练状态仍需要内存。移动冻结权重需要时间，但可释放显存。",
+    "لا تزال التنشيطات وlogits والحالة القابلة للتدريب تحتاج ذاكرة. نقل الأوزان المجمّدة يستغرق وقتًا لكنه يحرر ذاكرة GPU.",
+    "Активациялар, logits және оқытылатын күй жадты қажет етеді. Қатырылған салмақтарды көшіру уақыт алады, бірақ GPU жадын босатады."
+  ],
+  "Soup Zero puts the existing Soup CLI tools in a desktop app.": [
+    "Soup Zero 将现有 Soup CLI 工具整合到桌面应用中。",
+    "يضع Soup Zero أدوات Soup CLI الحالية في تطبيق مكتبي.",
+    "Soup Zero бар Soup CLI құралдарын үстелдік қолданбаға біріктіреді."
+  ],
+  "Teach, Check and Run are available in Soup CLI. Soup Zero is in development.": [
+    "Teach、Check 和 Run 已在 Soup CLI 中可用。Soup Zero 仍在开发。",
+    "Teach وCheck وRun متاحة عبر Soup CLI. Soup Zero قيد التطوير.",
+    "Teach, Check және Run Soup CLI-де қолжетімді. Soup Zero әзірленуде."
+  ],
+  "Prepare a training run, test the fine-tuned model and export it with Soup CLI.": [
+    "使用 Soup CLI 准备训练、测试微调模型并导出。",
+    "جهّز التدريب واختبر النموذج المضبوط وصدّره مع Soup CLI.",
+    "Soup CLI-де оқытуды дайындап, бейімделген модельді сынап, экспорттаңыз."
+  ],
+  "Import an existing configuration, then serve or export the trained model.": [
+    "导入现有配置，然后部署或导出训练后的模型。",
+    "استورد الإعداد الموجود ثم شغّل النموذج المدرّب أو صدّره.",
+    "Бар конфигурацияны импорттап, үйретілген модельді іске қосыңыз не экспорттаңыз."
+  ],
+  "For connected AI apps, the Agent checks local actions and the Gateway checks model requests against your rules. Review both kinds of decision in the Console.": [
+    "对已连接的 AI 应用，Agent 按规则检查本地操作，Gateway 检查模型请求。可在 Console 审查两类决策。",
+    "للتطبيقات المتصلة يفحص Agent الإجراءات المحلية وGateway طلبات النموذج وفق قواعدك. راجع القرارين في Console.",
+    "Қосылған AI қолданбаларында Agent жергілікті әрекеттерді, Gateway модель сұрауларын ережелермен тексереді. Екеуін Console-да қараңыз."
+  ],
+  "The Linux pilot covers connected Agent and Gateway components.": [
+    "Linux 试用版涵盖已连接的 Agent 和 Gateway。",
+    "تغطي تجربة Linux مكوّني Agent وGateway المتصلين.",
+    "Linux пилоттық нұсқасы қосылған Agent және Gateway құрамдастарын қамтиды."
+  ],
+  "Copy": ["复制", "نسخ", "Көшіру"],
+  "Copied": ["已复制", "تم النسخ", "Көшірілді"],
+  "Project features": ["项目功能", "ميزات المشروع", "Жоба мүмкіндіктері"],
+  "Download": ["下载", "تنزيل", "Жүктеу"],
+  "downloads": ["下载量", "التنزيلات", "жүктеулер"],
+  "Training example": ["训练示例", "مثال التدريب", "Оқыту мысалы"],
+  "Copy failed": ["复制失败", "تعذّر النسخ", "Көшіру сәтсіз аяқталды"],
+  "Archived guide · v0.77.0": [
+    "归档指南 · v0.77.0",
+    "دليل مؤرشف · v0.77.0",
+    "Мұрағаттық нұсқаулық · v0.77.0"
+  ],
+  "CLI workflow · archived reference v0.77.0": [
+    "CLI 工作流程 · 归档参考 v0.77.0",
+    "مسار CLI · مرجع مؤرشف v0.77.0",
+    "CLI жұмыс барысы · мұрағаттық анықтамалық v0.77.0"
+  ],
+  "Quickstart chapters": [
+    "快速开始章节",
+    "فصول البدء السريع",
+    "Жылдам бастау тараулары"
+  ],
+  "Available now": ["现在可用", "متاح الآن", "Қазір қолжетімді"],
+  "Explore Soup CLI (available now)": [
+    "探索 Soup CLI（现已可用）",
+    "استكشف Soup CLI (متاح الآن)",
+    "Soup CLI-ды ашу (қазір қолжетімді)"
+  ]
+}

@@ -3,6 +3,12 @@ import type { ReactNode } from 'react'
 import { PixelIcon } from '../../src/soup/PixelIcon'
 import translations from './locale-copy.json'
 import {
+  currentPresentationDictionary,
+  loadPresentationDictionary,
+  presentationText,
+} from './presentation-copy'
+import type { PresentationDictionary } from './presentation-copy'
+import {
   defaultLanguage,
   isLanguage,
   languageOptions,
@@ -39,18 +45,36 @@ function persistLanguage(next: Language, updateUrl = true) {
 const LocaleContext = createContext({
   language: defaultLanguage as Language,
   copy: translations.en,
+  dictionary: undefined as PresentationDictionary | undefined,
   select: (_language: Language) => {},
 })
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState(readLanguage)
+  const [dictionary, setDictionary] = useState(currentPresentationDictionary)
   useEffect(() => {
+    if (language === 'en' || dictionary) return
+    let current = true
+    loadPresentationDictionary().then(
+      (value) => {
+        if (current) setDictionary(value)
+      },
+      () => {
+        if (current) setDictionary({})
+      },
+    )
+    return () => {
+      current = false
+    }
+  }, [language, dictionary])
+  useEffect(() => {
+    if (language !== 'en' && !dictionary) return
     document.documentElement.lang = language
     const parameter = new URLSearchParams(location.search).get('lang')
     // Canonicalize removed links/storage without changing the current hash.
     if (parameter !== null) persistLanguage(language, parameter !== language)
     else if (readStored() !== null && !isLanguage(readStored()))
       persistLanguage(language, false)
-  }, [language])
+  }, [language, dictionary])
   useEffect(() => {
     const syncLocation = () => {
       const next = readLanguage()
@@ -67,13 +91,20 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   }
   return (
     <LocaleContext.Provider
-      value={{ language, copy: translations[language], select }}
+      value={{ language, copy: translations[language], dictionary, select }}
     >
       {children}
     </LocaleContext.Provider>
   )
 }
-export const useLocale = () => useContext(LocaleContext)
+export function useLocale() {
+  const locale = useContext(LocaleContext)
+  return {
+    ...locale,
+    tr: (value: string) =>
+      presentationText(value, locale.language, locale.dictionary),
+  }
+}
 
 /** Native picker: keyboard/touch support without another dropdown state machine. */
 export function HeaderLanguage({ onOpen }: { onOpen?: () => void }) {
@@ -86,7 +117,11 @@ export function HeaderLanguage({ onOpen }: { onOpen?: () => void }) {
         aria-label={copy.language}
         value={language}
         lang={language}
-        onPointerDown={onOpen}
+        onFocus={() => void loadPresentationDictionary().catch(() => undefined)}
+        onPointerDown={() => {
+          void loadPresentationDictionary().catch(() => undefined)
+          onOpen?.()
+        }}
         onChange={(event) => {
           if (isLanguage(event.target.value)) {
             onOpen?.()

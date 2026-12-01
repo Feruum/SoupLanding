@@ -8,6 +8,7 @@ import { useLocalDocHref } from './docs-context'
 import { cliGuide, activeJourneyStep } from './cli-journey'
 import type { GuideStep } from './cli-journey'
 import { CliJourneyScene } from './CliJourneyScene'
+import { useLocale } from './locale'
 import { CliCodeBlock } from './CliTerminal'
 import './CliJourney.css'
 
@@ -22,6 +23,7 @@ function Guide({
   const archiveGuide = useLocalDocHref(currentGuide ?? '')
   const root = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
+  const { tr } = useLocale()
   useEffect(() => {
     const element = root.current
     if (!element) return
@@ -87,12 +89,12 @@ function Guide({
       <div className="cli-guide-grid" ref={root}>
         <aside className="cli-guide-sidebar">
           <div className="cli-guide-intro">
-            <p className="eyebrow">Quickstart</p>
+            <p className="eyebrow">{tr('Quickstart')}</p>
             <h2 id="cli-guide-heading" tabIndex={-1}>
-              {intro?.title ?? 'Step-by-step guide'}
+              {tr(intro?.title ?? 'Step-by-step guide')}
               <span className="heading-dot">.</span>
             </h2>
-            {intro?.description && <p>{intro.description}</p>}
+            {intro?.description && <p>{tr(intro.description)}</p>}
             {intro?.archiveLabel && !archiveGuide && (
               <p className="cli-guide-archive">{intro.archiveLabel}</p>
             )}
@@ -103,7 +105,7 @@ function Guide({
           />
           <nav
             className="cli-step-nav"
-            aria-label="Quickstart chapters"
+            aria-label={tr('Quickstart chapters')}
             style={{ '--chapters': steps.length } as CSSProperties}
           >
             {steps.map((step, index) => (
@@ -115,13 +117,13 @@ function Guide({
                 onClick={(event) => goTo(index, event.detail > 0)}
               >
                 <span>0{index + 1}</span>
-                {step.navLabel ?? step.title}
+                {tr(step.navLabel ?? step.title)}
               </button>
             ))}
           </nav>
           {archiveGuide && (
             <a className="text-link cli-guide-link" href={archiveGuide}>
-              {intro?.archiveLabel ?? 'Archived guide'}{' '}
+              {tr(intro?.archiveLabel ?? 'Archived guide')}{' '}
               <PixelIcon name="arrowRight" size={14} />
             </a>
           )}
@@ -140,12 +142,12 @@ function Guide({
           {intro?.prerequisites?.length ? (
             <section
               className="cli-guide-prerequisites"
-              aria-label="Before you install"
+              aria-label={tr('Before you install')}
             >
-              <h3>Before you install</h3>
+              <h3>{tr('Before you install')}</h3>
               <ul>
                 {intro.prerequisites.map((item, index) => (
-                  <li key={index}>{item}</li>
+                  <li key={index}>{tr(item)}</li>
                 ))}
               </ul>
             </section>
@@ -160,8 +162,8 @@ function Guide({
               <div className="cli-step-heading">
                 <span className="cli-step-number">0{index + 1}</span>
                 <div>
-                  <h3 tabIndex={-1}>{step.title}</h3>
-                  <p>{step.description}</p>
+                  <h3 tabIndex={-1}>{tr(step.title)}</h3>
+                  <p>{tr(step.description)}</p>
                 </div>
               </div>
               {step.file && step.code && (
@@ -180,10 +182,11 @@ function Guide({
 }
 
 export default function CliJourney({ project }: { project: Project }) {
+  const { language } = useLocale()
   const steps = cliGuide(project)
   if (!steps.length) return null
   return (
-    <div className="cli-journey wrap" lang="en">
+    <div className="cli-journey wrap" lang={language}>
       <Guide steps={steps} intro={project.showcase?.quickstartIntro} />
     </div>
   )

@@ -113,6 +113,7 @@ function FeatureShowcase({
   project: Project
   features: Project['features']
 }) {
+  const { tr, language } = useLocale()
   const [active, setActive] = useState(0)
   const showcase = useRef<HTMLDivElement>(null)
   const tabs = useRef<HTMLElement>(null)
@@ -181,15 +182,15 @@ function FeatureShowcase({
     <section className="product-features">
       <div className="panel-heading">
         <h2 tabIndex={-1}>
-          Features
+          {tr('Features')}
           <span className="heading-dot">.</span>
         </h2>
       </div>
       <div className="feature-showcase feature-tabbed" ref={showcase}>
         <nav
           className="feature-index feature-tabs"
-          aria-label="Project features"
-          lang="en"
+          aria-label={tr('Features')}
+          lang={language}
           ref={tabs}
         >
           {features.map((feature, i) => (
@@ -240,7 +241,7 @@ function FeatureShowcase({
             >
               <PixelIcon name={featureTabGlyph(feature.title)} size={16} />
               <span lang="" dir="auto">
-                {feature.title ?? `Feature ${i + 1}`}
+                {tr(feature.title ?? `Feature ${i + 1}`)}
               </span>
             </button>
           ))}
@@ -263,7 +264,7 @@ function FeatureShowcase({
                   dir="auto"
                   className={feature.title ? undefined : 'sr-only'}
                 >
-                  {feature.title ?? `Feature ${i + 1}`}
+                  {tr(feature.title ?? `Feature ${i + 1}`)}
                 </h3>
                 <Paragraphs value={feature.text} />
                 <FeatureContext project={project} title={feature.title} />
@@ -308,7 +309,7 @@ export default function ProjectPage({
       <LinkList links={project.links} showKind />
     </ProjectLinkScope.Provider>
   )
-  const { copy } = useLocale()
+  const { copy, tr, language } = useLocale()
   const scene = heroScene(project)
   const features = projectFeatureSections(project)
   const staticSnapshot = productSnapshot(project)
@@ -373,7 +374,7 @@ export default function ProjectPage({
             {project.tagline ? (
               <>
                 <span className="sr-only">{project.name}: </span>
-                {project.tagline}
+                {tr(project.tagline)}
               </>
             ) : (
               <>
@@ -392,7 +393,7 @@ export default function ProjectPage({
           )}
           {project.status_note && (
             <p className="detail-status-note" lang="" dir="auto">
-              {project.status_note}
+              {tr(project.status_note)}
             </p>
           )}
           {project.install ||
@@ -401,7 +402,7 @@ export default function ProjectPage({
           related.parent ||
           features.length ||
           development ? (
-            <div className="product-actions" lang="en">
+            <div className="product-actions" lang={language}>
               {development && (
                 <a
                   className="button primary"
@@ -412,7 +413,7 @@ export default function ProjectPage({
                   }
                 >
                   {releasedTarget
-                    ? `Explore ${releasedTarget.name} (available now)`
+                    ? tr(`Explore ${releasedTarget.name} (available now)`)
                     : copy.allProjects}
                   <PixelIcon name="arrowRight" />
                 </a>
@@ -422,7 +423,7 @@ export default function ProjectPage({
                   className="button secondary"
                   href={projectHref(related.parent.id)}
                 >
-                  Part of{' '}
+                  {copy.partOf}{' '}
                   <span lang="" dir="auto">
                     {related.parent.name}
                   </span>
@@ -437,7 +438,7 @@ export default function ProjectPage({
                     jumpTo('product-install', event.detail > 0)
                   }
                 >
-                  Get started <PixelIcon name="arrowDown" />
+                  {copy.navStart} <PixelIcon name="arrowDown" />
                 </button>
               ) : (
                 primary && <ExternalLink link={primary} />
@@ -453,7 +454,7 @@ export default function ProjectPage({
                     jumpTo('product-features-heading', event.detail > 0)
                   }
                 >
-                  {'View features'} <PixelIcon name="arrowDown" />
+                  {tr('View features')} <PixelIcon name="arrowDown" />
                 </button>
               )}
             </div>
@@ -520,8 +521,8 @@ export default function ProjectPage({
               >
                 <h2 id="project-overview-title" tabIndex={-1}>
                   {project.install
-                    ? `Get started with ${project.name}`
-                    : (story?.title ?? project.name)}
+                    ? `${tr('Get started with')} ${project.name}`
+                    : tr(story?.title ?? project.name)}
                 </h2>
                 <Paragraphs value={project.description} />
                 {!project.description && project.summary && (
@@ -546,7 +547,9 @@ export default function ProjectPage({
                     id="product-install"
                     data-grid-motion="install"
                   >
-                    <h3 tabIndex={-1}>Install {project.name}</h3>
+                    <h3 tabIndex={-1}>
+                      {tr('Install')} {project.name}
+                    </h3>
                     <CopyCommand command={project.install} />
                     {quickstart && (
                       <button
@@ -564,13 +567,13 @@ export default function ProjectPage({
                 )}
                 {project.audience && (
                   <div className="project-audience">
-                    <h3>Who it's for</h3>
+                    <h3>{tr("Who it's for")}</h3>
                     <Paragraphs value={project.audience} />
                   </div>
                 )}
                 {inlineResources && (
                   <div className="project-links project-inline-links">
-                    <h3>Resources</h3>
+                    <h3>{tr('Resources')}</h3>
                     {resources}
                   </div>
                 )}
@@ -585,8 +588,8 @@ export default function ProjectPage({
             aria-label="Layer memory in practice"
           >
             <div className="project-content-cell project-memory-copy">
-              <h3>{story?.secondaryTitle}</h3>
-              <p>{story?.secondaryText}</p>
+              <h3>{story?.secondaryTitle && tr(story.secondaryTitle)}</h3>
+              <p>{story?.secondaryText && tr(story.secondaryText)}</p>
               {memory && (
                 <div className="project-memory-meter" data-grid-motion="meter">
                   <div className="project-memory-values">
@@ -615,7 +618,7 @@ export default function ProjectPage({
               className="project-content-cell project-links"
               aria-labelledby="project-links-title"
             >
-              <h2 id="project-links-title">Resources</h2>
+              <h2 id="project-links-title">{tr('Resources')}</h2>
               {resources}
             </section>
           )}
@@ -623,25 +626,25 @@ export default function ProjectPage({
             className="project-content-cell project-metadata"
             aria-labelledby="project-metadata-title"
           >
-            <h2 id="project-metadata-title">Project information</h2>
+            <h2 id="project-metadata-title">{tr('Project information')}</h2>
             <dl className="project-meta-list">
               <div>
-                <dt>Project ID</dt>
+                <dt>{tr('Project ID')}</dt>
                 <dd lang="" dir="auto">
                   {project.id}
                 </dd>
               </div>
               {project.category && (
                 <div>
-                  <dt>Category</dt>
+                  <dt>{tr('Category')}</dt>
                   <dd lang="" dir="auto">
-                    {project.category}
+                    {tr(project.category)}
                   </dd>
                 </div>
               )}
               {project.image && (
                 <div className="project-asset-fact">
-                  <dt>Project asset</dt>
+                  <dt>{tr('Project asset')}</dt>
                   <dd>
                     <DataImage value={project.image} name={project.name} />
                   </dd>
@@ -649,7 +652,7 @@ export default function ProjectPage({
               )}
               {project.license && (
                 <div>
-                  <dt>License</dt>
+                  <dt>{tr('License')}</dt>
                   <dd lang="" dir="auto">
                     {project.license}
                   </dd>
@@ -657,7 +660,7 @@ export default function ProjectPage({
               )}
               {project.updated && (
                 <div>
-                  <dt>Catalogue updated</dt>
+                  <dt>{tr('Catalogue updated')}</dt>
                   <dd lang="" dir="auto">
                     <time dateTime={project.updated}>{project.updated}</time>
                   </dd>
@@ -665,13 +668,13 @@ export default function ProjectPage({
               )}
               {project.featured !== undefined && (
                 <div>
-                  <dt>Featured</dt>
-                  <dd>{project.featured ? 'Yes' : 'No'}</dd>
+                  <dt>{tr('Featured')}</dt>
+                  <dd>{tr(project.featured ? 'Yes' : 'No')}</dd>
                 </div>
               )}
               {project.parent && (
                 <div>
-                  <dt>Parent project</dt>
+                  <dt>{tr('Parent project')}</dt>
                   <dd>
                     {related.parent ? (
                       <a

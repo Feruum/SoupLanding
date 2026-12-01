@@ -61,3 +61,45 @@ test('removed query languages fall back to English; supported query takes preced
   assert.equal(resolveLanguage(null, 'zh-TW'), 'en')
   assert.equal(resolveLanguage(null, null), 'en')
 })
+
+test('known expanded projects have concise localized cards but strict and replacement data stay exact', async () => {
+  const {
+    cataloguePresentation,
+    presentationText,
+    hasCompactPresentation,
+    loadPresentationDictionary,
+  } = await import('./presentation-copy.ts')
+  const dictionary = await loadPresentationDictionary()
+  const { parseExpandedSite } = await import('./showcase-model.ts')
+  const { parseSite } = await import('./model.ts')
+  const source = read('../public/site.json')
+  const extras = read('../data/showcase-projects.json')
+  const expanded = parseExpandedSite({
+    ...source,
+    showcase: { version: 1, projects: extras },
+  })
+  for (const project of expanded.projects) {
+    assert.ok(hasCompactPresentation(project))
+    assert.ok(cataloguePresentation(project, 'en', true).length <= 112)
+    for (const lang of ['zh-CN', 'ar', 'kk']) {
+      assert.notEqual(
+        cataloguePresentation(project, lang, true, dictionary),
+        cataloguePresentation(project, 'en', true),
+      )
+    }
+    const strict = parseSite(source).projects.find((p) => p.id === project.id)
+    assert.equal(cataloguePresentation(strict, 'en', true), strict.summary)
+    const replacement = {
+      ...project,
+      summary: 'Unrelated supplied replacement',
+    }
+    assert.equal(
+      cataloguePresentation(replacement, 'ar', true, dictionary),
+      'Unrelated supplied replacement',
+    )
+  }
+  assert.notEqual(
+    presentationText('Train your first model', 'kk', dictionary),
+    'Train your first model',
+  )
+})

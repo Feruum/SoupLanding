@@ -104,126 +104,92 @@
   color: #f5c2a7;
   font-size: 11px;
 }
-/* A shared stack, with one materialised chapter and trace-only future layers. */
-.cli-model-axis {
-  fill: none;
-  stroke: #705043;
-  stroke-width: 0.8;
-  stroke-dasharray: 2 6;
-  opacity: 0.55;
+/* One modular core, built from a base, two panels, a die and a docked adapter. */
+.cli-core-part {
+  --core-face: #342a24;
+  --core-left: #392a23;
+  --core-right: #241c18;
+  --core-edge: #946c53;
+  --core-rim: #a38270;
+  color: #a98c78;
 }
-.cli-model-layer {
-  --model-face: #26211e;
-  --model-left: #352923;
-  --model-right: #211a16;
-  --model-edge: #896754;
-  --model-rim: #9a7460;
-  color: #a58772;
-}
-.cli-model-layer > path {
-  stroke: var(--model-edge);
+.cli-core-part > path,
+.cli-core-part > g > path {
+  stroke: var(--core-edge);
   stroke-width: 1;
   stroke-linejoin: round;
 }
-.cli-model-face {
-  fill: var(--model-face);
+.cli-core-face {
+  fill: var(--core-face);
 }
-.cli-model-side-left,
-.cli-model-front {
-  fill: var(--model-left);
+.cli-core-left {
+  fill: var(--core-left);
 }
-.cli-model-side-right {
-  fill: var(--model-right);
+.cli-core-right {
+  fill: var(--core-right);
 }
-.cli-model-layer .cli-model-rim {
+.cli-core-part .cli-core-rim {
   fill: none;
-  stroke: var(--model-rim);
+  stroke: var(--core-rim);
   stroke-width: 1.6;
 }
-.cli-model-layer .cli-model-side-detail {
+.cli-core-detail {
   fill: none;
   stroke: currentColor;
-  opacity: 0.38;
-  stroke-width: 0.8;
+  stroke-width: 1.25;
 }
-.cli-model-layer[data-phase='complete'] {
-  opacity: 0.8;
+.cli-core-inset {
+  fill: #1c1613;
+  fill-opacity: 0.8;
 }
-.cli-model-layer[data-phase='pending'] {
-  --model-face: none;
-  --model-left: none;
-  --model-right: none;
-  --model-edge: #7e695b;
-  --model-rim: #7e695b;
-  opacity: 0.73;
-}
-.cli-model-layer[data-phase='pending'] > path {
-  stroke-dasharray: 3 4;
-  stroke-width: 1;
-}
-.cli-model-layer[data-phase='active'] {
-  --model-face: url(#cli-model-active-face);
-  --model-left: url(#cli-model-active-left);
-  --model-right: url(#cli-model-active-right);
-  --model-edge: #cf8b64;
-  --model-rim: #f7b08a;
-  color: #ffc09c;
-}
-.cli-model-layer[data-phase='active'] .cli-model-side-detail {
-  opacity: 0.65;
-}
-.cli-model-etch-frame {
-  opacity: 0.5;
-}
-.cli-model-inset {
+.cli-core-bay {
   fill: #1d1714;
-  fill-opacity: 0.65;
 }
-.cli-model-solid {
+.cli-core-die {
+  fill: #432c20;
+}
+.cli-core-solid {
   fill: currentColor;
   stroke: none;
 }
-.cli-model-label {
-  color: #a68d7d;
-  font-family: var(--font-mono);
+.cli-core-part[data-phase='complete'] {
+  --core-edge: #775744;
+  --core-rim: #a18067;
+  color: #987963;
 }
-.cli-model-label > path {
-  fill: none;
-  stroke: currentColor;
-  stroke-dasharray: 2 4;
-  stroke-width: 1;
+.cli-core-part[data-phase='pending'] {
+  --core-face: none;
+  --core-left: none;
+  --core-right: none;
+  --core-edge: #9f7963;
+  --core-rim: #9f7963;
+  opacity: 0.45;
 }
-.cli-model-label > rect {
-  fill: #161311;
-  stroke: currentColor;
-  stroke-width: 1;
+.cli-core-part[data-phase='pending'] > path,
+.cli-core-part[data-phase='pending'] > g > path {
+  stroke-dasharray: 3 5;
 }
-.cli-model-label text {
-  fill: currentColor;
+.cli-core-part[data-phase='pending'] .cli-core-detail {
+  visibility: hidden;
 }
-.cli-model-label-index {
-  font-size: 13px;
-  opacity: 0.8;
+.cli-core-part[data-phase='active'] {
+  --core-face: url(#cli-core-top);
+  --core-left: url(#cli-core-left);
+  --core-right: url(#cli-core-right);
+  --core-edge: #e19a70;
+  --core-rim: #ffc19c;
+  color: #ffc39e;
 }
-.cli-model-label-name {
-  font-size: 18px;
-  letter-spacing: -0.025em;
+.cli-core-part[data-phase='active'] .cli-core-die {
+  fill: #6d3f29;
 }
-.cli-model-label[data-phase='pending'] {
-  color: #947c6f;
-}
-.cli-model-label[data-phase='active'] {
-  color: #ffbd99;
-}
-.cli-model-label[data-phase='active'] > path {
-  stroke-dasharray: none;
-  stroke-width: 1.5;
-}
-.cli-model-label[data-phase='active'] > rect {
-  fill: currentColor;
-}
-.cli-model-label[data-phase='active'] .cli-model-label-name {
-  font-weight: 650;
+.cli-scene[data-chapter='adapter'] .cli-core-part[data-phase='complete'] {
+  --core-face: #402b20;
+  --core-left: #503323;
+  --core-right: #2d211a;
+  --core-edge: #ac795b;
+  --core-rim: #c28e70;
+  color: #c3a18a;
 }
 .cli-step-nav {
   display: grid;

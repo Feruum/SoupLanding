@@ -234,6 +234,7 @@ function PlatformWorkbench({
   name: string
 }) {
   const ref = useInViewMotion()
+  const { tr } = useLocale()
   return (
     <div
       className="platform-network"
@@ -287,10 +288,12 @@ function PlatformWorkbench({
         >
           <div className="platform-node-head">
             <PixelIcon name={node.icon as PixelIconName} size={15} />
-            <strong>{node.title}</strong>
+            <strong>{tr(node.title)}</strong>
           </div>
           <PlatformNodeArt node={node} />
-          <span className="platform-node-file">{node.file}</span>
+          <span className="platform-node-file">
+            {node.file && tr(node.file)}
+          </span>
         </div>
       ))}
     </div>
@@ -341,7 +344,7 @@ function PlatformTerminal({
   const [copied, setCopied] = useState<'idle' | 'success' | 'error'>('idle')
   const selected =
     examples.find((example) => example.id === view) ?? examples[0]
-  const { copy } = useLocale()
+  const { copy, tr } = useLocale()
   async function copyExample() {
     if (!selected) return
     try {
@@ -359,9 +362,9 @@ function PlatformTerminal({
           <PixelIcon name="terminal" size={22} />
         </div>
         <div>
-          <h3>{config.platformTerminalTitle ?? 'Example workflow'}</h3>
+          <h3>{tr(config.platformTerminalTitle ?? 'Example workflow')}</h3>
           {config.platformTerminalDescription && (
-            <p>{config.platformTerminalDescription}</p>
+            <p>{tr(config.platformTerminalDescription)}</p>
           )}
         </div>
       </div>
@@ -382,7 +385,7 @@ function PlatformTerminal({
                 setCopied('idle')
               }}
             >
-              {example.label}
+              {tr(example.label)}
             </button>
           ))}
         </div>
@@ -437,7 +440,11 @@ function PlatformTerminal({
         </div>
       </div>
       <a href={guide} className="button secondary">
-        {guide.startsWith('#/docs/') ? 'Read archived guide' : 'Read the guide'}{' '}
+        {tr(
+          guide.startsWith('#/docs/')
+            ? 'Read archived guide'
+            : 'Read the guide',
+        )}{' '}
         <PixelIcon
           name={guide.startsWith('#') ? 'arrowRight' : 'arrowUpRight'}
         />
@@ -450,6 +457,7 @@ function PlatformTerminal({
 // Copyright notice: public/licenses/VitePlus-MIT.txt.
 export function HomePlatform({ site }: { site: Site }) {
   const [view, setView] = useState<PlatformView>('config')
+  const { tr, language } = useLocale()
   const config = site.showcase?.home
   const cli = site.projects.find(
     (project) => project.id === config?.platformProjectId,
@@ -460,25 +468,32 @@ export function HomePlatform({ site }: { site: Site }) {
   return (
     <section
       className="home-story-frame wrap platform-section"
-      lang="en"
+      lang={language}
       aria-labelledby="home-platform-title"
     >
       <header className="story-heading">
         <div>
-          <p className="eyebrow">Local training</p>
+          <p className="eyebrow">{tr('Local training')}</p>
           <h2 id="home-platform-title">
-            {config.platformTitle ?? cli.name}
+            {tr(config.platformTitle ?? cli.name)}
             <span className="heading-dot">.</span>
           </h2>
         </div>
-        <p>{config.platformDescription ?? cli.tagline ?? cli.summary}</p>
+        <p>
+          {tr(
+            config.platformDescription ??
+              cli.tagline ??
+              cli.summary ??
+              cli.name,
+          )}
+        </p>
       </header>
       <div className="platform-grid">
         <article className="platform-connect">
           <div className="platform-copy">
-            <h3>{config.platformConnectTitle ?? 'Workflow'}</h3>
+            <h3>{tr(config.platformConnectTitle ?? 'Workflow')}</h3>
             {config.platformConnectDescription && (
-              <p>{config.platformConnectDescription}</p>
+              <p>{tr(config.platformConnectDescription)}</p>
             )}
           </div>
           <PlatformWorkbench
@@ -489,9 +504,9 @@ export function HomePlatform({ site }: { site: Site }) {
         </article>
         <article className="platform-local">
           <div className="platform-copy">
-            <h3>{config.platformLocalTitle ?? 'Resources'}</h3>
+            <h3>{tr(config.platformLocalTitle ?? 'Resources')}</h3>
             {config.platformLocalDescription && (
-              <p>{config.platformLocalDescription}</p>
+              <p>{tr(config.platformLocalDescription)}</p>
             )}
           </div>
           <div className="platform-techs">
@@ -526,7 +541,7 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
     undefined,
   )
   useEffect(() => () => clearTimeout(settleTimer.current), [])
-  const { copy, language } = useLocale()
+  const { copy, language, tr } = useLocale()
   const trackId = useId()
   if (!resources.length) return null
   function select(index: number) {
@@ -574,16 +589,15 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
   return (
     <section
       className="home-story-frame wrap resources-section"
-      lang="en"
+      lang={language}
       aria-labelledby="home-resource-title"
     >
       <div className="resource-sidebar">
         <div className="resource-copy">
-          <p className="eyebrow">Explore</p>
+          <p className="eyebrow">{tr('Explore')}</p>
           <h2 id="home-resource-title">
-            Guides &amp;
-            <br />
-            resources<span className="heading-dot">.</span>
+            {tr('Guides & resources')}
+            <span className="heading-dot">.</span>
           </h2>
           <a href="#/docs" className="button secondary">
             <span lang={language} dir="auto">
@@ -594,12 +608,14 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
         </div>
         <div className="resource-index-label">
           <PixelIcon name="file" size={18} />
-          <span>{String(resources.length).padStart(2, '0')} / Resources</span>
+          <span>
+            {String(resources.length).padStart(2, '0')} / {tr('Resources')}
+          </span>
         </div>
       </div>
       <div
         className="resource-carousel"
-        aria-label="Project documentation and resources"
+        aria-label={tr('Project documentation and resources')}
         aria-roledescription="carousel"
       >
         <div
@@ -644,11 +660,11 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
                 </div>
                 <div className="resource-card-copy">
                   <div className="meta-label">
-                    {resource.category}
-                    {resource.archived ? ' / Archived guide' : ''}
+                    {tr(resource.category)}
+                    {resource.archived ? ' / ' + tr('Archived guide') : ''}
                   </div>
                   <h3 lang="" dir="auto">
-                    {resource.title}
+                    {tr(resource.title)}
                   </h3>
                   <p lang="" dir="auto">
                     {resource.project.name}
@@ -666,12 +682,12 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
           Resource {settled + 1} of {resources.length}
         </p>
         <div className="resource-controls" hidden={resources.length < 2}>
-          <div className="resource-dots" aria-label="Select slide">
+          <div className="resource-dots" aria-label={tr('Select slide')}>
             {resources.map((resource, i) => (
               <button
                 key={resource.href}
                 type="button"
-                aria-label={`Show ${resource.title}`}
+                aria-label={`Show ${tr(resource.title)}`}
                 aria-current={active === i ? 'true' : undefined}
                 aria-controls={trackId}
                 onClick={() => select(i)}
@@ -684,7 +700,7 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
             <button
               type="button"
               disabled={active === 0}
-              aria-label="Previous resource"
+              aria-label={tr('Previous resource')}
               onClick={() => select(active - 1)}
             >
               <span className="resource-prev">
@@ -694,7 +710,7 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
             <button
               type="button"
               disabled={active >= resources.length - 1}
-              aria-label="Next resource"
+              aria-label={tr('Next resource')}
               onClick={() => select(active + 1)}
             >
               <PixelIcon name="arrowRight" size={18} />

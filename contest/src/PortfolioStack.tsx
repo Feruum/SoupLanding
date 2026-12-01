@@ -31,7 +31,7 @@ export function PortfolioStack({
   const active = layers.find((p) => p.id === selection) ?? layers[0]
   const id = useId()
   const controls = useRef(new Map<string, HTMLButtonElement>())
-  const { copy } = useLocale()
+  const { copy, tr } = useLocale()
   if (!active) return null
   // DOM order follows the visual order, from the uppermost plate to the base.
   const visualOrder = [...layers].reverse()
@@ -118,7 +118,7 @@ export function PortfolioStack({
                 )
               })}
             </svg>
-            <p className="portfolio-caption" dir="auto">
+            <p className="portfolio-caption sr-only" dir="auto">
               {copy.portfolioCaption}
             </p>
           </div>
@@ -174,12 +174,9 @@ export function PortfolioStack({
             const firstSentence = project.description?.split(
               /(?<=[.!?])\s+|\n\s*\n/,
             )[0]
-            const context =
-              firstSentence && firstSentence.length <= 110
-                ? firstSentence
-                : !tagline
-                  ? project.summary
-                  : undefined
+            const context = !tagline
+              ? (firstSentence ?? project.summary)
+              : undefined
             return (
               <article
                 key={project.id}
@@ -202,12 +199,12 @@ export function PortfolioStack({
                     </h3>
                     {tagline && (
                       <p className="portfolio-tagline" lang="" dir="auto">
-                        {tagline}
+                        {tr(tagline)}
                       </p>
                     )}
                     {context && (
                       <p className="portfolio-context" lang="" dir="auto">
-                        {context}
+                        {tr(context)}
                       </p>
                     )}
                     {parent && (
@@ -220,7 +217,7 @@ export function PortfolioStack({
                     )}
                     {project.status_note && (
                       <p className="status-note" lang="" dir="auto">
-                        {project.status_note}
+                        {tr(project.status_note)}
                       </p>
                     )}
                     {project.showcase?.preview && (

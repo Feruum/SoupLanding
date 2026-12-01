@@ -1,3 +1,4 @@
+import { cataloguePresentation } from './presentation-copy'
 import {
   createElement,
   useContext,
@@ -118,12 +119,13 @@ function useDocSearch(query: string) {
   }
 }
 function ResourceLink({ url, label }: { url: string; label: string }) {
+  const { tr, language } = useLocale()
   const local = useLocalResourceHref(url)
   const href = local ?? safeHref(url)
   if (!href)
     return (
       <span className="docs-disabled" lang="" dir="auto">
-        {label}
+        {tr(label)}
       </span>
     )
   return (
@@ -134,10 +136,10 @@ function ResourceLink({ url, label }: { url: string; label: string }) {
       rel="noopener noreferrer"
     >
       <span lang="" dir="auto">
-        {label}
+        {tr(label)}
         {isArchiveHref(local) && (
-          <small className="archive-link-label" lang="en">
-            Archived guide
+          <small className="archive-link-label" lang={language}>
+            {tr('Archived guide')}
           </small>
         )}
       </span>
@@ -147,7 +149,7 @@ function ResourceLink({ url, label }: { url: string; label: string }) {
 }
 
 function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
-  const { copy, language } = useLocale()
+  const { copy, language, tr, dictionary } = useLocale()
   const [query, setQuery] = useState('')
   const searchInput = useRef<HTMLInputElement>(null)
   const searching = Boolean(query.trim())
@@ -203,8 +205,8 @@ function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
               <button
                 type="button"
                 className="docs-search-clear"
-                aria-label="Clear search"
-                lang="en"
+                aria-label={tr('Clear search')}
+                lang={language}
                 onClick={() => {
                   setQuery('')
                   searchInput.current?.focus()
@@ -216,10 +218,10 @@ function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
           </div>
         )}
         {!!scope.size && !searching && (
-          <div className="docs-intro-actions" lang="en">
+          <div className="docs-intro-actions" lang={language}>
             {scope.has('getting-started') && (
               <a className="button primary" href={docsHref('getting-started')}>
-                Archived quickstart · v{archive?.version}{' '}
+                {tr('Archived quickstart')} · v{archive?.version}{' '}
                 <PixelIcon name="arrowRight" />
               </a>
             )}
@@ -228,7 +230,7 @@ function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
                 className="button secondary"
                 href={docsHref(soupZeroGuideSlug)}
               >
-                Soup Zero guide <PixelIcon name="arrowRight" />
+                {tr('Soup Zero guide')} <PixelIcon name="arrowRight" />
               </a>
             )}
             <button
@@ -246,13 +248,16 @@ function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
                 library?.querySelector('h2')?.focus({ preventScroll: true })
               }}
             >
-              Browse {scope.size} guides <PixelIcon name="arrowDown" />
+              {language === 'en'
+                ? `Browse ${scope.size} guides`
+                : `${tr('Browse guides')} (${scope.size})`}{' '}
+              <PixelIcon name="arrowDown" />
             </button>
           </div>
         )}
       </section>
       {!searching && (
-        <section className="docs-projects" aria-label="Project resources">
+        <section className="docs-projects" aria-label={tr('Project resources')}>
           {site.projects.map((project) => {
             const links = project.links.filter((link) =>
               ['docs', 'paper', 'github', 'site', 'download', 'video'].includes(
@@ -270,12 +275,12 @@ function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
                     {project.name}
                   </a>
                   <span lang="" dir="auto">
-                    {statusLabel(project.status)}
+                    {tr(statusLabel(project.status))}
                   </span>
                 </div>
                 {project.summary && (
                   <p lang="" dir="auto">
-                    {project.summary}
+                    {cataloguePresentation(project, language, true, dictionary)}
                   </p>
                 )}
                 <div className="docs-resource-links">
@@ -288,7 +293,7 @@ function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
                       />
                     ))
                   ) : (
-                    <p lang="en">No documentation available.</p>
+                    <p lang={language}>{tr('No documentation available.')}</p>
                   )}
                 </div>
               </article>
@@ -297,23 +302,23 @@ function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
         </section>
       )}
       {!!scope.size && (
-        <section className="docs-library" id="docs-library" lang="en">
+        <section className="docs-library" id="docs-library" lang={language}>
           <div className="docs-library-head">
             <h2 tabIndex={-1}>
-              {searching ? 'Search results' : 'Documentation library'}
+              {tr(searching ? 'Search results' : 'Documentation library')}
               <span className="heading-dot">.</span>
             </h2>
           </div>
           {firstSteps.length > 0 && !query.trim() && (
             <div className="docs-learning-path">
-              <p className="eyebrow">Start here</p>
+              <p className="eyebrow">{tr('Start here')}</p>
               {firstSteps.map(([slug, label]) => (
                 <a
                   className="button secondary"
                   href={docsHref(slug)}
                   key={slug}
                 >
-                  {label}
+                  {tr(label)}
                   <PixelIcon name="arrowRight" size={14} />
                 </a>
               ))}
@@ -322,7 +327,7 @@ function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
           <p className="docs-results-count" role="status">
             {docs.length} of {scope.size} guides
           </p>
-          <div className="docs-library-list">
+          <div className="docs-library-list" lang="en">
             {groups.map((group) => (
               <div className="docs-library-group" key={group.title}>
                 <h3 className="docs-library-group-title">{group.title}</h3>
@@ -340,7 +345,9 @@ function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
             ))}
             {!docs.length && (
               <p className="docs-no-results">
-                No matching guides. Try a project name or a shorter search.
+                {tr(
+                  'No matching guides. Try a project name or a shorter search.',
+                )}
               </p>
             )}
           </div>

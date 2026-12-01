@@ -8,7 +8,7 @@ import { useLocale } from './locale'
 
 /** Lead with numbers; complete source context is one explicit disclosure away. */
 export function HomeEvidence({ projects }: { projects: Project[] }) {
-  const { copy } = useLocale()
+  const { copy, tr } = useLocale()
   const records =
     projects.length <= 8 ? projects.filter((p) => p.highlights.length) : []
   if (!records.length) return null
@@ -20,7 +20,7 @@ export function HomeEvidence({ projects }: { projects: Project[] }) {
       <header className="portfolio-heading evidence-heading">
         <div>
           <p className="eyebrow" lang="en">
-            Evidence
+            {tr('Evidence')}
           </p>
           <h2 id="home-evidence-title" dir="auto">
             {copy.evidenceTitle}
@@ -54,7 +54,7 @@ export function HomeEvidence({ projects }: { projects: Project[] }) {
                 {project.highlights.map((highlight, index) => (
                   <div key={index}>
                     <dt lang="" dir="auto">
-                      {highlight.label}
+                      {highlight.label && tr(highlight.label)}
                     </dt>
                     <dd lang="" dir="auto">
                       {highlight.value}

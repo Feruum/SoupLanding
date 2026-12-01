@@ -1,3 +1,4 @@
+import { useLocale } from './locale'
 import { Fragment, useState } from 'react'
 import { useLocalDocHref } from './docs-context'
 import { isArchiveHref } from './docs-routing'
@@ -11,6 +12,7 @@ import {
 } from './product-hero'
 
 export function ProjectPreview({ project }: { project: Project }) {
+  const { tr, language } = useLocale()
   const kind = heroScene(project).kind
   const preview = project.showcase?.preview
   if (
@@ -42,7 +44,7 @@ export function ProjectPreview({ project }: { project: Project }) {
                     {h.value}
                   </strong>
                   <span lang="" dir="auto">
-                    {h.label}
+                    {h.label && tr(h.label)}
                   </span>
                 </div>
               ))}
@@ -65,7 +67,7 @@ export function ProjectPreview({ project }: { project: Project }) {
     )
   }
   return (
-    <div className="project-preview" data-kind={kind} lang="en">
+    <div className="project-preview" data-kind={kind} lang={language}>
       <div className="preview-window">
         <div className="preview-window-title">
           <PixelIcon
@@ -80,7 +82,7 @@ export function ProjectPreview({ project }: { project: Project }) {
             }
             size={16}
           />
-          <span>{preview.title}</span>
+          <span>{tr(preview.title)}</span>
         </div>
         {preview.code && (
           <pre className="preview-terminal" dir="ltr">
@@ -100,8 +102,8 @@ export function ProjectPreview({ project }: { project: Project }) {
           <dl className="preview-file-lines">
             {preview.rows.map((row, index) => (
               <div key={index}>
-                <dt>{row.label}</dt>
-                <dd>{row.value}</dd>
+                <dt>{tr(row.label)}</dt>
+                <dd>{tr(row.value)}</dd>
               </div>
             ))}
           </dl>
@@ -113,8 +115,8 @@ export function ProjectPreview({ project }: { project: Project }) {
                   name={kind === 'shield' ? 'shield' : 'check'}
                   size={17}
                 />
-                <strong>{row.label}</strong>
-                <span>{row.value}</span>
+                <strong>{tr(row.label)}</strong>
+                <span>{tr(row.value)}</span>
               </div>
             ))}
           </div>
@@ -127,19 +129,19 @@ export function ProjectPreview({ project }: { project: Project }) {
                   {h.value}
                 </strong>
                 <span lang="" dir="auto">
-                  {h.label}
+                  {h.label && tr(h.label)}
                 </span>
               </div>
             ))}
           </div>
         )}
-        {preview.note && <p className="preview-note">{preview.note}</p>}
+        {preview.note && <p className="preview-note">{tr(preview.note)}</p>}
         {preview.flow?.length ? (
           <div className="preview-flow">
             {preview.flow.map((label, index) => (
               <Fragment key={index}>
                 {index > 0 && <PixelIcon name="arrowRight" />}
-                <span>{label}</span>
+                <span>{tr(label)}</span>
               </Fragment>
             ))}
           </div>

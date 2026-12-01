@@ -33,6 +33,7 @@ import {
 import { CopyCommand } from './CopyCommand'
 import { LazySectionBoundary } from './LazySectionBoundary'
 import { FooterLanguages, HeaderLanguage, useLocale } from './locale'
+import { hasCompactPresentation } from './presentation-copy'
 import { EcosystemDashboard, ProjectMetricRows } from './PopularityPanel'
 import { fieldGlyph } from './wordmark'
 import { OYU_GLYPH } from '../../src/soup/glyphs'
@@ -181,7 +182,7 @@ function Header({
   projects: Project[]
 }) {
   const { resolved, toggle } = useTheme()
-  const { copy } = useLocale()
+  const { copy, tr, language } = useLocale()
   const [open, setOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false)
@@ -338,7 +339,10 @@ function Header({
               </span>
             )}
           </a>
-          <nav className="desktop-navigation" aria-label="Main navigation">
+          <nav
+            className="desktop-navigation"
+            aria-label={tr('Main navigation')}
+          >
             <button
               className="products-trigger"
               ref={trigger}
@@ -458,8 +462,8 @@ function Header({
               type="button"
               ref={mobileTrigger}
               className="mobile-menu-toggle"
-              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-              lang="en"
+              aria-label={tr(mobileOpen ? 'Close menu' : 'Open menu')}
+              lang={language}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-panel"
               onClick={() => {
@@ -478,7 +482,10 @@ function Header({
           id="mobile-navigation-panel"
           hidden={!mobileOpen}
         >
-          <nav className="mobile-navigation" aria-label="Mobile navigation">
+          <nav
+            className="mobile-navigation"
+            aria-label={tr('Mobile navigation')}
+          >
             <button
               type="button"
               className="mobile-nav-row mobile-projects-toggle"
@@ -542,7 +549,7 @@ function Header({
                         lang=""
                         dir="auto"
                       >
-                        {project.category}
+                        {tr(project.category)}
                       </small>
                     )}
                     <Status project={project} compact />
@@ -631,11 +638,11 @@ function Header({
                     <strong lang="" dir="auto">
                       {project.name}
                     </strong>
-                    <CatalogueSummary project={project} />
+                    <CatalogueSummary project={project} short />
                     <Status project={project} />
                     {project.status_note && (
                       <small className="status-note" lang="" dir="auto">
-                        {project.status_note}
+                        {tr(project.status_note)}
                       </small>
                     )}
                   </a>
@@ -923,18 +930,18 @@ function EcosystemPreview({
 
 function CompanyTeaser({ site }: { site: Site }) {
   const { company } = site
-  const { copy } = useLocale()
+  const { copy, tr } = useLocale()
   return (
     <section className="company-teaser" id="company-preview">
       <div className="company-teaser-copy">
-        <p className="eyebrow">Company</p>
+        <p className="eyebrow">{copy.company}</p>
         <h2 lang="" dir="auto">
           {copy.about} {company.name}
           <span className="heading-dot">.</span>
         </h2>
         {company.tagline && (
           <p lang="" dir="auto">
-            {company.tagline}
+            {tr(company.tagline)}
           </p>
         )}
         <a href="#/about" className="button secondary">
@@ -955,7 +962,7 @@ function CompanyTeaser({ site }: { site: Site }) {
 
 function AboutPage({ site, extras }: { site: Site; extras?: AboutExtras }) {
   const { company, projects } = site
-  const { copy } = useLocale()
+  const { copy, tr } = useLocale()
   const root = useRef<HTMLDivElement>(null)
   const team = site.showcase?.team
   const about = site.showcase?.about
@@ -978,28 +985,28 @@ function AboutPage({ site, extras }: { site: Site; extras?: AboutExtras }) {
         <div className="company-cover-copy">
           <div className="company-cover-heading">
             <p className="eyebrow">
-              Company / {copy.about} {company.name}
+              {copy.company} / {copy.about} {company.name}
             </p>
             <h1 lang="" dir="auto">
-              {about?.title ?? `${copy.about} ${company.name}`}
+              {about?.title ? tr(about.title) : `${copy.about} ${company.name}`}
               <span className="heading-dot">.</span>
             </h1>
           </div>
           <div className="company-cover-main">
             {company.tagline && (
               <p className="company-cover-tagline" lang="" dir="auto">
-                {company.tagline}
+                {tr(company.tagline)}
               </p>
             )}
             <div className="company-cover-actions">
               {team ? (
                 <button
                   className="button primary about-team-cta"
-                  lang="en"
+                  dir="auto"
                   aria-controls="about-team"
                   onClick={(event) => jumpTo('about-team', event.detail > 0)}
                 >
-                  Meet the team <PixelIcon name="arrowRight" />
+                  {tr('Meet the team')} <PixelIcon name="arrowRight" />
                 </button>
               ) : (
                 <>
@@ -1031,11 +1038,11 @@ function AboutPage({ site, extras }: { site: Site; extras?: AboutExtras }) {
           }
         >
           <div>
-            <p className="eyebrow" lang="en">
-              {soupCompany ? 'Our mission' : 'Our company'}
+            <p className="eyebrow" dir="auto">
+              {tr(soupCompany ? 'Our mission' : 'Our company')}
             </p>
-            <h2 lang="en">
-              {about?.mission ?? 'What we do'}
+            <h2 dir="auto">
+              {tr(about?.mission ?? 'What we do')}
               <span className="heading-dot">.</span>
             </h2>
           </div>
@@ -1071,7 +1078,8 @@ function AboutPage({ site, extras }: { site: Site; extras?: AboutExtras }) {
           <div className="company-contact-copy">
             <p className="eyebrow">Get in touch</p>
             <h2>
-              Contact us<span className="heading-dot">.</span>
+              {tr('Contact us')}
+              <span className="heading-dot">.</span>
             </h2>
             {company.email && <CompanyEmail email={company.email} />}
           </div>
@@ -1112,7 +1120,8 @@ const companyMotion: readonly ScrollGroup[] = [
 ]
 
 function ProjectCard({ project }: { project: Project }) {
-  const { copy } = useLocale()
+  const condensed = hasCompactPresentation(project)
+  const { copy, tr } = useLocale()
   return (
     <article
       className="project-card showcase-project catalogue-card-compact"
@@ -1120,6 +1129,7 @@ function ProjectCard({ project }: { project: Project }) {
       id={`showcase-${project.id}`}
       data-project-id={project.id}
       data-featured={project.featured === true}
+      data-condensed={condensed}
     >
       <div className="project-copy">
         <div className="card-header">
@@ -1128,37 +1138,37 @@ function ProjectCard({ project }: { project: Project }) {
           </span>
           <div className="card-badges">
             <Status project={project} />
-            {project.featured && (
+            {project.featured && !condensed && (
               <span className="featured" lang="en">
-                Featured
+                {tr('Featured')}
               </span>
             )}
           </div>
         </div>
         {project.category && (
           <p className="card-category" lang="" dir="auto">
-            {project.category}
+            {tr(project.category)}
           </p>
         )}
         <h3 tabIndex={-1} lang="" dir="auto">
           <a href={projectHref(project.id)}>{project.name}</a>
         </h3>
-        <CatalogueSummary project={project} className="card-summary" />
-        {project.audience && (
+        <CatalogueSummary project={project} className="card-summary" short />
+        {project.audience && !condensed && (
           <div className="audience">
             <div>
               <span className="meta-label" lang="en">
-                Who it's for
+                {tr("Who it's for")}
               </span>
               <p lang="" dir="auto">
-                {project.audience}
+                {tr(project.audience)}
               </p>
             </div>
           </div>
         )}
         {project.status_note && (
           <p className="status-note" lang="" dir="auto">
-            {project.status_note}
+            {tr(project.status_note)}
           </p>
         )}
         <a
@@ -1175,9 +1185,13 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 function ProjectCatalogue({ projects }: { projects: Project[] }) {
-  const { copy } = useLocale()
+  const { copy, tr } = useLocale()
   const [filters, setFilters] = useState<Filters>(emptyFilters)
   const visible = filterProjects(projects, filters)
+  const condensed =
+    projects.length > 0 &&
+    projects.length <= 4 &&
+    projects.every(hasCompactPresentation)
   const large = projects.length > 8
   const statuses = [...new Set(projects.map((p) => p.status))]
   const categories = [
@@ -1188,6 +1202,7 @@ function ProjectCatalogue({ projects }: { projects: Project[] }) {
       id="projects"
       className="wrap catalogue section"
       data-compact={large}
+      data-condensed={condensed}
       data-preview-mode="summary"
     >
       <div className="section-head">
@@ -1216,7 +1231,7 @@ function ProjectCatalogue({ projects }: { projects: Project[] }) {
           <label>
             {copy.allStatuses}
             <select
-              aria-label="Filter by status"
+              aria-label={tr('Filter by status')}
               value={filters.status}
               onChange={(event) =>
                 setFilters({ ...filters, status: event.target.value })
@@ -1225,24 +1240,24 @@ function ProjectCatalogue({ projects }: { projects: Project[] }) {
               <option value="">{copy.allStatuses}</option>
               {statuses.map((status) => (
                 <option key={status} value={status}>
-                  {statusLabel(status)}
+                  {tr(statusLabel(status))}
                 </option>
               ))}
             </select>
           </label>
           <label>
-            Category
+            {tr('Category')}
             <select
-              aria-label="Filter by category"
+              aria-label={tr('Filter by category')}
               value={filters.category}
               onChange={(event) =>
                 setFilters({ ...filters, category: event.target.value })
               }
             >
-              <option value="">All categories</option>
+              <option value="">{tr('All categories')}</option>
               {categories.map((category) => (
                 <option key={category} value={category}>
-                  {category}
+                  {tr(category)}
                 </option>
               ))}
             </select>
@@ -1252,7 +1267,7 @@ function ProjectCatalogue({ projects }: { projects: Project[] }) {
             type="button"
             onClick={() => setFilters(emptyFilters)}
           >
-            Reset
+            {tr('Reset')}
           </button>
           <span className="catalogue-count" aria-live="polite">
             {visible.length} / {projects.length}
@@ -1310,6 +1325,11 @@ function Home({
     <div ref={root} className="home-page">
       <Hero company={site.company} projects={site.projects} />
       <ProjectCatalogue projects={site.projects} />
+      <PortfolioStack
+        projects={site.projects}
+        companyName={site.company.name}
+        home={site.showcase?.home}
+      />
       <HomeEvidence projects={site.projects} />
       <EcosystemDashboard
         projects={site.projects}
@@ -1318,11 +1338,6 @@ function Home({
       <ProjectMetricRows
         projects={site.projects}
         snapshot={site.showcase?.popularity}
-      />
-      <PortfolioStack
-        projects={site.projects}
-        companyName={site.company.name}
-        home={site.showcase?.home}
       />
       {story && site.showcase?.home && (
         <LazySectionBoundary label="quickstart">

@@ -1,3 +1,4 @@
+import { useLocale } from './locale'
 import { PixelIcon } from '../../src/soup/PixelIcon'
 import { communityIcon } from './community-icons'
 import { safeHref } from './model'
@@ -13,6 +14,7 @@ function PersonCard({
   person: Person
   group: 'founder' | 'contributor'
 }) {
+  const { tr } = useLocale()
   const initials = person.name
     .split(' ')
     .map((part) => part[0])
@@ -40,10 +42,10 @@ function PersonCard({
           )}
           <div>
             <h3>{person.name}</h3>
-            <p className="team-role">{person.role}</p>
+            <p className="team-role">{tr(person.role)}</p>
           </div>
         </div>
-        <p className="team-person-note">{person.note}</p>
+        <p className="team-person-note">{tr(person.note)}</p>
       </div>
       <div className="team-person-links">
         <div className="team-socials">
@@ -75,22 +77,28 @@ export function SoupTeam({
   team: TeamShowcaseData
   companyName: string
 }) {
+  const { tr, language } = useLocale()
   return (
     <section
       className="company-team"
-      lang="en"
+      lang={language}
       id="about-team"
       aria-labelledby="team-title"
     >
       <header className="team-heading">
-        <p className="eyebrow">{companyName} team</p>
+        <p className="eyebrow">
+          {language === 'en'
+            ? `${companyName} team`
+            : `${companyName} · ${tr('Team')}`}
+        </p>
         <h2 id="team-title" tabIndex={-1}>
-          Meet the team<span className="heading-dot">.</span>
+          {tr('Meet the team')}
+          <span className="heading-dot">.</span>
         </h2>
-        {team.description && <p>{team.description}</p>}
+        {team.description && <p>{tr(team.description)}</p>}
       </header>
       <div className="team-group-label">
-        <h3>Founders</h3>
+        <h3>{tr('Founders')}</h3>
       </div>
       <div className="team-grid team-founders">
         {team.founders.map((person) => (
@@ -98,7 +106,7 @@ export function SoupTeam({
         ))}
       </div>
       <div className="team-group-label">
-        <h3>Contributors</h3>
+        <h3>{tr('Contributors')}</h3>
       </div>
       <div className="team-grid team-contributors">
         {team.contributors.map((person) => (
@@ -145,24 +153,29 @@ export function SoupJoin({
   company: Company
   join: NonNullable<TeamShowcaseData['join']>
 }) {
+  const { tr, language } = useLocale()
   const emailHref = company.email
     ? safeHref(`mailto:${company.email}`)
     : undefined
   return (
-    <section className="company-join" lang="en" aria-labelledby="join-title">
+    <section
+      className="company-join"
+      lang={language}
+      aria-labelledby="join-title"
+    >
       <div className="join-intro">
         <div>
-          <p className="eyebrow">Open source</p>
+          <p className="eyebrow">{tr('Open source')}</p>
           <h2 id="join-title">
-            {join.title}
+            {tr(join.title)}
             <span className="heading-dot">.</span>
           </h2>
-          <p>{join.description}</p>
+          <p>{tr(join.description)}</p>
         </div>
         <div className="join-actions">
           {emailHref && (
             <a className="button primary" href={emailHref}>
-              Email us <PixelIcon name="arrowUpRight" />
+              {tr('Email us')} <PixelIcon name="arrowUpRight" />
             </a>
           )}
           {join.contributeUrl && safeHref(join.contributeUrl) && (
@@ -172,7 +185,7 @@ export function SoupJoin({
               target="_blank"
               rel="noopener noreferrer"
             >
-              Contribute on GitHub <PixelIcon name="github" />
+              {tr('Contribute on GitHub')} <PixelIcon name="github" />
             </a>
           )}
         </div>
@@ -182,13 +195,13 @@ export function SoupJoin({
       </div>
       {!!join.cardTitles?.length && (
         <div className="join-fit">
-          <h3>Ways to contribute</h3>
+          <h3>{tr('Ways to contribute')}</h3>
           <ul>
             {join.cardTitles.map((title, i) => (
               <li key={title}>
-                {title}
+                {tr(title)}
                 {join.cardDescriptions?.[i] && (
-                  <p>{join.cardDescriptions[i]}</p>
+                  <p>{tr(join.cardDescriptions[i])}</p>
                 )}
               </li>
             ))}

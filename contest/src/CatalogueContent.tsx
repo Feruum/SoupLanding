@@ -3,7 +3,9 @@ import type { PixelIconName } from '../../src/soup/PixelIcon'
 import { communityIcon } from './community-icons'
 import { useLocalResourceHref } from './docs-context'
 import { isArchiveHref } from './docs-routing'
-import { catalogueSummary, safeHref, statusLabel } from './model'
+import { safeHref, statusLabel } from './model'
+import { cataloguePresentation } from './presentation-copy'
+import { useLocale } from './locale'
 import type { DataLink, Project } from './model'
 
 export function Paragraphs({
@@ -13,14 +15,16 @@ export function Paragraphs({
   value?: string
   className?: string
 }) {
+  const { tr, language } = useLocale()
   if (!value) return null
+  const localized = tr(value)
   return (
     <div className={className ?? 'prose'}>
-      {value
+      {localized
         .split(/\n\s*\n/)
         .filter((p) => p.trim())
         .map((paragraph, i) => (
-          <p lang="" dir="auto" key={i}>
+          <p lang={localized === value ? '' : language} dir="auto" key={i}>
             {paragraph}
           </p>
         ))}
@@ -31,11 +35,14 @@ export function Paragraphs({
 export function CatalogueSummary({
   project,
   className,
+  short = false,
 }: {
   project: Project
   className?: string
+  short?: boolean
 }) {
-  const summary = catalogueSummary(project)
+  const { language, dictionary } = useLocale()
+  const summary = cataloguePresentation(project, language, short, dictionary)
   return summary ? (
     <p className={className} lang="" dir="auto">
       {summary}
@@ -50,6 +57,7 @@ export function Status({
   project: Project
   compact?: boolean
 }) {
+  const { tr, language } = useLocale()
   const known = ['released', 'beta', 'in_development', 'archived'].includes(
     project.status,
   )
@@ -59,8 +67,8 @@ export function Status({
       data-status={known ? project.status : 'other'}
     >
       <span className="status-pixel" aria-hidden="true" />
-      <span lang={known ? 'en' : ''} dir="auto">
-        {statusLabel(project.status)}
+      <span lang={known ? language : ''} dir="auto">
+        {tr(statusLabel(project.status))}
       </span>
     </span>
   )
@@ -77,7 +85,8 @@ export function ExternalLink({
 }) {
   const localDoc = useLocalResourceHref(link.url)
   const href = localDoc ?? safeHref(link.url)
-  const label = link.label || link.kind || link.url
+  const { tr, language } = useLocale()
+  const label = tr(link.label || link.kind || link.url)
   if (!href)
     return (
       <span className="disabled-link" title="This address cannot be opened">
@@ -110,8 +119,8 @@ export function ExternalLink({
             {label}
           </span>
           {isArchiveHref(localDoc) && (
-            <small className="archive-link-label" lang="en">
-              Archived guide
+            <small className="archive-link-label" lang={language}>
+              {tr('Archived guide')}
             </small>
           )}
           {showKind && link.kind && link.kind !== label && (
