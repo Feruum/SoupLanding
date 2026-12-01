@@ -2330,6 +2330,7 @@ try {
     for (const theme of ['light', 'dark']) {
       for (const [width, height] of [
         [1920, 980],
+        [1720, 715],
         [1285, 906],
         [360, 800],
       ]) {
@@ -2370,6 +2371,24 @@ try {
             `!document.querySelector('.classic-hero-lead') && !!document.querySelector('.hero-headline') && !!document.querySelector('.hero-actions .primary') && !!document.querySelector('.hero-install')`,
           ),
           'Soup hero omits the long lead while keeping the headline, command and actions',
+        )
+        const firstScreen = await evaluate(`(() => {
+          const bounds = (selector) => document.querySelector(selector).getBoundingClientRect();
+          return {
+            header: bounds('.site-header').bottom,
+            heroTop: bounds('.original-hero').top,
+            heroBottom: bounds('.original-hero').bottom,
+            actionsBottom: bounds('.hero-actions').bottom,
+            metricsTop: bounds('#ecosystem').top,
+            viewport: innerHeight,
+          };
+        })()`)
+        assert.ok(
+          Math.abs(firstScreen.heroTop - firstScreen.header) <= 1 &&
+            Math.abs(firstScreen.heroBottom - firstScreen.viewport) <= 1 &&
+            firstScreen.metricsTop >= firstScreen.viewport - 1 &&
+            firstScreen.actionsBottom < firstScreen.viewport,
+          `Hero fills the first screen at ${width}×${height}: ${JSON.stringify(firstScreen)}`,
         )
         const heroGaps = await evaluate(`(() => {
           const bounds = (selector) => document.querySelector(selector).getBoundingClientRect();
