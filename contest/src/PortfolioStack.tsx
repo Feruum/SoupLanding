@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent } from 'react'
 import { PixelIcon } from '../../src/soup/PixelIcon'
 import { projectHref, relatedProjects } from './model'
@@ -10,6 +10,8 @@ import { ProductMark, ProductPlate } from './ProductMark'
 import { Status } from './CatalogueContent'
 import { ProjectPreview } from './ProjectEvidence'
 import { useLocale } from './locale'
+
+const CYCLE_MS = 3400
 
 export function PortfolioStack({
   projects,
@@ -30,18 +32,78 @@ export function PortfolioStack({
     ]),
   )
   const [selection, setSelection] = useState<string>()
+  const [manualPause, setManualPause] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [visible, setVisible] = useState(false)
+  const [motionAllowed, setMotionAllowed] = useState(
+    () => !matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+  const [animateSelection, setAnimateSelection] = useState(true)
+  const visual = useRef<HTMLDivElement>(null)
   const active = layers.find((p) => p.id === selection) ?? layers[0]
   const id = useId()
   const headingId = asProjectIndex ? 'projects-title' : `${id}-title`
   const controls = useRef(new Map<string, HTMLButtonElement>())
   const { copy, tr } = useLocale()
+  const autoEnabled = asProjectIndex && layers.length > 1
+  const playing =
+    autoEnabled &&
+    motionAllowed &&
+    visible &&
+    !manualPause &&
+    !hovered &&
+    !focused
+  const nextId = active
+    ? layers[
+        (layers.findIndex((project) => project.id === active.id) + 1) %
+          layers.length
+      ]?.id
+    : undefined
+
+  useEffect(() => {
+    const element = visual.current
+    if (!autoEnabled || !element) return
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let inView = false
+    const sync = () => setVisible(inView && !document.hidden)
+    const syncMotion = () => setMotionAllowed(!reduced.matches)
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting && entry.intersectionRatio >= 0.2
+        sync()
+      },
+      { threshold: 0.2 },
+    )
+    observer.observe(element)
+    document.addEventListener('visibilitychange', sync)
+    reduced.addEventListener('change', syncMotion)
+    syncMotion()
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+      reduced.removeEventListener('change', syncMotion)
+    }
+  }, [autoEnabled])
+
+  useEffect(() => {
+    if (!playing || !nextId) return
+    const timer = window.setTimeout(() => {
+      setAnimateSelection(true)
+      setSelection(nextId)
+    }, CYCLE_MS)
+    return () => window.clearTimeout(timer)
+  }, [playing, nextId])
+
   if (!active) return null
   // DOM order follows the visual order, from the uppermost plate to the base.
   const visualOrder = [...layers].reverse()
   const aligned = layers.every((project) => project.name.length <= 24)
   const layerY = (index: number) =>
     319 - index * 83 - (4 - layers.length) * 41.5
-  function select(project: Project, focus = false) {
+  function select(project: Project, focus = false, animated = true) {
+    setManualPause(true)
+    setAnimateSelection(animated)
     setSelection(project.id)
     if (focus) controls.current.get(project.id)?.focus({ preventScroll: true })
   }
@@ -59,13 +121,16 @@ export function PortfolioStack({
               : undefined
     if (next === undefined) return
     event.preventDefault()
-    select(visualOrder[next], true)
+    select(visualOrder[next], true, false)
   }
   return (
     <section
       className="portfolio-section wrap"
       id={asProjectIndex ? 'projects' : undefined}
       aria-labelledby={headingId}
+      data-autoplay={playing ? 'playing' : 'paused'}
+      data-motion={animateSelection ? 'animated' : 'instant'}
+      style={{ '--portfolio-cycle-duration': `${CYCLE_MS}ms` } as CSSProperties}
     >
       <header className="portfolio-heading">
         <div>
@@ -81,10 +146,35 @@ export function PortfolioStack({
             <span className="heading-dot">.</span>
           </h2>
         </div>
-        <p dir="auto">{copy.portfolioIntro}</p>
+        <div className="portfolio-heading-actions">
+          <p dir="auto">{copy.portfolioIntro}</p>
+          {autoEnabled && motionAllowed && (
+            <button
+              type="button"
+              className="portfolio-playback"
+              aria-label={
+                manualPause ? copy.portfolioPlay : copy.portfolioPause
+              }
+              title={manualPause ? copy.portfolioPlay : copy.portfolioPause}
+              onClick={() => {
+                setAnimateSelection(true)
+                setManualPause((value) => !value)
+              }}
+            >
+              <PixelIcon name={manualPause ? 'play' : 'pause'} size={16} />
+            </button>
+          )}
+        </div>
       </header>
-      <div className="portfolio-layout">
-        <div className="portfolio-visual" data-aligned={aligned}>
+      <div
+        className="portfolio-layout"
+        onFocusCapture={() => setFocused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget))
+            setFocused(false)
+        }}
+      >
+        <div className="portfolio-visual" data-aligned={aligned} ref={visual}>
           <div className="portfolio-art">
             <svg
               className="portfolio-svg"
@@ -105,8 +195,8 @@ export function PortfolioStack({
                       className="portfolio-guide"
                       data-tone={projectTone(project)}
                       data-selected={selected}
-                      x1={x + 112 + (selected ? 8 : 0)}
-                      y1={y - (selected ? 8 : 0)}
+                      x1={x + 112 + (selected ? 12 : 0)}
+                      y1={y - (selected ? 18 : 0)}
                       x2={340}
                       y2={y}
                     />
@@ -116,8 +206,17 @@ export function PortfolioStack({
                         data-layer-id={project.id}
                         data-selected={selected}
                         onClick={() => select(project, true)}
+                        onPointerEnter={(event) => {
+                          if (event.pointerType === 'mouse') setHovered(true)
+                        }}
+                        onPointerLeave={() => setHovered(false)}
                       >
-                        <ProductPlate project={project} filled={selected} />
+                        <g className="portfolio-plane-fill">
+                          <ProductPlate project={project} />
+                        </g>
+                        <g className="portfolio-plane-wire">
+                          <ProductPlate project={project} filled={false} />
+                        </g>
                         <polygon
                           className="portfolio-plane-hit"
                           points="-114,0 0,-57 114,0 114,18 0,74 -114,18"
@@ -138,6 +237,10 @@ export function PortfolioStack({
             role="tablist"
             aria-label={copy.projects}
             aria-orientation="vertical"
+            onPointerEnter={(event) => {
+              if (event.pointerType === 'mouse') setHovered(true)
+            }}
+            onPointerLeave={() => setHovered(false)}
           >
             {visualOrder.map((project, index) => {
               const chosen = active.id === project.id
@@ -160,7 +263,7 @@ export function PortfolioStack({
                       '--layer-position': `${(layerY(layers.length - 1 - index) / 410) * 100}%`,
                     } as CSSProperties
                   }
-                  onClick={() => select(project)}
+                  onClick={(event) => select(project, false, event.detail > 0)}
                   onKeyDown={(event) => onKey(event, index)}
                 >
                   <ProductMark project={project} />
@@ -173,7 +276,13 @@ export function PortfolioStack({
             })}
           </div>
         </div>
-        <div className="portfolio-panels">
+        <div
+          className="portfolio-panels"
+          onPointerEnter={(event) => {
+            if (event.pointerType === 'mouse') setHovered(true)
+          }}
+          onPointerLeave={() => setHovered(false)}
+        >
           {layers.map((project) => {
             const selected = active.id === project.id
             const { parent } = relatedProjects(project, projects)
@@ -195,54 +304,52 @@ export function PortfolioStack({
                 role="tabpanel"
                 aria-labelledby={`${id}-tab-${project.id}`}
                 hidden={!selected}
+                inert={!selected}
+                aria-hidden={!selected || undefined}
                 tabIndex={selected ? 0 : undefined}
                 data-tone={projectTone(project)}
                 className="portfolio-panel"
               >
-                {selected && (
-                  <>
-                    <div className="portfolio-panel-top">
-                      <ProductMark project={project} />
-                      <Status project={project} compact />
-                    </div>
-                    <h3 lang="" dir="auto">
-                      {project.name}
-                    </h3>
-                    {tagline && (
-                      <p className="portfolio-tagline" lang="" dir="auto">
-                        {tr(tagline)}
-                      </p>
-                    )}
-                    {context && (
-                      <p className="portfolio-context" lang="" dir="auto">
-                        {tr(context)}
-                      </p>
-                    )}
-                    {parent && (
-                      <p className="portfolio-relation">
-                        <span dir="auto">{copy.partOf}</span>{' '}
-                        <a href={projectHref(parent.id)} lang="" dir="auto">
-                          {parent.name}
-                        </a>
-                      </p>
-                    )}
-                    {project.status_note && (
-                      <p className="status-note" lang="" dir="auto">
-                        {tr(project.status_note)}
-                      </p>
-                    )}
-                    {project.showcase?.preview && (
-                      <ProjectPreview project={project} />
-                    )}
-                    <a
-                      className="button secondary portfolio-link"
-                      href={projectHref(project.id)}
-                    >
-                      <span dir="auto">{copy.exploreProject}</span>
-                      <PixelIcon name="arrowRight" />
-                    </a>
-                  </>
+                <div className="portfolio-panel-top">
+                  <ProductMark project={project} />
+                  <Status project={project} compact />
+                </div>
+                <h3 lang="" dir="auto">
+                  {project.name}
+                </h3>
+                {tagline && (
+                  <p className="portfolio-tagline" lang="" dir="auto">
+                    {tr(tagline)}
+                  </p>
                 )}
+                {context && (
+                  <p className="portfolio-context" lang="" dir="auto">
+                    {tr(context)}
+                  </p>
+                )}
+                {parent && (
+                  <p className="portfolio-relation">
+                    <span dir="auto">{copy.partOf}</span>{' '}
+                    <a href={projectHref(parent.id)} lang="" dir="auto">
+                      {parent.name}
+                    </a>
+                  </p>
+                )}
+                {project.status_note && (
+                  <p className="status-note" lang="" dir="auto">
+                    {tr(project.status_note)}
+                  </p>
+                )}
+                {project.showcase?.preview && (
+                  <ProjectPreview project={project} />
+                )}
+                <a
+                  className="button secondary portfolio-link"
+                  href={projectHref(project.id)}
+                >
+                  <span dir="auto">{copy.exploreProject}</span>
+                  <PixelIcon name="arrowRight" />
+                </a>
               </article>
             )
           })}

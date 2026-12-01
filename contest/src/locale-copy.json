@@ -26,7 +26,9 @@
     "partOf": "Part of",
     "exploreProject": "Explore project",
     "evidenceTitle": "Facts and benchmarks",
-    "evidenceSources": "Sources & context"
+    "evidenceSources": "Sources & context",
+    "portfolioPlay": "Resume automatic preview",
+    "portfolioPause": "Pause automatic preview"
   },
   "zh-CN": {
     "scroll": "向下滚动，了解更多",
@@ -55,7 +57,9 @@
     "partOf": "属于",
     "exploreProject": "探索项目",
     "evidenceTitle": "事实与基准测试",
-    "evidenceSources": "来源与背景"
+    "evidenceSources": "来源与背景",
+    "portfolioPlay": "继续自动预览",
+    "portfolioPause": "暂停自动预览"
   },
   "ar": {
     "scroll": "مرّر للاستكشاف",
@@ -84,7 +88,9 @@
     "partOf": "جزء من",
     "exploreProject": "استكشف المشروع",
     "evidenceTitle": "الحقائق والقياسات",
-    "evidenceSources": "المصادر والسياق"
+    "evidenceSources": "المصادر والسياق",
+    "portfolioPlay": "استئناف العرض التلقائي",
+    "portfolioPause": "إيقاف العرض التلقائي مؤقتًا"
   },
   "kk": {
     "scroll": "ТАНЫСУ ҮШІН ТӨМЕН ЖЫЛЖЫТЫҢЫЗ",
@@ -113,6 +119,8 @@
     "partOf": "Құрамдас бөлігі",
     "exploreProject": "Жобаны ашу",
     "evidenceTitle": "Деректер мен өлшемдер",
-    "evidenceSources": "Дереккөздер мен мәнмәтін"
+    "evidenceSources": "Дереккөздер мен мәнмәтін",
+    "portfolioPlay": "Автоматты көрсетуді жалғастыру",
+    "portfolioPause": "Автоматты көрсетуді кідірту"
   }
 }

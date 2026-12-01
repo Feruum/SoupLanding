@@ -2068,6 +2068,151 @@ try {
       )
       await checkPage(`Translated CLI ${language}`)
     }
+  } else if (process.argv.includes('--portfolio-motion-only')) {
+    const selected = () =>
+      evaluate(
+        `document.querySelector('.portfolio-plane[data-selected=true]').dataset.layerId`,
+      )
+    const panelMatches = (id) =>
+      `document.querySelector('.portfolio-panel:not([hidden]) .portfolio-link')?.getAttribute('href') === '#/projects/${id}'`
+    const playing = (state) =>
+      `document.querySelector('#projects').dataset.autoplay === '${state}'`
+    await rect(1440, 900)
+    await command('Emulation.setEmulatedMedia', {
+      features: [
+        { name: 'prefers-color-scheme', value: 'dark' },
+        { name: 'prefers-reduced-motion', value: 'no-preference' },
+      ],
+    })
+    await open('#/')
+    await until(`!!document.querySelector('#projects .portfolio-visual')`)
+    await command('Input.dispatchMouseEvent', {
+      type: 'mouseMoved',
+      x: 10,
+      y: 10,
+    })
+    await evaluate(
+      `document.querySelector('#projects .portfolio-visual').scrollIntoView({block:'center',behavior:'instant'});true`,
+    )
+    await until(playing('playing'))
+    const original = await selected()
+    assert.equal(original, real.projects[0].id)
+    const height = await evaluate(
+      `document.querySelector('.portfolio-layout').getBoundingClientRect().height`,
+    )
+    for (const project of [...real.projects.slice(1), real.projects[0]]) {
+      await until(
+        `document.querySelector('.portfolio-plane[data-selected=true]').dataset.layerId === '${project.id}' && ${panelMatches(project.id)}`,
+      )
+      assert.equal(
+        await evaluate(
+          `document.querySelector('.portfolio-tabs button[aria-selected=true]').getAttribute('aria-controls').endsWith('-panel-${project.id}')`,
+        ),
+        true,
+      )
+      assert.ok(
+        Math.abs(
+          (await evaluate(
+            `document.querySelector('.portfolio-layout').getBoundingClientRect().height`,
+          )) - height,
+        ) <= 1,
+        'Autoplay does not jump the layout',
+      )
+      await delay(500)
+      await screenshot(`portfolio-loop-${project.id}`)
+    }
+    await evaluate(`document.querySelector('.portfolio-playback').click();true`)
+    await until(playing('paused'))
+    await evaluate(`document.querySelector('.portfolio-playback').click();true`)
+    await until(playing('playing'))
+    const tabPoint = await evaluate(
+      `(() => { const r=document.querySelector('.portfolio-tabs button[aria-selected=true]').getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2} })()`,
+    )
+    await command('Input.dispatchMouseEvent', {
+      type: 'mouseMoved',
+      ...tabPoint,
+    })
+    await until(playing('paused'))
+    await command('Input.dispatchMouseEvent', {
+      type: 'mouseMoved',
+      x: 10,
+      y: 10,
+    })
+    await until(playing('playing'))
+    await evaluate(
+      `document.querySelector('.portfolio-tabs button[aria-selected=true]').focus({preventScroll:true});true`,
+    )
+    await until(playing('paused'))
+    await evaluate(
+      `document.querySelector('main').focus({preventScroll:true});true`,
+    )
+    await until(playing('playing'))
+    // Manual choice takes priority and stays selected until the explicit resume.
+    const manual = real.projects[2]
+    await evaluate(
+      `document.querySelector('.portfolio-tabs button[aria-controls$="-panel-${manual.id}"]').click();true`,
+    )
+    await until(playing('paused'))
+    await delay(3900)
+    assert.equal(await selected(), manual.id)
+    await evaluate(`document.querySelector('.portfolio-playback').click();true`)
+    await until(playing('playing'))
+    await until(
+      `document.querySelector('.portfolio-plane[data-selected=true]').dataset.layerId !== '${manual.id}'`,
+    )
+    // Off-screen work is suspended.
+    await evaluate(`window.scrollTo({top:0,behavior:'instant'});true`)
+    await until(playing('paused'))
+    const offscreen = await selected()
+    await delay(3900)
+    assert.equal(await selected(), offscreen)
+    await command('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+    })
+    await evaluate(
+      `document.querySelector('#projects .portfolio-visual').scrollIntoView({block:'center',behavior:'instant'});true`,
+    )
+    await until(
+      `${playing('paused')} && !document.querySelector('.portfolio-playback')`,
+    )
+    assert.equal(
+      await evaluate(
+        `document.querySelector('.portfolio-svg').getAnimations({subtree:true}).length`,
+      ),
+      0,
+    )
+    await checkPage('Portfolio autoplay reduced motion')
+    // Responsive layout maintains the panel's height across an automatic change.
+    await rect(390, 844)
+    await command('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
+    })
+    await command('Page.navigate', { url: 'about:blank' })
+    await open('#/')
+    await until(`!!document.querySelector('#projects .portfolio-visual')`)
+    await evaluate(
+      `document.querySelector('#projects .portfolio-visual').scrollIntoView({block:'start',behavior:'instant'});true`,
+    )
+    await until(playing('playing'))
+    const mobileStart = await selected()
+    const mobileHeight = await evaluate(
+      `document.querySelector('.portfolio-layout').getBoundingClientRect().height`,
+    )
+    await until(
+      `document.querySelector('.portfolio-plane[data-selected=true]').dataset.layerId !== '${mobileStart}'`,
+    )
+    assert.ok(
+      Math.abs(
+        (await evaluate(
+          `document.querySelector('.portfolio-layout').getBoundingClientRect().height`,
+        )) - mobileHeight,
+      ) <= 1,
+    )
+    await checkPage('Portfolio mobile autoplay')
+    await screenshot('portfolio-loop-mobile')
+    console.log(
+      'Portfolio autoplay wraps, synchronizes, pauses on manual selection, resumes, and respects visibility and reduced motion',
+    )
   } else if (process.argv.includes('--home-story-only')) {
     for (const theme of ['light', 'dark']) {
       for (const [width, height] of [
@@ -4506,6 +4651,7 @@ try {
       process.argv.includes('--platform-only') ||
       process.argv.includes('--workflow-motion-only') ||
       process.argv.includes('--portfolio-only') ||
+      process.argv.includes('--portfolio-motion-only') ||
       process.argv.includes('--home-story-only') ||
       process.argv.includes('--about-drag-only') ||
       process.argv.includes('--about-only') ||
