@@ -1,3 +1,8 @@
+import { asciiGlyphPath } from '../../src/soup/motion/ascii-glyph.ts'
+import type { AsciiGlyph } from '../../src/soup/motion/ascii-glyph.ts'
+export { asciiGlyphPath } from '../../src/soup/motion/ascii-glyph.ts'
+export type { AsciiGlyph } from '../../src/soup/motion/ascii-glyph.ts'
+
 // Original Soup artwork, built from the existing 20 × 20 brand mark.
 export const brandSlash = 'M13 4h3v2h-2v3h-2v2h-2v3H8v2H5v-2h2v-3h2V9h2V6h2Z'
 
@@ -44,12 +49,6 @@ function noise(x: number, y: number) {
   return a - Math.floor(a)
 }
 
-export type AsciiGlyph = {
-  x: number
-  y: number
-  type: 'dot' | 'colon' | 'plus' | 'slash'
-}
-
 export function asciiGlyphs(kind: AsciiKind): AsciiGlyph[] {
   const [width, height] = artSize[kind]
   const step = kind === 'mission' ? 9 : 10
@@ -91,20 +90,6 @@ export function asciiGlyphs(kind: AsciiKind): AsciiGlyph[] {
     }
   }
   return glyphs
-}
-
-/** Translate the original glyph without changing its miniature pixel shape. */
-export function asciiGlyphPath(glyph: AsciiGlyph, x = glyph.x, y = glyph.y) {
-  switch (glyph.type) {
-    case 'dot':
-      return `M${x} ${y}h1.5v1.5h-1.5z`
-    case 'colon':
-      return `M${x} ${y - 2}h1v1h-1zM${x} ${y + 2}h1v1h-1z`
-    case 'plus':
-      return `M${x - 2} ${y}h5v1h-5zM${x} ${y - 2}h1v5h-1z`
-    case 'slash':
-      return `M${x - 1} ${y + 2}h1v1h-1zM${x} ${y}h1v2h-1zM${x + 1} ${y - 2}h1v2h-1z`
-  }
 }
 
 export function asciiArtwork(kind: AsciiKind) {

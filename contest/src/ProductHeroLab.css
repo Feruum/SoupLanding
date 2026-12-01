@@ -131,6 +131,9 @@
       color-mix(in srgb, var(--project-deep) 38%, var(--bg))
     );
 }
+.product-hero-stage:has(.product-stage-art) {
+  touch-action: pan-y pinch-zoom;
+}
 .product-stage-art {
   pointer-events: none;
   position: absolute;

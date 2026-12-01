@@ -3135,6 +3135,92 @@ try {
         `Shared frame: ${width}px, home, menu, catalogue, about, products and docs passed`,
       )
     }
+  } else if (process.argv.includes('--particle-surfaces-only')) {
+    await command('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }],
+    })
+    for (const [width, height, touch, route, selector] of [
+      [1440, 900, false, '#/', '.oyu-band'],
+      [360, 800, true, '#/', '.oyu-band'],
+      [1440, 900, false, '#/projects/soup-cli', '.product-stage-art'],
+      [1440, 900, false, '#/projects/layer-streaming', '.product-stage-art'],
+      [1440, 900, false, '#/projects/soup-zero', '.product-stage-art'],
+      [360, 800, true, '#/projects/layer-streaming', '.product-stage-art'],
+    ]) {
+      await rect(width, height)
+      await command('Emulation.setTouchEmulationEnabled', {
+        enabled: touch,
+        maxTouchPoints: 1,
+      })
+      await command('Page.navigate', { url: 'about:blank' })
+      await open(route)
+      const surface = `document.querySelector('${selector}')`
+      const allPaths = `[...${surface}.querySelectorAll('path[data-particle-group]')].map(p=>p.getAttribute('d'))`
+      await until(`!!${surface}`)
+      await evaluate(
+        `document.documentElement.dataset.theme='${touch ? 'light' : 'dark'}';true`,
+      )
+      await evaluate(
+        `${surface}.scrollIntoView({block:'center',behavior:'instant'});true`,
+      )
+      await delay(200)
+      const initial = await evaluate(allPaths)
+      assert.ok(initial.length > 3, `${route}: discrete particle groups`)
+      const point = await evaluate(
+        `(()=>{const r=${surface}.getBoundingClientRect();const y=Math.min(innerHeight-35,Math.max(90,r.top+r.height*.52));return {x:Math.round(r.left+r.width*${selector.includes('oyu') ? '0.32' : '0.16'}),y:Math.round(y)}})()`,
+      )
+      if (touch)
+        await command('Input.dispatchTouchEvent', {
+          type: 'touchStart',
+          touchPoints: [{ ...point, id: 1 }],
+        })
+      else
+        await command('Input.dispatchMouseEvent', {
+          type: 'mouseMoved',
+          ...point,
+        })
+      await until(
+        `JSON.stringify(${allPaths}) !== ${JSON.stringify(JSON.stringify(initial))}`,
+      )
+      await delay(260)
+      const moved = await evaluate(allPaths)
+      assert.ok(
+        moved.some((d, i) => d !== initial[i]) &&
+          moved.some((d, i) => d === initial[i]),
+        'only nearby groups change',
+      )
+      await screenshot(
+        `particles-${route.replace(/[^a-z0-9]+/g, '-')}-${width}-${selector.includes('oyu') ? 'oyu' : 'stage'}`,
+      )
+      if (touch)
+        await command('Input.dispatchTouchEvent', {
+          type: 'touchEnd',
+          touchPoints: [],
+        })
+      else
+        await command('Input.dispatchMouseEvent', {
+          type: 'mouseMoved',
+          x: 8,
+          y: 8,
+        })
+      await until(
+        `JSON.stringify(${allPaths}) === ${JSON.stringify(JSON.stringify(initial))} && ${surface}.dataset.particleState === 'idle'`,
+      )
+      await screenshot(
+        `particles-rest-${route.replace(/[^a-z0-9]+/g, '-')}-${width}-${selector.includes('oyu') ? 'oyu' : 'stage'}`,
+      )
+      await checkPage(`Particles ${route} ${width}`)
+      console.log(
+        `Particles ${route} ${selector} ${width}: local response and exact recovery`,
+      )
+    }
+    await command('Emulation.setTouchEmulationEnabled', { enabled: false })
+    await command('Emulation.setEmulatedMedia', {
+      features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+    })
+    await until(
+      `document.querySelector('.product-stage-art').dataset.particleState === 'idle'`,
+    )
   } else if (process.argv.includes('--about-wave-only')) {
     const wave = "document.querySelector('.about-mission-wave')"
     const path = "document.querySelector('.about-wave-glyphs')"
@@ -4856,6 +4942,8 @@ try {
       process.argv.includes('--portfolio-only') ||
       process.argv.includes('--portfolio-motion-only') ||
       process.argv.includes('--home-story-only') ||
+      process.argv.includes('--particle-surfaces-only') ||
+      process.argv.includes('--about-wave-only') ||
       process.argv.includes('--about-drag-only') ||
       process.argv.includes('--about-only') ||
       process.argv.includes('--frame-only') ||

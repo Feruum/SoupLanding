@@ -52,3 +52,5 @@ Font licenses are included in `contest/public/licenses/`. The project image is f
 The [previous README](legacy-readme.md) describes the earlier Astro landing in `src/` and `public/`. Use `npm run dev:legacy` to preview it and `npm run build:legacy` to rebuild it. Both apps write to `dist/client`. The submission command builds the contest app before staging its archive. Vercel serves the expanded catalogue. The legacy maintenance workflows use the Astro build.
 
 The extended footer retains Soup World as a static preview with explicit Play and Exit. It lazily mounts its renderer, saves local progress, stops offscreen/hidden, and restores keyboard focus.
+
+The shared decorative particle field also powers the repeated footer qoshqar muyiz (ASCII glyphs sampled from the original symmetric bitmap) and existing product pixel backdrops. Local spatial groups react to hover and touch without intercepting product controls or vertical scrolling; they settle to their exact rest geometry and remain static with reduced motion. The homepage hero artwork is unchanged.

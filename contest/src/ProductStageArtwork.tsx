@@ -1,43 +1,59 @@
-/**
- * A deterministic pixel tapestry. The stepped rays follow a shared origin
- * rather than using a photograph or a borrowed product background.
- */
-const cell = 7
-const width = 1600
-const height = 620
-const palettes = ['', '', '']
+import { useEffect, useRef } from 'react'
+import { attachParticleField } from '../../src/soup/motion/particle-field'
+import {
+  stageHeight,
+  stageWidth,
+  stagePixelGroups,
+  stagePixelPath,
+} from './stage-particles'
 
-for (let y = 0; y < height; y += cell) {
-  for (let x = 0; x < width; x += cell) {
-    const px = x / width
-    const py = y / height
-    const edge = Math.abs(px - 0.5) * 2
-    // Rays diverge from a shared origin above the surface; the grain gives
-    // each ray a pixelated edge without repetitive rows or giant squares.
-    const angle = Math.atan2(px - 0.5, py + 0.34)
-    const sweep = Math.cos(angle * 22 + Math.sin(py * 3) * 0.38)
-    let hash = Math.imul(x + 17, 0x9e3779b1) ^ Math.imul(y + 31, 0x85ebca77)
-    hash = Math.imul(hash ^ (hash >>> 16), 0x7feb352d)
-    const grain = ((hash ^ (hash >>> 15)) >>> 0) / 4294967296
-    const ray = Math.max(0, sweep) ** 3
-    const density = 0.06 + edge * 0.08 + ray * 0.6
-    if (grain > density) continue
-    const level = ray > 0.73 && grain < 0.35 ? 2 : ray > 0.22 ? 1 : 0
-    palettes[level] += `M${x} ${y}h${cell - 1}v${cell - 1}h-${cell - 1}z`
-  }
-}
+const tones = ['is-faint', 'is-mid', 'is-bright']
 
 export function ProductStageArtwork() {
+  const art = useRef<HTMLDivElement>(null)
+  const svg = useRef<SVGSVGElement>(null)
+  useEffect(() => {
+    const background = art.current
+    const coordinates = svg.current
+    const surface = background?.parentElement
+    if (!background || !coordinates || !surface) return
+    const paths = coordinates.querySelectorAll<SVGPathElement>(
+      'path[data-particle-group]',
+    )
+    return attachParticleField({
+      surface,
+      stateElement: background,
+      coordinates,
+      groups: stagePixelGroups.map((group, i) => ({
+        ...group,
+        path: paths[i],
+      })),
+      drawPoint: stagePixelPath,
+      radius: (width) => Math.max(65, Math.min(145, width * 0.16)),
+      capturePointer: false,
+    })
+  }, [])
   return (
-    <div className="product-stage-art" aria-hidden="true">
+    <div
+      className="product-stage-art"
+      ref={art}
+      aria-hidden="true"
+      data-particle-state="idle"
+    >
       <svg
-        viewBox={`0 0 ${width} ${height}`}
+        ref={svg}
+        viewBox={`0 0 ${stageWidth} ${stageHeight}`}
         preserveAspectRatio="xMidYMid slice"
         shapeRendering="crispEdges"
       >
-        <path className="product-stage-pixels is-faint" d={palettes[0]} />
-        <path className="product-stage-pixels is-mid" d={palettes[1]} />
-        <path className="product-stage-pixels is-bright" d={palettes[2]} />
+        {stagePixelGroups.map((group) => (
+          <path
+            key={group.id}
+            data-particle-group={group.id}
+            className={`product-stage-pixels ${tones[group.level]}`}
+            d={group.restPath}
+          />
+        ))}
       </svg>
       <div className="product-stage-glow" />
     </div>
