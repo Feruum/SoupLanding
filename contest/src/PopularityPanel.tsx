@@ -541,7 +541,7 @@ export function EcosystemDashboard({
             ? `${data.downloads[0].project.name} in numbers`
             : available
               ? 'Public repository activity'
-              : 'Project activity'}
+              : 'Catalogue overview'}
           <span className="heading-dot">.</span>
         </h2>
       </div>
@@ -569,12 +569,19 @@ export function ProjectPopularity({
   if (!downloads.length && !repositories.length) return null
   const items = [
     ...repositories.flatMap((r) => [
-      { label: 'Stars', value: r.stars, url: r.url, icon: 'github' as const },
+      {
+        label: 'Stars',
+        value: r.stars,
+        url: r.url,
+        icon: 'github' as const,
+        source: 'GitHub',
+      },
       {
         label: r.contributors === undefined ? 'Forks' : 'Contributors',
         value: r.contributors ?? r.forks,
         url: r.url,
         icon: 'users' as const,
+        source: 'GitHub',
       },
     ]),
     ...downloads.map((d) => ({
@@ -582,6 +589,7 @@ export function ProjectPopularity({
       value: d.weekly,
       url: d.source,
       icon: 'arrowDown' as const,
+      source: 'PyPI Stats',
     })),
   ]
   return (
@@ -596,11 +604,47 @@ export function ProjectPopularity({
         <a key={i} href={item.url} target="_blank" rel="noopener noreferrer">
           <PixelIcon name={item.icon} size={16} />
           <strong>{number(item.value)}</strong>
-          <span>{item.label}</span>
+          <span className="metric-link-label">
+            {item.label} · {item.source}
+          </span>
           <small className="metric-snapshot-date">
             {dateText(snapshot.retrievedAt)}
           </small>
+          <PixelIcon name="arrowUpRight" size={12} />
         </a>
+      ))}
+    </div>
+  )
+}
+
+/** The main chart already reports its primary project. Preserve secondary
+ * sources as compact labelled links instead of repeating the main figures. */
+export function ProjectMetricRows({
+  projects,
+  snapshot,
+}: {
+  projects: Project[]
+  snapshot?: PopularitySnapshot
+}) {
+  if (!snapshot) return null
+  const main = cataloguePopularity(projects, snapshot).downloads[0]?.project.id
+  const records = projects.filter((project) => {
+    const { downloads, repositories } = projectPopularity(project, snapshot)
+    return (
+      downloads.length + repositories.length > 0 &&
+      (project.id !== main || downloads.length > 1 || repositories.length > 1)
+    )
+  })
+  if (!records.length) return null
+  return (
+    <div className="home-project-metrics wrap" lang="en">
+      {records.map((project) => (
+        <div key={project.id}>
+          <strong lang="" dir="auto">
+            {project.name}
+          </strong>
+          <ProjectPopularity project={project} snapshot={snapshot} />
+        </div>
       ))}
     </div>
   )

@@ -1,11 +1,13 @@
-import { useContext, useId, useRef, useState } from 'react'
+import { useContext, useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { PixelIcon, PIXEL_ICONS } from '../../src/soup/PixelIcon'
 import type { PixelIconName } from '../../src/soup/PixelIcon'
 import { projectHref } from './model'
 import type { Site, Project } from './model'
-import { homeModules, homeResources, platformExamples } from './home-story'
-import type { HomeModule, PlatformView, PlatformExample } from './home-story'
+import { homeResources, platformExamples } from './home-story'
+import { ProductMark } from './ProductMark'
+import { projectTone } from './product-hero'
+import type { PlatformView, PlatformExample } from './home-story'
 import { useLocale } from './locale'
 import { DocumentationScope, useLocalDocHref } from './docs-context'
 import type { HomeShowcaseData } from './showcase-data'
@@ -94,19 +96,6 @@ function IsoIcon({
 type WorkflowFlow = 'input' | 'output'
 type WorkflowWire = { path: string; flow: WorkflowFlow; index: number }
 
-const desktopWires: WorkflowWire[] = [
-  { path: 'M117 142 L316 241 L466 166', flow: 'input', index: 0 },
-  { path: 'M192 258 L318 321 L466 247', flow: 'input', index: 1 },
-  { path: 'M109 363 L222 420 L445 308', flow: 'input', index: 2 },
-  { path: 'M604 156 L760 78 L891 144', flow: 'output', index: 0 },
-  { path: 'M667 226 L793 163 L953 243', flow: 'output', index: 1 },
-  { path: 'M663 279 L798 347 L890 301 L967 340', flow: 'output', index: 2 },
-]
-const mobileWires: WorkflowWire[] = [60, 180, 300].flatMap((x, index) => [
-  { path: `M${x} 99 V112 L180 145`, flow: 'input' as const, index },
-  { path: `M180 232 L${x} 260 V272`, flow: 'output' as const, index },
-])
-
 function WorkflowWires({ wires }: { wires: WorkflowWire[] }) {
   return (
     <g className="workflow-paths" fill="none" aria-hidden="true">
@@ -154,338 +143,6 @@ function WorkflowWires({ wires }: { wires: WorkflowWire[] }) {
         )
       })}
     </g>
-  )
-}
-
-function WorkflowChip({
-  x,
-  y,
-  label,
-  icon,
-  color,
-  w = 50,
-  flow,
-  index = 0,
-}: {
-  x: number
-  y: number
-  label: string
-  icon: PixelIconName
-  color: string
-  w?: number
-  flow: WorkflowFlow
-  index?: number
-}) {
-  return (
-    <g>
-      <g
-        className="workflow-node-plate"
-        data-flow={flow}
-        style={{ '--workflow-delay': `${index * 110}ms` } as CSSProperties}
-      >
-        <Plate x={x} y={y} w={w} h={w / 2} depth={9} color={color}>
-          <IsoIcon x={x} y={y} name={icon} size={24} />
-        </Plate>
-      </g>
-      <text
-        className="workflow-node-label"
-        x={x}
-        y={y + w / 2 + 28}
-        textAnchor="middle"
-      >
-        {label}
-      </text>
-    </g>
-  )
-}
-
-function WorkflowCore({
-  modules,
-  patternId,
-  companyName,
-}: {
-  modules: HomeModule[]
-  patternId: string
-  companyName: string
-}) {
-  return (
-    <g>
-      <Plate x={530} y={294} w={205} h={103} depth={22} color="#9b4a2f">
-        <polygon
-          points={polygon(diamond(530, 294, 186, 93))}
-          fill={`url(#${patternId})`}
-        />
-      </Plate>
-      <g className="workflow-core-top">
-        <Plate x={530} y={215} w={193} h={96} depth={23} color="#d16e42">
-          {modules.map((module, i) => {
-            const positions = [
-              [530, 146],
-              [599, 183],
-              [461, 183],
-              [530, 220],
-            ]
-            const [x, y] = positions[i]
-            return (
-              <g
-                key={module.kind}
-                className="workflow-core-module"
-                style={{ '--workflow-delay': `${i * 110}ms` } as CSSProperties}
-              >
-                <Plate
-                  x={x}
-                  y={y + 21}
-                  w={62}
-                  h={31}
-                  depth={8}
-                  color={module.color}
-                >
-                  <IsoIcon x={x} y={y + 21} name={module.icon} size={27} />
-                </Plate>
-              </g>
-            )
-          })}
-          <text
-            x="530"
-            y="299"
-            className="workflow-core-label"
-            textAnchor="middle"
-          >
-            {companyName.toUpperCase()}
-          </text>
-        </Plate>
-      </g>
-    </g>
-  )
-}
-
-function MobileWorkflowDiagram({
-  modules,
-  config,
-  companyName,
-}: {
-  modules: HomeModule[]
-  config: HomeShowcaseData
-  companyName: string
-}) {
-  const uid = useId()
-  const inputs = [
-    { label: config.workflowInputs?.[0] ?? 'Input', icon: 'file' },
-    { label: config.workflowInputs?.[1] ?? 'Input', icon: 'terminal' },
-    { label: config.workflowInputs?.[2] ?? 'Input', icon: 'chip' },
-  ] as const
-  const outputs = [
-    { label: config.workflowOutputs?.[0] ?? 'Output', icon: 'layers' },
-    { label: config.workflowOutputs?.[1] ?? 'Output', icon: 'check' },
-    { label: config.workflowOutputs?.[2] ?? 'Output', icon: 'arrowUpRight' },
-  ] as const
-  return (
-    <svg
-      className="workflow-svg workflow-svg-mobile"
-      viewBox="0 0 360 352"
-      role="img"
-      aria-label="Inputs and outputs of a local AI workflow"
-    >
-      <defs>
-        <pattern id={uid} width="12" height="12" patternUnits="userSpaceOnUse">
-          <rect width="1" height="1" fill="currentColor" opacity=".28" />
-        </pattern>
-      </defs>
-      <WorkflowWires wires={mobileWires} />
-      {inputs.map((node, i) => (
-        <WorkflowChip
-          key={node.label}
-          x={60 + i * 120}
-          y={44}
-          w={36}
-          label={node.label}
-          icon={node.icon}
-          color="#d16e42"
-          flow="input"
-          index={i}
-        />
-      ))}
-      <g transform="translate(180 158) scale(.43) translate(-530 -215)">
-        <WorkflowCore
-          modules={modules}
-          patternId={uid}
-          companyName={companyName}
-        />
-      </g>
-      {outputs.map((node, i) => (
-        <WorkflowChip
-          key={node.label}
-          x={60 + i * 120}
-          y={282}
-          w={36}
-          label={node.label}
-          icon={node.icon}
-          color="#6caa91"
-          flow="output"
-          index={i}
-        />
-      ))}
-    </svg>
-  )
-}
-
-function WorkflowDiagram({
-  modules,
-  config,
-  companyName,
-}: {
-  modules: HomeModule[]
-  config: HomeShowcaseData
-  companyName: string
-}) {
-  const uid = useId()
-  return (
-    <svg
-      className="workflow-svg workflow-svg-desktop"
-      viewBox="0 0 1060 500"
-      role="img"
-      aria-label="Conceptual flow from training examples, configuration and model to adapter, evaluation and export"
-    >
-      <defs>
-        <pattern id={uid} width="12" height="12" patternUnits="userSpaceOnUse">
-          <rect width="1" height="1" fill="currentColor" opacity=".28" />
-        </pattern>
-      </defs>
-      <WorkflowWires wires={desktopWires} />
-      <WorkflowChip
-        x={117}
-        y={142}
-        label={config.workflowInputs?.[0] ?? 'Input'}
-        icon="file"
-        color="#d16e42"
-        flow="input"
-        index={0}
-      />
-      <WorkflowChip
-        x={192}
-        y={258}
-        label={config.workflowInputs?.[1] ?? 'Input'}
-        icon="terminal"
-        color="#d16e42"
-        flow="input"
-        index={1}
-      />
-      <WorkflowChip
-        x={109}
-        y={363}
-        label={config.workflowInputs?.[2] ?? 'Input'}
-        icon="chip"
-        color="#d16e42"
-        flow="input"
-        index={2}
-      />
-      <WorkflowChip
-        x={891}
-        y={144}
-        label={config.workflowOutputs?.[0] ?? 'Output'}
-        icon="layers"
-        color="#6caa91"
-        flow="output"
-        index={0}
-      />
-      <WorkflowChip
-        x={953}
-        y={243}
-        label={config.workflowOutputs?.[1] ?? 'Output'}
-        icon="check"
-        color="#6caa91"
-        flow="output"
-        index={1}
-      />
-      <WorkflowChip
-        x={967}
-        y={340}
-        label={config.workflowOutputs?.[2] ?? 'Output'}
-        icon="arrowUpRight"
-        color="#6caa91"
-        flow="output"
-        index={2}
-      />
-      <WorkflowCore
-        modules={modules}
-        patternId={uid}
-        companyName={companyName}
-      />
-      <g className="workflow-caption">
-        <text x="530" y="454" textAnchor="middle">
-          {config.workflowCaption ?? 'Illustration'}
-        </text>
-      </g>
-    </svg>
-  )
-}
-
-export function HomeWorkflow({ site }: { site: Site }) {
-  const config = site.showcase?.home
-  const modules = homeModules(site.projects, config)
-  const stage = useInViewMotion()
-  const [paused, setPaused] = useState(false)
-  if (!config || !modules.length) return null
-  return (
-    <section
-      className="home-story-frame wrap workflow-section"
-      lang="en"
-      aria-labelledby="home-workflow-title"
-    >
-      <header className="story-heading">
-        <div>
-          <p className="eyebrow">Ecosystem</p>
-          <h2 id="home-workflow-title">
-            {config.workflowTitle ?? 'Project relationships'}
-            <span className="heading-dot">.</span>
-          </h2>
-        </div>
-        <p lang="" dir="auto">
-          {site.company.tagline}
-        </p>
-      </header>
-      <div className="workflow-stage" ref={stage} data-paused={paused}>
-        <WorkflowDiagram
-          modules={modules}
-          config={config}
-          companyName={site.company.name}
-        />
-        <MobileWorkflowDiagram
-          modules={modules}
-          config={config}
-          companyName={site.company.name}
-        />
-        <button
-          className="workflow-motion-control"
-          type="button"
-          aria-label={
-            paused ? 'Play workflow animation' : 'Pause workflow animation'
-          }
-          onClick={() => setPaused((value) => !value)}
-        >
-          <PixelIcon name={paused ? 'play' : 'pause'} size={14} />
-          {paused ? 'Play' : 'Pause'}
-        </button>
-      </div>
-      <div className="workflow-module-links">
-        {modules.map((module) => (
-          <a
-            key={module.kind}
-            href={projectHref(module.project.id)}
-            data-tone={module.kind}
-          >
-            <PixelIcon name={module.icon} />
-            <span>
-              <small>{module.action}</small>
-              <strong lang="" dir="auto">
-                {module.project.name}
-              </strong>
-            </span>
-            <PixelIcon name="arrowRight" size={14} />
-          </a>
-        ))}
-      </div>
-    </section>
   )
 }
 
@@ -861,11 +518,15 @@ export function HomePlatform({ site }: { site: Site }) {
 export function HomeResourceCarousel({ site }: { site: Site }) {
   const { projects } = site
   const scope = useContext(DocumentationScope)
-  const resources = homeResources(projects, scope)
-  const modules = homeModules(projects, site.showcase?.home)
+  const resources = homeResources(projects, scope).slice(0, 12)
   const viewport = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
-  const { copy } = useLocale()
+  const [settled, setSettled] = useState(0)
+  const settleTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  )
+  useEffect(() => () => clearTimeout(settleTimer.current), [])
+  const { copy, language } = useLocale()
   const trackId = useId()
   if (!resources.length) return null
   function select(index: number) {
@@ -907,6 +568,8 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
       }
     })
     setActive(closest)
+    clearTimeout(settleTimer.current)
+    settleTimer.current = setTimeout(() => setSettled(closest), 150)
   }
   return (
     <section
@@ -918,12 +581,14 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
         <div className="resource-copy">
           <p className="eyebrow">Explore</p>
           <h2 id="home-resource-title">
-            Projects, guides
+            Guides &amp;
             <br />
-            &amp; resources<span className="heading-dot">.</span>
+            resources<span className="heading-dot">.</span>
           </h2>
           <a href="#/docs" className="button secondary">
-            {copy.documentation}
+            <span lang={language} dir="auto">
+              {copy.documentation}
+            </span>
             <PixelIcon name="arrowRight" />
           </a>
         </div>
@@ -934,7 +599,7 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
       </div>
       <div
         className="resource-carousel"
-        aria-label="Projects and documentation"
+        aria-label="Project documentation and resources"
         aria-roledescription="carousel"
       >
         <div
@@ -960,74 +625,33 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
           }}
         >
           {resources.map((resource, i) => {
-            const module = modules.find(
-              (m) => m.project.id === resource.project.id,
-            )
-            const color = module?.color ?? '#d16e42'
             const external = !resource.href.startsWith('#')
             return (
               <a
                 key={resource.href}
                 className="resource-card"
+                data-tone={projectTone(resource.project)}
                 href={resource.href}
                 target={external ? '_blank' : undefined}
                 rel={external ? 'noopener noreferrer' : undefined}
               >
-                <div
-                  className="resource-art"
-                  style={{ '--resource-color': color } as CSSProperties}
-                  aria-hidden="true"
-                >
+                <div className="resource-art" aria-hidden="true">
                   <span className="resource-art-index">
                     {site.company.name.toUpperCase()} /{' '}
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <svg viewBox="0 0 260 148">
-                    <Plate
-                      x={130}
-                      y={98}
-                      w={79}
-                      h={39}
-                      depth={10}
-                      color={color}
-                      outline
-                    />
-                    <Plate
-                      x={130}
-                      y={76}
-                      w={79}
-                      h={39}
-                      depth={10}
-                      color={color}
-                      outline
-                    />
-                    <Plate
-                      x={130}
-                      y={50}
-                      w={70}
-                      h={35}
-                      depth={12}
-                      color={color}
-                    >
-                      <IsoIcon
-                        x={130}
-                        y={50}
-                        name={module?.icon ?? 'file'}
-                        size={34}
-                      />
-                    </Plate>
-                  </svg>
+                  <ProductMark project={resource.project} />
                 </div>
                 <div className="resource-card-copy">
                   <div className="meta-label">
                     {resource.category}
-                    {resource.updated ? ' / ' + resource.updated : ''}
+                    {resource.archived ? ' / Archived guide' : ''}
                   </div>
-                  <h3 dir="auto">{resource.title}</h3>
-                  <p dir="auto">
-                    {resource.href.startsWith('#/projects/')
-                      ? resource.project.tagline
-                      : resource.project.name}
+                  <h3 lang="" dir="auto">
+                    {resource.title}
+                  </h3>
+                  <p lang="" dir="auto">
+                    {resource.project.name}
                   </p>
                   <PixelIcon
                     name={external ? 'arrowUpRight' : 'arrowRight'}
@@ -1038,7 +662,10 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
             )
           })}
         </div>
-        <div className="resource-controls">
+        <p className="sr-only" role="status" aria-live="polite">
+          Resource {settled + 1} of {resources.length}
+        </p>
+        <div className="resource-controls" hidden={resources.length < 2}>
           <div className="resource-dots" aria-label="Select slide">
             {resources.map((resource, i) => (
               <button

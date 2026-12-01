@@ -915,7 +915,7 @@ try {
       `!document.querySelector('.mega-menu') && document.activeElement===document.querySelector('main')`,
     )
     await evaluate(
-      `document.querySelector('.footer-languages a[hreflang="ru"]').focus();true`,
+      `document.querySelector('.footer-languages a[hreflang="ar"]').focus();true`,
     )
     await command('Input.dispatchKeyEvent', {
       type: 'keyDown',
@@ -930,7 +930,7 @@ try {
       windowsVirtualKeyCode: 13,
     })
     await until(
-      `document.documentElement.lang==='ru' && scrollY===0 && document.activeElement===document.querySelector('main')`,
+      `document.documentElement.lang==='ar' && scrollY===0 && document.activeElement===document.querySelector('main')`,
     )
     await evaluate(
       `document.querySelector('.footer-languages a[hreflang="en"]').click();true`,
@@ -1054,37 +1054,26 @@ try {
   } else if (process.argv.includes('--mobile-polish-only')) {
     await rect(390, 844)
     await open('#/projects')
-    await until(`scrollY>0 && !!document.querySelector('.project-jump select')`)
-    const selectProject = async (id) => {
-      await evaluate(
-        `(() => {const s=document.querySelector('.project-jump select');s.value=${JSON.stringify(id)};s.dispatchEvent(new Event('change',{bubbles:true}));return true})()`,
-      )
-      await delay(100)
-      await until(
-        `document.activeElement?.closest('.showcase-project')?.dataset.projectId===${JSON.stringify(id)}`,
-      )
-    }
-    await selectProject(real.projects.at(-1).id)
+    await until(
+      `scrollY>0 && document.querySelectorAll('#projects [data-project-id]').length === ${real.projects.length}`,
+    )
     assert.ok(
       await evaluate(
-        `(() => {const r=document.querySelector('.project-jump select').getBoundingClientRect(), h=document.querySelector('.site-header').getBoundingClientRect(),card=document.activeElement.getBoundingClientRect();return r.top>=h.bottom-1&&r.bottom<=innerHeight&&card.top>=r.bottom-1})()`,
+        `(() => { const cards=[...document.querySelectorAll('#projects [data-project-id]')]; return cards.every((card,i) => i===0 || card.getBoundingClientRect().top >= cards[i-1].getBoundingClientRect().bottom-1) && !document.querySelector('.project-index') })()`,
       ),
-      'Catalogue selector remains visible and selected heading is below sticky controls',
+      'Compact mobile cards are all visible in reading order without a sticky index',
     )
-    await screenshot('catalogue-sticky-last-390')
-    await selectProject(real.projects[0].id)
-    await checkPage('Mobile catalogue jump back')
-    await rect(740, 360)
     await evaluate(
-      `window.scrollTo({top:document.querySelector('.project-sequence .showcase-project:last-child').getBoundingClientRect().top+scrollY-142,behavior:'instant'});true`,
+      `document.querySelector('#projects [data-project-id]:last-child h3 a').focus();true`,
     )
-    await delay(150)
-    assert.ok(
-      await evaluate(
-        `document.querySelector('.project-jump select').value===document.querySelector('.project-sequence .showcase-project:last-child').dataset.projectId`,
-      ),
-      'Landscape manual scroll updates the active project',
-    )
+    await until(`document.activeElement?.closest('[data-project-id]') !== null`)
+    await screenshot('catalogue-last-390')
+    await evaluate(`document.activeElement.click();true`)
+    await until(`!!document.querySelector('.product-page')`)
+    await open('#/projects')
+    await checkPage('Return from project to compact catalogue')
+    await rect(740, 360)
+    await checkPage('Landscape compact catalogue')
     await rect(390, 844)
     await open('#/docs/getting-started')
     await until(`!!document.querySelector('.docs-article h1')`)
@@ -1243,7 +1232,7 @@ try {
     }
     await open('#/projects/soup-cli')
     await until(`!!document.querySelector('.product-actions button')`)
-    await evaluate(`document.documentElement.lang='ru';true`)
+    await evaluate(`document.documentElement.lang='ar';true`)
     assert.equal(
       await evaluate(
         `document.querySelector('.product-actions button').closest('[lang]').lang`,
@@ -1317,7 +1306,7 @@ try {
       `location.hash==='#/docs' && !!document.querySelector('.docs-intro') && document.querySelector('.mobile-menu').hidden`,
     )
     console.log(
-      'Mobile catalogue jump, sticky docs, Escape, same-route keyboard focus, archive link labels, touch targets and 40-project navigation passed',
+      'Mobile catalogue links, sticky docs, Escape, same-route keyboard focus, archive link labels, touch targets and 40-project navigation passed',
     )
   } else if (process.argv.includes('--mobile-audit-only')) {
     await command('Emulation.setTouchEmulationEnabled', {
@@ -1706,97 +1695,226 @@ try {
         )
       }
     }
-  } else if (process.argv.includes('--workflow-motion-only')) {
-    for (const [width, height] of [
-      [1285, 906],
-      [360, 800],
-    ]) {
-      await rect(width, height)
-      await command('Emulation.setEmulatedMedia', {
-        features: [
-          { name: 'prefers-color-scheme', value: 'dark' },
-          { name: 'prefers-reduced-motion', value: 'no-preference' },
-        ],
-      })
-      await command('Page.navigate', { url: 'about:blank' })
-      await command('Page.navigate', { url: base + '#/' })
-      await until(
-        `!document.querySelector('.intro-greeting-field') && !!document.querySelector('.workflow-stage')`,
-      )
-      await evaluate('document.fonts.ready.then(() => true)')
-      await delay(180)
-      await evaluate(
-        `document.querySelector('.workflow-section > header').nextElementSibling.scrollIntoView({block:'center',behavior:'instant'});true`,
-      )
-      await until(
-        `!!document.querySelector('.workflow-stage[data-moving] .workflow-pulse')`,
-      )
-      const visible = `[...document.querySelectorAll('.workflow-svg')].find(svg => getComputedStyle(svg).display !== 'none')`
-      await until(
-        `(${visible}).querySelector('.workflow-pulse').getAnimations()[0]?.playState === 'running'`,
-      )
-      const positions = await evaluate(`(() => {
-        const svg = ${visible};
-        const pulse = svg.querySelector('.workflow-pulse[data-flow="input"]');
-        const output = svg.querySelector('.workflow-pulse[data-flow="output"]');
-        const deck = svg.querySelector('.workflow-core-top');
-        const point = node => {const r=node.getBoundingClientRect();return [r.x+r.width/2, r.y+r.height/2]};
-        const measure=(node,t1,t2) => {const a=node.getAnimations()[0]; const previous=a.currentTime;a.currentTime=t1;const from=point(node);a.currentTime=t2;const to=point(node);a.currentTime=previous;return Math.hypot(to[0]-from[0],to[1]-from[1])}
-        const alignment=(node,time)=>{const a=node.getAnimations()[0], previous=a.currentTime; a.currentTime=time;const path=node.previousElementSibling;const progress=parseFloat(getComputedStyle(node).offsetDistance)/100;const expected=path.getPointAtLength(path.getTotalLength()*progress).matrixTransform(path.getScreenCTM());const actual=point(node);a.currentTime=previous;return Math.hypot(expected.x-actual[0],expected.y-actual[1])}
-        return {input:measure(pulse,200,1000),output:measure(output,3000,4100),deck:measure(deck,0,1900),inputAlignment:alignment(pulse,760),outputAlignment:alignment(output,3650)}
-      })()`)
-      assert.ok(
-        positions.input > 10 &&
-          positions.output > 10 &&
-          positions.deck > 2 &&
-          positions.inputAlignment < 8 &&
-          positions.outputAlignment < 8,
-        JSON.stringify(positions),
-      )
-      await evaluate(
-        `document.querySelector('.workflow-motion-control').click();true`,
-      )
-      await until(
-        `document.querySelector('.workflow-stage').dataset.paused === 'true' && (${visible}).getAnimations({subtree:true}).every(a=>a.playState==='paused')`,
-      )
-      for (const [phase, time] of [
-        ['input', 760],
-        ['core', 2080],
-        ['output', 3650],
+  } else if (
+    process.argv.includes('--workflow-motion-only') ||
+    process.argv.includes('--portfolio-only')
+  ) {
+    for (const theme of ['dark', 'light']) {
+      for (const [width, height] of [
+        [1440, 900],
+        [768, 1024],
+        [360, 800],
+        [320, 800],
       ]) {
+        await rect(width, height)
+        await command('Emulation.setEmulatedMedia', {
+          features: [
+            { name: 'prefers-color-scheme', value: theme },
+            { name: 'prefers-reduced-motion', value: 'reduce' },
+          ],
+        })
+        await command('Page.navigate', { url: 'about:blank' })
+        await open('#/')
+        await until(`!!document.querySelector('.portfolio-section')`)
         await evaluate(
-          `(${visible}).getAnimations({subtree:true}).forEach(animation=>animation.currentTime=${time});true`,
+          `if(document.documentElement.dataset.theme !== '${theme}') document.querySelector('.theme-control').click();true`,
         )
-        await delay(50)
-        await screenshot(`workflow-${phase}-${width}`)
+        await until(`document.documentElement.dataset.theme === '${theme}'`)
+        assert.equal(
+          await evaluate(
+            `document.querySelectorAll('.portfolio-plane').length`,
+          ),
+          real.projects.length,
+        )
+        assert.equal(
+          await evaluate(
+            `document.querySelectorAll('.portfolio-tabs [role=tab]').length`,
+          ),
+          real.projects.length,
+        )
+        assert.equal(
+          await evaluate(
+            `document.querySelectorAll('.portfolio-plane[data-selected=true]').length`,
+          ),
+          1,
+        )
+        assert.ok(
+          await evaluate(
+            `!document.querySelector('.workflow-stage') && document.querySelector('.portfolio-caption').textContent.includes('not a runtime pipeline')`,
+          ),
+        )
+        for (const project of real.projects) {
+          await evaluate(
+            `document.querySelector('.portfolio-tabs button[aria-controls$="-panel-${project.id}"]').click();true`,
+          )
+          await until(
+            `document.querySelector('.portfolio-plane[data-selected=true]').dataset.layerId === '${project.id}' && document.querySelector('.portfolio-panel:not([hidden]) h3').textContent === ${JSON.stringify(project.name)}`,
+          )
+          assert.equal(
+            await evaluate(
+              `document.querySelector('.portfolio-panel:not([hidden]) .portfolio-link').getAttribute('href')`,
+            ),
+            '#/projects/' + project.id,
+          )
+          assert.equal(
+            await evaluate(
+              `document.querySelector('.portfolio-plane[data-selected=true] .product-plane').dataset.filled`,
+            ),
+            'true',
+          )
+          const module = real.showcase?.home?.modules.find(
+            (m) => m.projectId === project.id,
+          )
+          if (module?.action)
+            assert.ok(
+              await evaluate(
+                `document.querySelector('.portfolio-panel:not([hidden])').textContent.includes(${JSON.stringify(module.action)})`,
+              ),
+              'Selected role is the runtime module action',
+            )
+          const tabCount = await evaluate(
+            `document.querySelectorAll('.portfolio-tabs [tabindex="0"]').length`,
+          )
+          assert.equal(tabCount, 1, 'Only selected tab is in tab order')
+        }
+        // Select through SVG hit area; then absolute keyboard navigation.
+        await evaluate(
+          `document.querySelector('.portfolio-plane[data-layer-id="${real.projects[0].id}"] .portfolio-plane-hit').dispatchEvent(new MouseEvent('click',{bubbles:true}));true`,
+        )
+        await until(
+          `document.querySelector('.portfolio-plane[data-selected=true]').dataset.layerId === '${real.projects[0].id}' && document.activeElement.getAttribute('role')==='tab'`,
+        )
+        await command('Input.dispatchKeyEvent', {
+          type: 'keyDown',
+          key: 'Home',
+          code: 'Home',
+          windowsVirtualKeyCode: 36,
+        })
+        await command('Input.dispatchKeyEvent', {
+          type: 'keyUp',
+          key: 'Home',
+          code: 'Home',
+          windowsVirtualKeyCode: 36,
+        })
+        await until(
+          `document.querySelector('.portfolio-tabs button:first-child').getAttribute('aria-selected')==='true'`,
+        )
+        assert.equal(
+          await evaluate(
+            `document.querySelector('.portfolio-svg').getAnimations({subtree:true}).length`,
+          ),
+          0,
+          'Reduced motion is static',
+        )
+        await evaluate(
+          `document.querySelector('.portfolio-section').scrollIntoView({block:'start',behavior:'instant'});true`,
+        )
+        await checkPage(`Portfolio ${theme} ${width}`)
+        await screenshot(`portfolio-${theme}-${width}`)
+        assert.ok(
+          await evaluate(
+            `document.querySelectorAll('.home-evidence .evidence-disclosure[open]').length===0`,
+          ),
+          'Evidence does not repeat explanatory paragraphs by default',
+        )
+        await evaluate(
+          `document.querySelector('.home-evidence .evidence-disclosure summary').click();true`,
+        )
+        assert.ok(
+          await evaluate(
+            `!!document.querySelector('.home-evidence .evidence-disclosure[open]')`,
+          ),
+          'Source context is accessible on demand',
+        )
+        await evaluate(
+          `document.querySelector('.home-evidence .evidence-disclosure[open] summary').click();true`,
+        )
+        if (width >= 768) {
+          await evaluate(
+            `document.querySelector('.products-trigger').focus();document.querySelector('.products-trigger').click();true`,
+          )
+          await until(`!!document.querySelector('.mega-menu')`)
+          await evaluate(
+            `document.querySelector('.header-language select').focus();true`,
+          )
+          assert.ok(
+            await evaluate(`!!document.querySelector('.mega-menu')`),
+            'Keyboard focus does not close project links before they can be reached',
+          )
+          await evaluate(`document.querySelector('.mega-project').focus();true`)
+          assert.ok(
+            await evaluate(
+              `document.activeElement.classList.contains('mega-project')`,
+            ),
+          )
+          await command('Input.dispatchKeyEvent', {
+            type: 'keyDown',
+            key: 'Escape',
+            code: 'Escape',
+            windowsVirtualKeyCode: 27,
+          })
+          await command('Input.dispatchKeyEvent', {
+            type: 'keyUp',
+            key: 'Escape',
+            code: 'Escape',
+            windowsVirtualKeyCode: 27,
+          })
+          await until(`!document.querySelector('.mega-menu')`)
+        } else {
+          await evaluate(
+            `document.querySelector('.mobile-menu-toggle').click();true`,
+          )
+          await until(`!document.querySelector('.mobile-menu').hidden`)
+          await evaluate(
+            `document.querySelector('.mobile-projects-toggle').click();true`,
+          )
+          await until(`!document.querySelector('.mobile-project-list').hidden`)
+          assert.ok(
+            await evaluate(
+              `Array.from(document.querySelectorAll('.mobile-project-link')).every(el=>el.querySelector('.mobile-project-icon').getBoundingClientRect().right<=el.querySelector('.mobile-project-text').getBoundingClientRect().left+1)`,
+            ),
+            'Product marks fit mobile menu grid tracks',
+          )
+          await evaluate(
+            `document.querySelector('.mobile-menu-toggle').click();true`,
+          )
+        }
+        assert.equal(
+          await evaluate(
+            `document.querySelectorAll('.header-language select option').length`,
+          ),
+          4,
+        )
+        await evaluate(
+          `(()=>{const s=document.querySelector('.header-language select');s.value='ar';s.dispatchEvent(new Event('change',{bubbles:true}));return true})()`,
+        )
+        await until(
+          `document.documentElement.lang==='ar' && new URLSearchParams(location.search).get('lang')==='ar'`,
+        )
+        await checkPage(`Arabic portfolio ${width}`)
+        await evaluate(
+          `(()=>{const s=document.querySelector('.header-language select');s.value='en';s.dispatchEvent(new Event('change',{bubbles:true}));return true})()`,
+        )
+        await until(`document.documentElement.lang==='en'`)
+        console.log(
+          `Portfolio ${theme} ${width}px: selection, keyboard, reduced motion, locale and frame passed`,
+        )
       }
-      await evaluate(
-        `document.querySelector('.workflow-motion-control').click();true`,
-      )
-      await until(
-        `(${visible}).querySelector('.workflow-pulse').getAnimations()[0]?.playState === 'running'`,
-      )
-      await screenshot(`workflow-motion-${width}`)
-      await evaluate(`window.scrollTo({top:0,behavior:'instant'});true`)
-      await until(
-        `!document.querySelector('.workflow-stage').hasAttribute('data-moving') && (${visible}).getAnimations({subtree:true}).every(a=>a.playState==='paused')`,
-      )
-      await command('Emulation.setEmulatedMedia', {
-        features: [
-          { name: 'prefers-color-scheme', value: 'dark' },
-          { name: 'prefers-reduced-motion', value: 'reduce' },
-        ],
-      })
-      await evaluate(
-        `document.querySelector('.workflow-stage').scrollIntoView({block:'center',behavior:'instant'});true`,
-      )
-      await until(
-        `(${visible}).getAnimations({subtree:true}).length===0 && getComputedStyle(document.querySelector('.workflow-motion-control')).display==='none'`,
-      )
-      console.log(
-        `Workflow motion ${width}px: input and output travel, deck lift, pause/resume, offscreen and reduced motion passed`,
-      )
     }
+    await command('Page.navigate', { url: base + '?lang=ru#/projects' })
+    await until(
+      `document.documentElement.lang==='en' && new URLSearchParams(location.search).get('lang')==='en' && location.hash==='#/projects'`,
+    )
+    await evaluate(
+      `history.pushState(history.state,'','?lang=kk#/projects');window.dispatchEvent(new PopStateEvent('popstate'));true`,
+    )
+    await until(
+      `document.documentElement.lang==='kk' && document.querySelector('.header-language select').value==='kk'`,
+    )
+    await evaluate(`history.back();true`)
+    await until(
+      `document.documentElement.lang==='en' && document.querySelector('.header-language select').value==='en'`,
+    )
   } else if (process.argv.includes('--home-story-only')) {
     for (const theme of ['light', 'dark']) {
       for (const [width, height] of [
@@ -1839,9 +1957,9 @@ try {
         await screenshot(`story-hero-${theme}-${width}`)
         assert.ok(
           await evaluate(
-            `document.querySelector('.classic-hero.original-hero')?.nextElementSibling?.classList.contains('catalogue') && !document.querySelector('.home-stack-section, .stack-selector')`,
+            `document.querySelector('.classic-hero.original-hero')?.nextElementSibling?.classList.contains('catalogue') && !!document.querySelector('.portfolio-section') && !document.querySelector('.workflow-stage')`,
           ),
-          'Company hero is immediately followed by the catalogue; original workflow follows',
+          'Company hero immediately precedes catalogue; portfolio replaces old workflow',
         )
         assert.ok(
           await evaluate(
@@ -1850,7 +1968,9 @@ try {
           'Original large product wordmark restored',
         )
         for (const section of [
-          '.workflow-section',
+          '.catalogue',
+          '.home-evidence',
+          '.portfolio-section',
           '.platform-section',
           '.resources-section',
         ]) {
@@ -1899,7 +2019,7 @@ try {
     await command('Page.navigate', { url: 'about:blank' })
     await command('Page.navigate', { url: base + '#/' })
     await until(
-      `!document.querySelector('.intro-greeting-field') && !!document.querySelector('.soup-hero-field canvas') && !!document.querySelector('.workflow-section')`,
+      `!document.querySelector('.intro-greeting-field') && !!document.querySelector('.soup-hero-field canvas') && !!document.querySelector('.portfolio-section')`,
     )
     await evaluate('document.fonts.ready.then(() => true)')
     await delay(300)
@@ -3052,7 +3172,7 @@ try {
         if (fixture === real) {
           assert.equal(
             await evaluate(
-              `new Set([...document.querySelectorAll('.showcase-project .project-preview')].map(el=>getComputedStyle(el).getPropertyValue('--preview-ink') || getComputedStyle(el).getPropertyValue('--project-accent'))).size`,
+              `new Set([...document.querySelectorAll('.showcase-project')].map(el=>getComputedStyle(el).getPropertyValue('--project-accent'))).size`,
             ),
             4,
             'Each product must have its own accent',
@@ -3101,19 +3221,26 @@ try {
         }
         assert.ok(
           await evaluate(
-            `(() => { const rows=[...document.querySelectorAll('[data-project-id]')].map(e=>e.getBoundingClientRect()); return rows.every((r,i)=>i===0 || r.top>=rows[i-1].bottom-1) })()`,
+            `(() => { const cards=[...document.querySelectorAll('[data-project-id]')], rows=cards.map(e=>e.getBoundingClientRect()); return rows.every((r,i)=>rows.slice(0,i).every(p=>r.top>=p.bottom-1 || r.left>=p.right-1 || r.right<=p.left+1)) && cards.every(c=>!!c.querySelector('h3 a')) })()`,
           ),
-          `${name}: product sections must form a vertical sequence`,
+          `${name}: cards do not overlap and have real detail destinations`,
         )
-        if (width >= 768) {
-          assert.equal(
+        assert.equal(
+          await evaluate(
+            `document.querySelectorAll('.portfolio-plane').length`,
+          ),
+          fixture.projects.length >= 2 && fixture.projects.length <= 4
+            ? fixture.projects.length
+            : 0,
+          `${name}: small catalogues have one plane per record`,
+        )
+        if (fixture.projects.length >= 2 && fixture.projects.length <= 4)
+          assert.ok(
             await evaluate(
-              `document.querySelectorAll('.project-index button').length`,
+              `document.querySelector('.portfolio-section .portfolio-heading h2').textContent.includes(${JSON.stringify(fixture.company.name)})`,
             ),
-            fixture.projects.length,
-            `${name}: project navigation must list every visible project`,
+            `${name}: portfolio uses current company identity`,
           )
-        }
 
         if (fixture !== real)
           assert.ok(
@@ -3130,14 +3257,14 @@ try {
             `document.querySelectorAll('.footer-languages a[hreflang]').length`,
           ),
           Object.keys(localeCopy).length,
-          'All original languages in footer',
+          'All supported languages in footer',
         )
         assert.equal(
           await evaluate(
-            `document.querySelectorAll('.site-header select').length`,
+            `document.querySelectorAll('.header-language select').length`,
           ),
-          0,
-          'Theme uses a direct toggle',
+          1,
+          'Header has one language control; theme is a direct toggle',
         )
         assert.equal(
           await evaluate(
@@ -3927,7 +4054,7 @@ try {
     await checkPage('Unfiltered project catalogue')
     assert.equal(
       await evaluate(
-        `document.querySelectorAll('.project-index button').length`,
+        `document.querySelectorAll('#projects [data-project-id] h3 a').length`,
       ),
       real.projects.length,
     )
@@ -3942,12 +4069,12 @@ try {
     )
     await until(`document.documentElement.dataset.theme === 'dark'`)
     await evaluate(
-      `document.querySelector('.footer-languages a[hreflang="ru"]').click(); true`,
+      `document.querySelector('.footer-languages a[hreflang="ar"]').click(); true`,
     )
     await until(
-      `document.documentElement.lang === 'ru' && document.querySelector('main h1').textContent === ${JSON.stringify(real.company.tagline)}`,
+      `document.documentElement.lang === 'ar' && document.querySelector('main h1').textContent === ${JSON.stringify(real.company.tagline)}`,
     )
-    await checkPage('Russian locale')
+    await checkPage('Arabic locale')
     await evaluate(
       `document.querySelector('.footer-languages a[hreflang="kk"]').click(); true`,
     )
@@ -3982,7 +4109,7 @@ try {
     )
     await screenshot('languages-360')
     console.log(
-      'All 52 interface languages preserve supplied content and fit a 360 px viewport',
+      'All four interface languages preserve supplied content and fit a 360 px viewport',
     )
     await rect(1440, 900)
     await evaluate(
@@ -4101,10 +4228,10 @@ try {
     )
     await screenshot('metrics-normal-1285')
     await evaluate(
-      `document.querySelector('.project-index-list button:nth-child(2)').click(); true`,
+      `document.querySelector('.portfolio-tabs button:nth-child(2)').click(); true`,
     )
     await until(
-      `document.querySelector('.project-index-list button:nth-child(2)').getAttribute('aria-current') === 'location'`,
+      `document.querySelector('.portfolio-tabs button:nth-child(2)').getAttribute('aria-selected') === 'true'`,
     )
     await evaluate(`location.hash='#/projects/soup-cli';true`)
     await until(
@@ -4219,6 +4346,7 @@ try {
       process.argv.includes('--cli-journey-only') ||
       process.argv.includes('--platform-only') ||
       process.argv.includes('--workflow-motion-only') ||
+      process.argv.includes('--portfolio-only') ||
       process.argv.includes('--home-story-only') ||
       process.argv.includes('--about-drag-only') ||
       process.argv.includes('--about-only') ||

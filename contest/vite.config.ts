@@ -1,6 +1,5 @@
 import { defineConfig } from 'vite'
 import { readShowcaseSite } from './data/compose.ts'
-import interfaceCopy from './src/locale-copy.json' with { type: 'json' }
 import { readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { relative, join, sep } from 'node:path'
@@ -44,7 +43,6 @@ export default defineConfig({
   },
   define: {
     __LOCAL_IMAGES__: JSON.stringify(assets),
-    __DEFAULT_INTERFACE_COPY__: JSON.stringify(interfaceCopy.en),
   },
   server: {
     port: 3113,

@@ -1,4 +1,4 @@
-import { projectHref, safeHref } from './model.ts'
+import { safeHref } from './model.ts'
 import { localResourceHref, isArchiveHref } from './docs-routing.ts'
 import type { Project } from './model'
 import type { HomeShowcaseData } from './showcase-data'
@@ -23,7 +23,12 @@ export type HomeResource = {
   title: string
   href: string
   category: string
-  updated?: string
+  archived: boolean
+}
+
+/** Small catalogues can have one visual plane per real tool, never ghosts. */
+export function portfolioProjects(projects: readonly Project[]): Project[] {
+  return projects.length >= 2 && projects.length <= 4 ? [...projects] : []
 }
 
 export function homeResources(
@@ -33,27 +38,29 @@ export function homeResources(
   const sorted = [...projects].sort((a, b) =>
     (b.updated ?? '').localeCompare(a.updated ?? ''),
   )
-  const resources: HomeResource[] = sorted.map((project) => ({
-    project,
-    title: project.name,
-    href: projectHref(project.id),
-    category: project.category ?? 'Project',
-    updated: project.updated,
-  }))
-  const seen = new Set(resources.map((resource) => resource.href))
-  for (const project of projects) {
+  const resources: HomeResource[] = []
+  const seen = new Set<string>()
+  for (const project of sorted) {
     for (const link of project.links) {
-      if (!['docs', 'site'].includes(link.kind ?? '') || !link.label) continue
-      const href = scope
+      if (!['docs', 'site', 'paper'].includes(link.kind ?? '') || !link.label)
+        continue
+      const local = scope
         ? localResourceHref(link.url, scope, projects)
-        : safeHref(link.url)
-      if (!href || seen.has(href)) continue
+        : undefined
+      const href = local ?? safeHref(link.url)
+      if (!href || href.startsWith('#/projects/') || seen.has(href)) continue
       seen.add(href)
       resources.push({
         project,
         href,
         title: link.label,
-        category: isArchiveHref(href) ? 'Archived guide' : 'Documentation',
+        category:
+          link.kind === 'paper'
+            ? 'Research'
+            : link.kind === 'site'
+              ? 'Website'
+              : 'Documentation',
+        archived: isArchiveHref(href),
       })
     }
   }

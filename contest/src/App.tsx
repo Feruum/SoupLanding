@@ -29,24 +29,25 @@ import {
   LinkList,
   Paragraphs,
   Status,
-  glyphFor,
 } from './CatalogueContent'
 import { CopyCommand } from './CopyCommand'
 import { LazySectionBoundary } from './LazySectionBoundary'
-import { FooterLanguages, useLocale } from './locale'
-import { EcosystemDashboard, ProjectPopularity } from './PopularityPanel'
+import { FooterLanguages, HeaderLanguage, useLocale } from './locale'
+import { EcosystemDashboard, ProjectMetricRows } from './PopularityPanel'
 import { fieldGlyph } from './wordmark'
 import { OYU_GLYPH } from '../../src/soup/glyphs'
 import { Intro, jumpTo, useIntro } from './motion'
 import { SoupBowl } from '../../src/soup/SoupBowl'
 import FooterPixelWordmark from './FooterPixelWordmark'
 import FooterWorldPreview from './FooterWorldPreview'
-import { ProjectPreview } from './ProjectEvidence'
-import { heroScene, projectTone } from './product-hero'
+import { ProductMark } from './ProductMark'
+import { PortfolioStack } from './PortfolioStack'
+import { HomeEvidence } from './HomeEvidence'
+import { homeResources } from './home-story'
+import { projectTone } from './product-hero'
 import { docsHref, accessibleDocs } from './docs-routing'
 import { DocumentationScope, ProjectLinkScope } from './docs-context'
 import type * as CompanyPeopleComponents from './CompanyPeople'
-import type { PopularitySnapshot } from './popularity'
 import type * as AboutEditorialComponents from './AboutEditorial'
 import type * as HomeStoryComponents from './HomeStory'
 import { useScrollMotion } from '../../src/soup/motion/useScrollMotion'
@@ -431,22 +432,16 @@ function Header({
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <PixelIcon
-                    name={
-                      link.kind === 'github'
-                        ? 'github'
-                        : link.kind === 'community'
-                          ? /telegram|t\.me/i.test(
-                              `${link.label ?? ''} ${link.url}`,
-                            )
-                            ? 'arrowUpRight'
-                            : 'chat'
-                          : 'network'
-                    }
-                    size={18}
-                  />
+                  <PixelIcon name={communityIcon(link.url)} size={18} />
                 </a>
               ))}
+            <HeaderLanguage
+              onOpen={() => {
+                cancelClose()
+                setOpen(false)
+                closeMobile()
+              }}
+            />
             <button
               type="button"
               className="theme-control"
@@ -533,7 +528,7 @@ function Header({
                   }
                 >
                   <span className="mobile-project-icon">
-                    <PixelIcon name={glyphFor(project)} size={20} />
+                    <ProductMark project={project} />
                   </span>
                   <span className="mobile-project-text">
                     <strong lang="" dir="auto">
@@ -627,7 +622,7 @@ function Header({
                   >
                     <div className="mega-icon-row">
                       <span className="card-icon">
-                        <PixelIcon name={glyphFor(project)} size={20} />
+                        <ProductMark project={project} />
                       </span>
                       <PixelIcon name="arrowRight" />
                     </div>
@@ -905,7 +900,7 @@ function EcosystemPreview({
             onFocus={() => setHovered(p)}
             onBlur={() => setHovered(undefined)}
           >
-            <PixelIcon name={glyphFor(p)} />
+            <ProductMark project={p} />
             <span className="ecosystem-map-copy">
               <strong lang="" dir="auto">
                 {p.name}
@@ -925,7 +920,7 @@ function EcosystemPreview({
 }
 
 function CompanyTeaser({ site }: { site: Site }) {
-  const { company, projects } = site
+  const { company } = site
   const { copy } = useLocale()
   return (
     <section className="company-teaser" id="company-preview">
@@ -944,7 +939,14 @@ function CompanyTeaser({ site }: { site: Site }) {
           {copy.about} <PixelIcon name="arrowRight" />
         </a>
       </div>
-      <EcosystemPreview company={company} projects={projects} />
+      {company.links.length > 0 && (
+        <div className="company-teaser-community">
+          <p className="eyebrow" dir="auto">
+            {copy.footerCommunity}
+          </p>
+          <LinkList links={company.links} icons />
+        </div>
+      )}
     </section>
   )
 }
@@ -1107,21 +1109,11 @@ const companyMotion: readonly ScrollGroup[] = [
   },
 ]
 
-function ProjectCard({
-  project,
-  snapshot,
-}: {
-  project: Project
-  snapshot?: PopularitySnapshot
-}) {
-  const hasPreview =
-    Boolean(project.showcase?.preview) && heroScene(project).kind !== 'generic'
+function ProjectCard({ project }: { project: Project }) {
+  const { copy } = useLocale()
   return (
     <article
-      className={
-        'project-card showcase-project' +
-        (hasPreview ? '' : ' showcase-text-only catalogue-card-compact')
-      }
+      className="project-card showcase-project catalogue-card-compact"
       data-tone={projectTone(project)}
       id={`showcase-${project.id}`}
       data-project-id={project.id}
@@ -1130,13 +1122,13 @@ function ProjectCard({
       <div className="project-copy">
         <div className="card-header">
           <span className="card-icon">
-            <PixelIcon name={glyphFor(project)} size={22} />
+            <ProductMark project={project} />
           </span>
           <div className="card-badges">
             <Status project={project} />
             {project.featured && (
-              <span className="featured">
-                <span aria-hidden="true">✦</span> Featured
+              <span className="featured" lang="en">
+                Featured
               </span>
             )}
           </div>
@@ -1152,9 +1144,10 @@ function ProjectCard({
         <CatalogueSummary project={project} className="card-summary" />
         {project.audience && (
           <div className="audience">
-            <PixelIcon name="users" size={18} />
             <div>
-              <span className="meta-label">Who it's for</span>
+              <span className="meta-label" lang="en">
+                Who it's for
+              </span>
               <p lang="" dir="auto">
                 {project.audience}
               </p>
@@ -1166,129 +1159,20 @@ function ProjectCard({
             {project.status_note}
           </p>
         )}
-        <ProjectPopularity project={project} snapshot={snapshot} />
         <a
           className="button secondary project-explore"
           href={projectHref(project.id)}
-          aria-label={`Explore ${project.name}`}
         >
-          Explore project <PixelIcon name="arrowRight" />
+          <span dir="auto">{copy.exploreProject}</span>
+          <span className="sr-only">: {project.name}</span>
+          <PixelIcon name="arrowRight" />
         </a>
       </div>
-      {hasPreview && <ProjectPreview project={project} />}
     </article>
   )
 }
 
-function ProjectIndex({ projects }: { projects: Project[] }) {
-  const [active, setActive] = useState<string>()
-  const index = useRef<HTMLElement>(null)
-  useEffect(() => {
-    const cards = projects.flatMap((project) => {
-      const node = document.getElementById(`showcase-${project.id}`)
-      return node ? [{ id: project.id, node }] : []
-    })
-    let frame = 0
-    const update = () => {
-      frame = 0
-      const header =
-        document.querySelector('.site-header')?.getBoundingClientRect()
-          .bottom ?? 0
-      const indexHeight = matchMedia('(max-width: 767px)').matches
-        ? (index.current?.getBoundingClientRect().height ?? 0)
-        : 0
-      // Use the actual visible scroll line, not percentage root margins
-      // (vertical percentages in IntersectionObserver are width-relative).
-      const line = header + indexHeight + 20
-      let current = cards[0]?.id
-      for (const card of cards) {
-        if (card.node.getBoundingClientRect().top > line) break
-        current = card.id
-      }
-      setActive(current)
-    }
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update)
-    }
-    schedule()
-    window.addEventListener('scroll', schedule, { passive: true })
-    window.addEventListener('resize', schedule)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule)
-      window.removeEventListener('resize', schedule)
-    }
-  }, [projects])
-  function jump(id: string) {
-    const target = document.getElementById(`showcase-${id}`)
-    if (!target) return
-    setActive(id)
-    target.scrollIntoView({
-      block: 'start',
-      inline: 'nearest',
-      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
-        ? 'auto'
-        : 'smooth',
-    })
-    target.querySelector('h3')?.focus({ preventScroll: true })
-  }
-  return (
-    <aside
-      ref={index}
-      className="project-index"
-      aria-label="Project navigation"
-      lang="en"
-    >
-      <p className="meta-label">Projects //</p>
-      <div className="project-index-list">
-        {projects.map((project) => (
-          <button
-            key={project.id}
-            type="button"
-            data-tone={projectTone(project)}
-            aria-current={
-              (active ?? projects[0]?.id) === project.id
-                ? 'location'
-                : undefined
-            }
-            onClick={() => jump(project.id)}
-          >
-            <PixelIcon name={glyphFor(project)} size={18} />
-            <span lang="" dir="auto">
-              {project.name}
-            </span>
-            <PixelIcon name="arrowRight" />
-          </button>
-        ))}
-      </div>
-      <label className="project-jump">
-        <span className="sr-only">Jump to project</span>
-        <select
-          value={
-            projects.some((p) => p.id === active)
-              ? active
-              : (projects[0]?.id ?? '')
-          }
-          onChange={(event) => jump(event.target.value)}
-        >
-          {projects.map((p) => (
-            <option key={p.id} value={p.id} lang="" dir="auto">
-              {p.category ? `${p.name} · ${p.category}` : p.name}
-            </option>
-          ))}
-        </select>
-      </label>
-    </aside>
-  )
-}
-
-function ProjectCatalogue({
-  projects,
-  snapshot,
-}: {
-  projects: Project[]
-  snapshot?: PopularitySnapshot
-}) {
+function ProjectCatalogue({ projects }: { projects: Project[] }) {
   const { copy } = useLocale()
   const [filters, setFilters] = useState<Filters>(emptyFilters)
   const visible = filterProjects(projects, filters)
@@ -1302,9 +1186,7 @@ function ProjectCatalogue({
       id="projects"
       className="wrap catalogue section"
       data-compact={large}
-      data-preview-mode={
-        projects.some((p) => p.showcase?.preview) ? 'rich' : 'summary'
-      }
+      data-preview-mode="summary"
     >
       <div className="section-head">
         <div>
@@ -1377,14 +1259,9 @@ function ProjectCatalogue({
       )}
       {visible.length ? (
         <div className="project-showcase">
-          <ProjectIndex projects={visible} />
           <div className="project-sequence">
             {visible.map((project) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                snapshot={snapshot}
-              />
+              <ProjectCard key={project.id} project={project} />
             ))}
           </div>
         </div>
@@ -1411,7 +1288,7 @@ const showcaseMotion: readonly ScrollGroup[] = [
     kind: 'text-mask',
   },
   {
-    selector: '.project-preview, .ecosystem-preview',
+    selector: '.ecosystem-preview',
     kind: 'horizontal-wipe',
     delay: 60,
   },
@@ -1425,31 +1302,35 @@ function Home({
 }) {
   const root = useRef<HTMLDivElement>(null)
   useScrollMotion(root, showcaseMotion, location.hash === '#/')
-  const extended = story && site.showcase?.home
   return (
-    <div ref={root}>
+    <div ref={root} className="home-page">
       <Hero company={site.company} projects={site.projects} />
-      <ProjectCatalogue
-        projects={site.projects}
-        snapshot={site.showcase?.popularity}
-      />
-      {extended && story && (
-        <LazySectionBoundary label="workflow">
-          <story.HomeWorkflow site={site} />
-          <story.HomePlatform site={site} />
-        </LazySectionBoundary>
-      )}
+      <ProjectCatalogue projects={site.projects} />
+      <HomeEvidence projects={site.projects} />
       <EcosystemDashboard
         projects={site.projects}
         snapshot={site.showcase?.popularity}
       />
-      {extended && story ? (
+      <ProjectMetricRows
+        projects={site.projects}
+        snapshot={site.showcase?.popularity}
+      />
+      <PortfolioStack
+        projects={site.projects}
+        companyName={site.company.name}
+        home={site.showcase?.home}
+      />
+      {story && site.showcase?.home && (
+        <LazySectionBoundary label="quickstart">
+          <story.HomePlatform site={site} />
+        </LazySectionBoundary>
+      )}
+      {story && (
         <LazySectionBoundary label="resources">
           <story.HomeResourceCarousel site={site} />
         </LazySectionBoundary>
-      ) : (
-        <CompanyTeaser site={site} />
       )}
+      <CompanyTeaser site={site} />
     </div>
   )
 }
@@ -1503,9 +1384,10 @@ export default function App() {
         // Resolve expanded homepage sections with the catalogue. Showing the
         // footer before this content exists can move it thousands of pixels
         // after someone has intentionally pressed Play (notably on WebKit).
-        const story = parsed.showcase?.home
-          ? await import('./HomeStory').catch(() => undefined)
-          : undefined
+        const story =
+          parsed.showcase?.home || homeResources(parsed.projects).length
+            ? await import('./HomeStory').catch(() => undefined)
+            : undefined
         if (!controller.signal.aborted) {
           setHomeStory(story)
           setSite(parsed)

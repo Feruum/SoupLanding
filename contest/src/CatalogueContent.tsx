@@ -6,21 +6,6 @@ import { isArchiveHref } from './docs-routing'
 import { catalogueSummary, safeHref, statusLabel } from './model'
 import type { DataLink, Project } from './model'
 
-const categoryGlyphs: Record<string, PixelIconName> = {
-  'developer tool': 'terminal',
-  research: 'layers',
-  'desktop app': 'monitor',
-  security: 'shield',
-  service: 'network',
-}
-
-export function glyphFor(project: Project): PixelIconName {
-  const category = project.category?.toLowerCase() ?? ''
-  return Object.hasOwn(categoryGlyphs, category)
-    ? categoryGlyphs[category]
-    : 'layers'
-}
-
 export function Paragraphs({
   value,
   className,

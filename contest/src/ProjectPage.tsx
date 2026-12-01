@@ -1,16 +1,11 @@
 import './ProductHeroLab.css'
 import { lazy, Suspense, useContext, useEffect, useRef, useState } from 'react'
+import { ProductMark } from './ProductMark'
 import { PixelIcon } from '../../src/soup/PixelIcon'
 import type { PixelIconName } from '../../src/soup/PixelIcon'
 import { useScrollMotion } from '../../src/soup/motion/useScrollMotion'
 import type { ScrollGroup } from '../../src/soup/motion/scroll-motion'
-import {
-  ExternalLink,
-  LinkList,
-  Paragraphs,
-  Status,
-  glyphFor,
-} from './CatalogueContent'
+import { ExternalLink, LinkList, Paragraphs, Status } from './CatalogueContent'
 import { CopyCommand } from './CopyCommand'
 import { LazySectionBoundary } from './LazySectionBoundary'
 import { DocumentationScope, ProjectLinkScope } from './docs-context'
@@ -364,7 +359,7 @@ export default function ProjectPage({
           <div className="product-hero-meta">
             <div className="product-identity">
               <div className="product-mark">
-                <PixelIcon name={glyphFor(project)} size={24} />
+                <ProductMark project={project} />
               </div>
               {project.tagline && (
                 <span lang="" dir="auto">

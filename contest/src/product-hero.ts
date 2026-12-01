@@ -104,6 +104,19 @@ export function projectTone(project: Project): HeroKind {
   }
 }
 
+/** A single presentation identity is shared by all product surfaces. */
+const identityGlyphs = {
+  terminal: 'terminal',
+  layers: 'layers',
+  workspace: 'monitor',
+  shield: 'shield',
+  generic: undefined,
+} as const
+export function projectIdentity(project: Project) {
+  const tone = projectTone(project)
+  return { tone, glyph: identityGlyphs[tone] }
+}
+
 /** A scene alone selects its style; a usable stage also needs its inputs. */
 export function hasInteractiveHero(project: Project): boolean {
   const scene = heroScene(project)

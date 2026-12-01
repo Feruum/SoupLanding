@@ -8,6 +8,7 @@ import './pages.css'
 import './ProjectCatalogue.css'
 import App from './App'
 import './SiteFrame.css'
+import './HomeRedesign.css'
 import { LocaleProvider } from './locale'
 
 createRoot(document.getElementById('root')!).render(

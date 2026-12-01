@@ -360,6 +360,28 @@ async function homeCheck(label) {
         `${label}: exact status note ${p.id}`,
       )
   }
+  assert.equal(
+    await evaluate('document.querySelectorAll(".portfolio-plane").length'),
+    site.projects.length >= 2 && site.projects.length <= 4
+      ? site.projects.length
+      : 0,
+    `${label}: exactly one portfolio plane per project in small catalogues`,
+  )
+  if (site.projects.length >= 2 && site.projects.length <= 4)
+    assert.ok(
+      await evaluate(
+        `document.querySelector('.portfolio-section .portfolio-heading h2').textContent.includes(${JSON.stringify(site.company.name)})`,
+      ),
+      `${label}: current company in portfolio heading`,
+    )
+
+  assert.equal(
+    await evaluate(
+      'document.querySelectorAll(".header-language select option").length',
+    ),
+    4,
+    `${label}: four language choices`,
+  )
   if (!site.showcase) {
     assert.equal(
       await evaluate(
@@ -369,11 +391,6 @@ async function homeCheck(label) {
       `${label}: unexpected showcase blocks without extension`,
     )
   } else {
-    if (site.showcase.home?.modules.length)
-      assert.ok(
-        await evaluate('!!document.querySelector(".workflow-section")'),
-        `${label}: supplied workflow not shown`,
-      )
     if (site.showcase.home?.platformExamples?.length)
       assert.ok(
         await evaluate('!!document.querySelector(".platform-section")'),

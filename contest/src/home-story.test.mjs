@@ -16,7 +16,7 @@ const extra = JSON.parse(
     'utf8',
   ),
 )
-const archiveScope = new Set(['getting-started', 'layer-streaming'])
+const archiveScope = new Set(['getting-started', 'layer-streaming', 'paper'])
 test('home modules require explicit runtime data and preserve configured relationship labels', () => {
   assert.deepEqual(
     homeModules(site.projects, extra.home).map((m) => m.project.id),
@@ -32,11 +32,10 @@ test('home modules require explicit runtime data and preserve configured relatio
 
 test('resource slides use actual project routes, dates and safe documentation URLs', () => {
   const resources = homeResources(site.projects, archiveScope)
-  assert.equal(resources[0].project.id, 'soup-wall')
-  assert.equal(resources[0].updated, '2026-11-28')
+  assert.ok(resources.every((r) => !r.href.startsWith('#/projects/')))
   assert.ok(
-    site.projects.every((p) =>
-      resources.some((r) => r.href === '#/projects/' + p.id),
+    resources.some(
+      (r) => r.category === 'Research' && r.title === 'Paper' && r.archived,
     ),
   )
   assert.ok(resources.some((r) => r.href === '#/docs/getting-started'))

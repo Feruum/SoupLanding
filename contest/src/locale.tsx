@@ -1,140 +1,150 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { getFooterGroups, soupLocales } from '../../src/soup/locales'
-import type translations from './locale-copy.json'
+import { PixelIcon } from '../../src/soup/PixelIcon'
+import translations from './locale-copy.json'
+import {
+  defaultLanguage,
+  isLanguage,
+  languageOptions,
+  languageStorageKey,
+  resolveLanguage,
+} from './locale-settings'
+import type { Language } from './locale-settings'
 
-type Language = keyof typeof translations
-declare const __DEFAULT_INTERFACE_COPY__: (typeof translations)['en']
-const defaultCopy = __DEFAULT_INTERFACE_COPY__
-const defaultLanguage: Language = 'en'
-const key = 'contest-language'
-
-function isLanguage(value: string | null): value is Language {
-  return value !== null && Object.hasOwn(soupLocales, value)
-}
-
-function readLanguage(): Language {
-  const parameter = new URLSearchParams(location.search).get('lang')
-  if (isLanguage(parameter)) return parameter
+function readStored(): string | null {
   try {
-    const stored = localStorage.getItem(key)
-    if (isLanguage(stored)) return stored
+    return localStorage.getItem(languageStorageKey)
   } catch {
-    /* URL selection still works without storage. */
+    return null
   }
-  return defaultLanguage
 }
-
-const LocaleContext = createContext({
-  language: defaultLanguage as Language,
-  copy: defaultCopy,
-  select: (_language: Language) => {},
-})
-
-export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [selected, setSelected] = useState(readLanguage)
-  const [dictionary, setDictionary] = useState<typeof translations>()
-  const language =
-    selected === defaultLanguage || dictionary ? selected : defaultLanguage
-  useEffect(() => {
-    if (selected === defaultLanguage || dictionary) return
-    let current = true
-    import('./locale-copy.json').then(
-      ({ default: labels }) => {
-        if (current) setDictionary(labels)
-      },
-      () => {
-        if (current) setSelected(defaultLanguage)
-      },
-    )
-    return () => {
-      current = false
-    }
-  }, [selected, dictionary])
-  useEffect(() => {
-    document.documentElement.lang = language
-  }, [language])
-  function select(next: Language) {
-    setSelected(next)
+function readLanguage(): Language {
+  return resolveLanguage(
+    new URLSearchParams(location.search).get('lang'),
+    readStored(),
+  )
+}
+function persistLanguage(next: Language, updateUrl = true) {
+  if (updateUrl) {
     const url = new URL(location.href)
     url.searchParams.set('lang', next)
     history.replaceState(history.state, '', url)
-    try {
-      localStorage.setItem(key, next)
-    } catch {
-      /* optional persistence */
+  }
+  try {
+    localStorage.setItem(languageStorageKey, next)
+  } catch {
+    /* optional persistence */
+  }
+}
+const LocaleContext = createContext({
+  language: defaultLanguage as Language,
+  copy: translations.en,
+  select: (_language: Language) => {},
+})
+export function LocaleProvider({ children }: { children: ReactNode }) {
+  const [language, setLanguage] = useState(readLanguage)
+  useEffect(() => {
+    document.documentElement.lang = language
+    const parameter = new URLSearchParams(location.search).get('lang')
+    // Canonicalize removed links/storage without changing the current hash.
+    if (parameter !== null) persistLanguage(language, parameter !== language)
+    else if (readStored() !== null && !isLanguage(readStored()))
+      persistLanguage(language, false)
+  }, [language])
+  useEffect(() => {
+    const syncLocation = () => {
+      const next = readLanguage()
+      setLanguage(next)
+      const parameter = new URLSearchParams(location.search).get('lang')
+      if (parameter !== null) persistLanguage(next, parameter !== next)
     }
+    window.addEventListener('popstate', syncLocation)
+    return () => window.removeEventListener('popstate', syncLocation)
+  }, [])
+  function select(next: Language) {
+    setLanguage(next)
+    persistLanguage(next)
   }
   return (
     <LocaleContext.Provider
-      value={{ language, copy: dictionary?.[language] ?? defaultCopy, select }}
+      value={{ language, copy: translations[language], select }}
     >
       {children}
     </LocaleContext.Provider>
   )
 }
-
 export const useLocale = () => useContext(LocaleContext)
 
-/** Original 52-language registry, in native labels and writing-system groups. */
+/** Native picker: keyboard/touch support without another dropdown state machine. */
+export function HeaderLanguage({ onOpen }: { onOpen?: () => void }) {
+  const { language, copy, select } = useLocale()
+  return (
+    <label className="header-language" title={copy.language}>
+      <PixelIcon name="globe" size={16} />
+      <span className="sr-only">{copy.language}</span>
+      <select
+        aria-label={copy.language}
+        value={language}
+        lang={language}
+        onPointerDown={onOpen}
+        onChange={(event) => {
+          if (isLanguage(event.target.value)) {
+            onOpen?.()
+            select(event.target.value)
+          }
+        }}
+      >
+        {languageOptions.map(({ code, name, direction }) => (
+          <option key={code} value={code} lang={code} dir={direction}>
+            {name}
+          </option>
+        ))}
+      </select>
+    </label>
+  )
+}
+
 export function FooterLanguages() {
   const { language, copy, select } = useLocale()
   return (
     <nav className="footer-languages wrap" aria-label={copy.language}>
-      <div className="footer-language-heading">
-        <h2>{copy.language}</h2>
-        <span>{Object.keys(soupLocales).length}</span>
-      </div>
-      <div className="footer-language-groups">
-        {getFooterGroups(language).map((group) => (
-          <div
-            key={group.script}
-            className="footer-language-group"
-            data-large={group.locales.length > 4}
-          >
-            <h3>{group.label}</h3>
-            <ul>
-              {group.locales
-                .filter((locale) => isLanguage(locale.code))
-                .map((locale) => {
-                  const code = locale.code as Language
-                  const href = new URL(location.href)
-                  href.searchParams.set('lang', code)
-                  return (
-                    <li key={code}>
-                      <a
-                        href={`${href.search}${href.hash}`}
-                        hrefLang={code}
-                        lang={code}
-                        dir={
-                          soupLocales[code].direction === 'rtl' ? 'rtl' : 'ltr'
-                        }
-                        aria-current={language === code ? 'true' : undefined}
-                        onClick={(event) => {
-                          if (
-                            event.metaKey ||
-                            event.ctrlKey ||
-                            event.shiftKey ||
-                            event.altKey
-                          )
-                            return
-                          event.preventDefault()
-                          select(code)
-                          window.scrollTo({ top: 0, behavior: 'instant' })
-                          document
-                            .getElementById('main')
-                            ?.focus({ preventScroll: true })
-                        }}
-                      >
-                        {locale.name}
-                      </a>
-                    </li>
+      <h2 className="footer-language-label" dir="auto">
+        {copy.language}
+      </h2>
+      <ul>
+        {languageOptions.map(({ code, name, direction }) => {
+          const href = new URL(location.href)
+          href.searchParams.set('lang', code)
+          return (
+            <li key={code}>
+              <a
+                href={`${href.search}${href.hash}`}
+                hrefLang={code}
+                lang={code}
+                dir={direction}
+                aria-current={language === code ? 'true' : undefined}
+                onClick={(event) => {
+                  if (
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey
                   )
-                })}
-            </ul>
-          </div>
-        ))}
-      </div>
+                    return
+                  event.preventDefault()
+                  select(code)
+                  document
+                    .getElementById('main')
+                    ?.focus({ preventScroll: true })
+                  window.scrollTo({ top: 0, behavior: 'instant' })
+                }}
+              >
+                {name}
+              </a>
+            </li>
+          )
+        })}
+      </ul>
     </nav>
   )
 }

@@ -470,28 +470,38 @@ async function run() {
         'desktop current-route menu focus',
       )
     }
-    await click('.footer-languages a[hreflang="ru"]')
+    await click('.footer-languages a[hreflang="ar"]')
     await until(
-      `document.documentElement.lang==='ru' && document.activeElement===document.querySelector('main') && scrollY===0`,
+      `document.documentElement.lang==='ar' && document.activeElement===document.querySelector('main') && scrollY===0`,
       'locale focus',
     )
     assert.ok(
       await E(
         `['.skip-link','.about-team-cta','.company-mission .eyebrow','.footer-sandbox'].every(selector=>document.querySelector(selector)?.closest('[lang]')?.lang==='en')`,
       ),
-      'Untranslated controls retain English language in Russian interface',
+      'Untranslated controls retain English language in Arabic interface',
     )
     await click('.footer-languages a[hreflang="en"]')
     await until(`document.documentElement.lang==='en'`)
     await open('#/docs', '.docs-intro h1')
-    await click('.docs-intro-actions button')
-    await click('.docs-library .docs-search input')
+    // The search moved from the archive grid to DocsOverview before this redesign.
+    // Search first; the Browse button scrolls to the library rather than opening search.
+    await click('.docs-intro .docs-search input')
     await type('zzzznonesuch')
     await until(
       `document.querySelector('.docs-results-count').textContent.includes('0 of')`,
       'no matching docs',
     )
     await shot('docs-no-results-' + width)
+    await click('.docs-search-clear')
+    await until(
+      `document.querySelector('.docs-intro .docs-search input').value===''`,
+    )
+    await click('.docs-intro-actions button')
+    await until(
+      `document.activeElement===document.querySelector('#docs-library h2')`,
+      'Browse guides focuses archive heading',
+    )
     await open('#/docs/getting-started', '.docs-article h1')
     if (dim.w <= 767) {
       await click('.docs-mobile-bar button')
