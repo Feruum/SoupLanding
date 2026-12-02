@@ -54,16 +54,17 @@
 }
 .soup-about-editorial .company-editorial-cover h1 {
   font: 600 clamp(44px, 5.6vw, 82px)/1.04 var(--font-sans);
-  letter-spacing: -0.06em;
+  letter-spacing: -0.045em;
   max-width: 19ch;
 }
 .about-headline-accent {
   color: #d77755;
 }
 .soup-about-editorial .company-cover-tagline {
-  max-width: 62ch;
+  max-width: min(100%, 43em);
   font-size: clamp(16px, 1.55vw, 22px);
   line-height: 1.55;
+  text-wrap: balance;
 }
 .soup-about-editorial .company-cover-main {
   gap: 22px;

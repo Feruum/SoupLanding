@@ -1,5 +1,5 @@
 /* The contest catalogue keeps the original landing's warm terminal palette,
-   Geist typography, square geometry and pixel ornaments. */
+   Onest typography, square geometry and pixel ornaments. */
 :root {
   color-scheme: dark;
   --bg: #0a0a0a;
@@ -19,7 +19,7 @@
   --beta: #efc17d;
   --development: #c9b0ed;
   --archived: #b0a8a1;
-  --font-sans: 'Geist Variable', 'Segoe UI', sans-serif;
+  --font-sans: 'Onest Variable', 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'Cascadia Mono', monospace;
   --gutter: clamp(20px, 4.5vw, 64px);
 }
