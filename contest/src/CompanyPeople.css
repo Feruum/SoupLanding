@@ -110,6 +110,38 @@
 .team-person:hover {
   background: var(--surface);
 }
+.team-person.team-ranked-contributor {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  padding: 12px 16px;
+}
+.team-contributor-source,
+.team-contributor-account {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 12px/1.35 var(--font-mono);
+}
+.team-contributor-account {
+  min-width: 0;
+}
+.team-contributor-account strong {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.team-contributor-source svg,
+.team-contributor-account svg {
+  flex: none;
+}
+.team-commit-total {
+  color: var(--muted);
+  flex: none;
+  font: 12px/1.35 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
 .team-person:last-child {
   border-inline-end: 0;
 }

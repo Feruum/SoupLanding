@@ -538,9 +538,11 @@ async function selectFeature(index) {
 }
 async function checkAboutSections(label) {
   assert.equal(
-    await evaluate(`document.querySelectorAll('.team-group-label a').length`),
-    0,
-    `${label}: no redundant external links in team headings`,
+    await evaluate(
+      `document.querySelector('.team-contributor-source')?.getAttribute('href')`,
+    ),
+    real.showcase.team.contributorsSource,
+    `${label}: contributor ranking links to its source`,
   )
   await until(`!!document.querySelector('.company-mission')`)
   await until(`!!document.querySelector('.about-emblem')`)
@@ -627,10 +629,15 @@ async function checkAboutSections(label) {
     ),
     2,
   )
-  assert.ok(
+  assert.deepEqual(
     await evaluate(
-      `document.querySelectorAll('.company-team .team-person[data-group="contributor"]').length >= 4`,
+      `Array.from(document.querySelectorAll('.team-ranked-contributor'), link => [link.getAttribute('href'), Number(link.dataset.commits)])`,
     ),
+    real.showcase.team.contributors.map((person) => [
+      person.links[0].url,
+      person.commits,
+    ]),
+    `${label}: 40 ranked GitHub links display in snapshot order`,
   )
   await contains('Rafik Mamedov', label)
   await contains('Alpamys Makazhan', label)
@@ -674,7 +681,7 @@ async function checkAboutSections(label) {
     await screenshot(`about-${section}-${label}`)
   }
   await evaluate(
-    `document.querySelector('.team-contributors').scrollIntoView({block:'center',behavior:'instant'});true`,
+    `document.querySelector('.team-contributors').scrollIntoView({block:'start',behavior:'instant'});true`,
   )
   await until(
     `[...document.querySelectorAll('.company-team img')].every(img => img.complete && img.naturalWidth > 0)`,
@@ -3795,7 +3802,8 @@ try {
       await evaluate(
         `document.querySelectorAll('.team-person[data-soup-reveal="pending"]').length`,
       ),
-      6,
+      real.showcase.team.founders.length +
+        real.showcase.team.contributors.length,
     )
     assert.equal(
       await evaluate(
@@ -3909,6 +3917,22 @@ try {
     console.log(
       'About mission, team, contribution, local portraits, responsive layout and replacement catalogue: passed',
     )
+    data = real
+    await rect(360, 800)
+    for (const [locale, country] of [
+      ['en', 'Kazakhstan'],
+      ['zh-CN', '哈萨克斯坦'],
+      ['ar', 'كازاخستان'],
+      ['kk', 'Қазақстан'],
+    ]) {
+      await command('Page.navigate', { url: 'about:blank' })
+      await command('Page.navigate', { url: `${base}?lang=${locale}#/about` })
+      await until(
+        `document.documentElement.lang === '${locale}' && ['.company-page h1', '.company-mission .prose', '.team-heading'].every(selector => document.querySelector(selector)?.textContent.includes('${country}'))`,
+      )
+      await checkPage(`About Kazakhstan copy in ${locale}`)
+    }
+    console.log('About Kazakhstan copy appears in all four interface languages')
   } else {
     for (const [name, fixture] of [
       ['real', real],

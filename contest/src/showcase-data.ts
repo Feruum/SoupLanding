@@ -99,7 +99,8 @@ export type HomeShowcaseData = {
 export type Person = {
   name: string
   role: string
-  note: string
+  note?: string
+  commits?: number
   avatar?: string
   links: { label: string; url: string }[]
   source?: string
@@ -107,6 +108,7 @@ export type Person = {
 export type TeamShowcaseData = {
   founders: Person[]
   contributors: Person[]
+  contributorsSource?: string
   description: string
   join?: {
     title: string
@@ -127,7 +129,7 @@ export type SiteShowcaseData = {
   version: 1
   home?: HomeShowcaseData
   team?: TeamShowcaseData
-  about?: { title?: string; mission?: string }
+  about?: { title?: string; mission?: string; description?: string }
   archive?: ArchiveDescriptor
   popularity?: PopularitySnapshot
   decorations?: { world: boolean }
@@ -597,11 +599,15 @@ function normalizePerson(
   local: readonly string[],
 ): Person | undefined {
   const v = record(x),
-    fields = needed(v, ['name', 'role', 'note']),
+    fields = needed(v, ['name', 'role']),
+    note = text(v.note),
+    commits = nonnegative(v.commits),
     avatar = text(v.avatar)
-  if (!fields) return undefined
+  if (!fields || (!note && !commits)) return undefined
   return {
     ...fields,
+    note,
+    commits,
     avatar:
       avatar && local.includes('images/team/' + avatar + '.webp')
         ? avatar
@@ -633,6 +639,7 @@ function normalizeTeam(
     description,
     founders,
     contributors,
+    contributorsSource: webUrl(v.contributorsSource),
     join: joinFields && {
       ...joinFields,
       contributeUrl: webUrl(join.contributeUrl),
@@ -728,7 +735,9 @@ export function normalizeShowcaseData(
     projects: normalizedProjects,
     home: normalizeHome(v.home, ids),
     team: normalizeTeam(v.team, local),
-    about: selected(optional(record(v.about), ['title', 'mission'])),
+    about: selected(
+      optional(record(v.about), ['title', 'mission', 'description']),
+    ),
     archive: normalizeArchive(v.archive, ids),
     popularity: normalizePopularity(v.popularity),
     decorations: world === undefined ? undefined : { world },

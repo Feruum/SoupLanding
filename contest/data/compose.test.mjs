@@ -61,6 +61,24 @@ test('the live composer reads the refreshed snapshot and shipped archive manifes
     manifest.documents.map((doc) => doc.slug),
   )
   const parsed = parseSite(composed)
+  assert.equal(parsed.showcase.about.title, 'AI tools built in Kazakhstan')
+  assert.match(parsed.showcase.about.description, /based in Kazakhstan/)
+  assert.match(parsed.showcase.team.description, /Based in Kazakhstan/)
+  const contributors = parsed.showcase.team.contributors
+  assert.equal(contributors.length, 40)
+  assert.equal(
+    new Set(contributors.map((person) => person.name.toLowerCase())).size,
+    40,
+  )
+  assert.ok(
+    contributors.every(
+      (person, index) =>
+        person.commits > 0 &&
+        (!index || contributors[index - 1].commits >= person.commits) &&
+        person.links[0].url === `https://github.com/${person.name}` &&
+        person.name.toLowerCase() !== 'makazhanalpamys',
+    ),
+  )
   assert.equal(parsed.showcase.archive.slugs.length, 131)
   assert.equal(parsed.showcase.home.modules.length, 4)
   assert.equal(parsed.projects.filter((p) => p.showcase.scene).length, 4)

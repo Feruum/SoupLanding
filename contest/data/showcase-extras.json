@@ -146,57 +146,8 @@
         "source": "https://trysoup.dev/about"
       }
     ],
-    "contributors": [
-      {
-        "name": "Salil Mhatre",
-        "role": "Open-source contributor",
-        "note": "CLI tooling, diagnostics and Docker support.",
-        "links": [
-          {
-            "label": "GitHub",
-            "url": "https://github.com/Deadpool2000"
-          }
-        ],
-        "source": "https://github.com/MakazhanAlpamys/Soup/blob/main/CONTRIBUTORS.md"
-      },
-      {
-        "name": "Chinmaya Sahu",
-        "role": "Open-source contributor",
-        "note": "Training examples, recipes and tests.",
-        "links": [
-          {
-            "label": "GitHub",
-            "url": "https://github.com/csking101"
-          }
-        ],
-        "source": "https://github.com/MakazhanAlpamys/Soup/blob/main/CONTRIBUTORS.md"
-      },
-      {
-        "name": "Darsh",
-        "role": "Open-source contributor",
-        "note": "Model training and vocabulary support.",
-        "links": [
-          {
-            "label": "GitHub",
-            "url": "https://github.com/CODING-DARSH"
-          }
-        ],
-        "source": "https://github.com/MakazhanAlpamys/Soup/blob/main/CONTRIBUTORS.md"
-      },
-      {
-        "name": "Srinivasan R",
-        "role": "Open-source contributor",
-        "note": "Training recipes, configuration and tests.",
-        "links": [
-          {
-            "label": "GitHub",
-            "url": "https://github.com/Srinivasan8888"
-          }
-        ],
-        "source": "https://github.com/MakazhanAlpamys/Soup/blob/main/CONTRIBUTORS.md"
-      }
-    ],
-    "description": "Based in Astana, with contributors around the world.",
+    "contributors": true,
+    "description": "Based in Kazakhstan, with contributors around the world.",
     "join": {
       "title": "Contribute to Soup",
       "description": "Tell us what you’d like to work on, or contribute to an open-source project.",
@@ -209,7 +160,8 @@
     }
   },
   "about": {
-    "title": "AI tools built in Astana",
+    "title": "AI tools built in Kazakhstan",
+    "description": "Soup builds free, open-source tools for working with AI models on your own computer: teach a model a new skill from your examples, check its answers, run it, and keep the apps and agents built on it under control.\n\nSoup is made by MePlay, Inc., a Delaware corporation. The team is based in Kazakhstan.",
     "mission": "Train and run AI locally"
   },
   "archive": {

@@ -1,0 +1,167 @@
+{
+  "source": "https://github.com/MakazhanAlpamys/Soup/graphs/contributors",
+  "api": "https://api.github.com/repos/MakazhanAlpamys/Soup/contributors?per_page=100",
+  "retrieved": "2026-12-02",
+  "contributors": [
+    {
+      "login": "Nari-Ab",
+      "commits": 173
+    },
+    {
+      "login": "kok-o",
+      "commits": 122
+    },
+    {
+      "login": "Srinivasan8888",
+      "commits": 88
+    },
+    {
+      "login": "Amix29",
+      "commits": 77
+    },
+    {
+      "login": "abdulwaarith0",
+      "commits": 62
+    },
+    {
+      "login": "taljeon",
+      "commits": 60
+    },
+    {
+      "login": "ybai08",
+      "commits": 46
+    },
+    {
+      "login": "Faisal-Fayaz",
+      "commits": 38
+    },
+    {
+      "login": "AubakirovArman",
+      "commits": 36
+    },
+    {
+      "login": "AmirF194",
+      "commits": 34
+    },
+    {
+      "login": "abdumutalipabay0",
+      "commits": 28
+    },
+    {
+      "login": "harshitthek",
+      "commits": 27
+    },
+    {
+      "login": "here-2007",
+      "commits": 27
+    },
+    {
+      "login": "Samearth17",
+      "commits": 27
+    },
+    {
+      "login": "wanjinhao1",
+      "commits": 24
+    },
+    {
+      "login": "vaputa",
+      "commits": 24
+    },
+    {
+      "login": "akkupratap323",
+      "commits": 20
+    },
+    {
+      "login": "capyriver",
+      "commits": 19
+    },
+    {
+      "login": "Ru0k3",
+      "commits": 18
+    },
+    {
+      "login": "Shubham-dev-stack",
+      "commits": 18
+    },
+    {
+      "login": "dchaudhari7177",
+      "commits": 17
+    },
+    {
+      "login": "ousamabenyounes",
+      "commits": 17
+    },
+    {
+      "login": "Deadpool2000",
+      "commits": 15
+    },
+    {
+      "login": "umran666",
+      "commits": 15
+    },
+    {
+      "login": "Shutaru",
+      "commits": 15
+    },
+    {
+      "login": "1DMB1",
+      "commits": 14
+    },
+    {
+      "login": "SID-6921",
+      "commits": 14
+    },
+    {
+      "login": "nazek52",
+      "commits": 12
+    },
+    {
+      "login": "Areen-09",
+      "commits": 11
+    },
+    {
+      "login": "Momoyeyu",
+      "commits": 11
+    },
+    {
+      "login": "drakeo338",
+      "commits": 10
+    },
+    {
+      "login": "noncalan",
+      "commits": 10
+    },
+    {
+      "login": "VanshSharmaPES",
+      "commits": 10
+    },
+    {
+      "login": "theJorDea",
+      "commits": 10
+    },
+    {
+      "login": "CODING-DARSH",
+      "commits": 10
+    },
+    {
+      "login": "AaronProbha18",
+      "commits": 9
+    },
+    {
+      "login": "Ercaner1988",
+      "commits": 9
+    },
+    {
+      "login": "Guts1005",
+      "commits": 9
+    },
+    {
+      "login": "dryn85-max",
+      "commits": 9
+    },
+    {
+      "login": "jagadeepmamidi",
+      "commits": 8
+    }
+  ]
+}

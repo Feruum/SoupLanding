@@ -970,6 +970,7 @@ function AboutPage({ site, extras }: { site: Site; extras?: AboutExtras }) {
   const root = useRef<HTMLDivElement>(null)
   const team = site.showcase?.team
   const about = site.showcase?.about
+  const description = about?.description ?? company.about
   const soupCompany = Boolean(about || team)
   useScrollMotion(root, companyMotion, true, soupCompany ? 0.14 : 0)
   return (
@@ -1033,7 +1034,7 @@ function AboutPage({ site, extras }: { site: Site; extras?: AboutExtras }) {
         </div>
         {soupCompany && extras && <extras.AboutEmblem />}
       </section>
-      {company.about && (
+      {description && (
         <section
           className={
             soupCompany
@@ -1050,7 +1051,7 @@ function AboutPage({ site, extras }: { site: Site; extras?: AboutExtras }) {
               <span className="heading-dot">.</span>
             </h2>
           </div>
-          <Paragraphs value={company.about} />
+          <Paragraphs value={description} />
           {soupCompany && extras && <extras.AboutMissionWave />}
         </section>
       )}

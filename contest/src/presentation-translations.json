@@ -290,10 +290,10 @@
     "بيانات تدريب وأمثلة اختبار منفصلة وإمكانية الوصول إلى النموذج الأساسي.",
     "Оқыту деректері, бөлек сынақ мысалдары және бастапқы модельге қол жеткізу."
   ],
-  "AI tools built in Astana": [
-    "在阿斯塔纳打造的 AI 工具",
-    "أدوات ذكاء اصطناعي من أستانا",
-    "Астанада жасалған AI құралдары"
+  "AI tools built in Kazakhstan": [
+    "在哈萨克斯坦打造的 AI 工具",
+    "أدوات ذكاء اصطناعي صُممت في كازاخستان",
+    "Қазақстанда жасалған AI құралдары"
   ],
   "Train and run AI locally": [
     "在本地训练与运行 AI",
@@ -317,6 +317,12 @@
   ],
   "GitHub stars": ["GitHub 星标", "نجوم GitHub", "GitHub жұлдыздары"],
   "Stars": ["星标", "النجوم", "Жұлдыздар"],
+  "Ranked by Soup CLI commits": [
+    "按 Soup CLI 提交次数排序",
+    "حسب عدد عمليات الإيداع في Soup CLI",
+    "Soup CLI коммиттері бойынша"
+  ],
+  "Commits": ["提交次数", "عمليات الإيداع", "Коммиттер"],
   "Contributors": ["贡献者", "المساهمون", "Үлес қосушылар"],
   "Forks": ["分叉", "التفرعات", "Тармақтар"],
   "Weekly downloads": [
@@ -540,6 +546,11 @@
     "تطوّر Soup أدوات مجانية ومفتوحة المصدر للعمل مع نماذج الذكاء الاصطناعي على حاسوبك: تعليم مهارات من أمثلتك واختبار الإجابات وتشغيل النماذج وضبط التطبيقات والوكلاء المبنيين عليها.\n\nتطوّرها شركة MePlay, Inc. المسجلة في ديلاوير، ويقع الفريق في أستانا، كازاخستان.",
     "Soup өз компьютеріңізде AI модельдерімен жұмыс істеуге арналған тегін, ашық кодты құралдар жасайды: мысалдардан жаңа дағды үйрету, жауаптарын тексеру, модельді іске қосу және қолданбалар мен агенттерді бақылау.\n\nSoup-ты Делавэрде тіркелген MePlay, Inc. компаниясы жасайды. Команда Қазақстанның Астана қаласында."
   ],
+  "Soup builds free, open-source tools for working with AI models on your own computer: teach a model a new skill from your examples, check its answers, run it, and keep the apps and agents built on it under control.\n\nSoup is made by MePlay, Inc., a Delaware corporation. The team is based in Kazakhstan.": [
+    "Soup 构建免费的开源工具，在自己的电脑上使用 AI 模型：用示例训练新技能、检查回答、运行模型，以及管理基于模型的应用和智能体。\n\nSoup 由特拉华州公司 MePlay, Inc. 开发，团队位于哈萨克斯坦。",
+    "تطوّر Soup أدوات مجانية ومفتوحة المصدر للعمل مع نماذج الذكاء الاصطناعي على حاسوبك: تعليم مهارات من أمثلتك واختبار الإجابات وتشغيل النماذج وضبط التطبيقات والوكلاء المبنيين عليها.\n\nتطوّرها شركة MePlay, Inc. المسجلة في ديلاوير، ويقع الفريق في كازاخستان.",
+    "Soup өз компьютеріңізде AI модельдерімен жұмыс істеуге арналған тегін, ашық кодты құралдар жасайды: мысалдардан жаңа дағды үйрету, жауаптарын тексеру, модельді іске қосу және қолданбалар мен агенттерді бақылау.\n\nSoup-ты Делавэрде тіркелген MePlay, Inc. компаниясы жасайды. Команда Қазақстанда."
+  ],
   "Soup CLI covers the whole path of a fine-tune: pick a recipe, train, check whether the new model is good enough to ship, then serve it or export it.\n\nIt supports 23 training methods, from plain supervised fine-tuning to preference methods such as DPO and reinforcement methods such as GRPO. Configs from LLaMA-Factory, Axolotl and Unsloth can be migrated with one command. Training also runs on Apple Silicon Macs through MLX.": [
     "Soup CLI 涵盖微调全过程：选择训练方案、训练、检查模型是否适合发布，然后提供服务或导出。\n\n支持 23 种训练方法，包括 SFT、DPO 和 GRPO。可用一个命令迁移 LLaMA-Factory、Axolotl 和 Unsloth 的配置。通过 MLX，也支持 Apple Silicon Mac 上的训练。",
     "يغطي Soup CLI مسار الضبط بالكامل: اختر وصفة ودرّب واختبر صلاحية النموذج للإطلاق ثم شغّله أو صدّره.\n\nيدعم 23 طريقة تدريب من SFT إلى DPO وGRPO. يمكن ترحيل إعدادات LLaMA-Factory وAxolotl وUnsloth بأمر واحد. ويدعم تدريب Apple Silicon Mac عبر MLX.",
@@ -574,10 +585,10 @@
   "Catalogue overview": ["目录概览", "نظرة عامة على الدليل", "Каталог шолуы"],
   "Team": ["团队", "الفريق", "Команда"],
   "Founders": ["创始人", "المؤسسون", "Құрылтайшылар"],
-  "Based in Astana, with contributors around the world.": [
-    "团队位于阿斯塔纳，贡献者遍布全球。",
-    "مقرنا في أستانا ولدينا مساهمون حول العالم.",
-    "Астанада орналасқан, әлемнің түкпір-түкпірінен үлес қосушылар бар."
+  "Based in Kazakhstan, with contributors around the world.": [
+    "团队位于哈萨克斯坦，贡献者遍布全球。",
+    "مقرنا في كازاخستان ولدينا مساهمون حول العالم.",
+    "Команда Қазақстанда, үлес қосушылар әлемнің түкпір-түкпірінде."
   ],
   "Co-Founder & CEO": [
     "联合创始人兼 CEO",

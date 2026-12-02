@@ -40,6 +40,36 @@ export function readShowcaseSite(): string {
   const config = object(read('./showcase-extras.json'))
   const projects = read('./showcase-projects.json')
   const extras: JsonObject = { ...config, projects }
+  const team = object(config.team)
+  if (team.contributors === true) {
+    const ranking = object(read('./contributors.snapshot.json'))
+    if (
+      !Array.isArray(ranking.contributors) ||
+      ranking.contributors.length !== 40
+    )
+      throw new Error('Expected a snapshot of 40 GitHub contributors')
+    extras.team = {
+      ...team,
+      contributorsSource: ranking.source,
+      contributors: ranking.contributors.map((entry) => {
+        const { login, commits } = object(entry)
+        if (
+          typeof login !== 'string' ||
+          !/^[a-z\d][a-z\d-]{0,38}$/i.test(login) ||
+          typeof commits !== 'number' ||
+          !Number.isSafeInteger(commits) ||
+          commits <= 0
+        )
+          throw new Error('Invalid contributor snapshot entry')
+        return {
+          name: login,
+          role: 'Open-source contributor',
+          commits,
+          links: [{ label: 'GitHub', url: `https://github.com/${login}` }],
+        }
+      }),
+    }
+  }
   if (config.popularity === true)
     extras.popularity = read('../src/popularity.snapshot.json')
   else delete extras.popularity

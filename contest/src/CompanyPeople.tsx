@@ -16,13 +16,33 @@ function PersonCard({
   person: Person
   group: 'founder' | 'contributor'
 }) {
-  const { tr } = useLocale()
+  const { tr, language } = useLocale()
   const initials = person.name
     .split(' ')
     .map((part) => part[0])
     .slice(0, 2)
     .join('')
   const github = person.links.find((link) => link.label === 'GitHub')
+  if (group === 'contributor' && github && person.commits !== undefined)
+    return (
+      <a
+        className="team-person team-ranked-contributor"
+        data-group={group}
+        data-commits={person.commits}
+        href={github.url}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span className="team-contributor-account">
+          <CommunityIcon name="github" size={18} />
+          <strong dir="ltr">@{person.name}</strong>
+        </span>
+        <span className="team-commit-total">
+          {person.commits.toLocaleString(language)}
+          <span className="sr-only"> {tr('Commits')}</span>
+        </span>
+      </a>
+    )
   return (
     <article className="team-person" data-group={group}>
       <div className="team-person-body">
@@ -47,7 +67,7 @@ function PersonCard({
             <p className="team-role">{tr(person.role)}</p>
           </div>
         </div>
-        <p className="team-person-note">{tr(person.note)}</p>
+        {person.note && <p className="team-person-note">{tr(person.note)}</p>}
       </div>
       <div className="team-person-links">
         <div className="team-socials">
@@ -109,6 +129,18 @@ export function SoupTeam({
       </div>
       <div className="team-group-label">
         <h3>{tr('Contributors')}</h3>
+        {team.contributorsSource && (
+          <a
+            className="text-link team-contributor-source"
+            href={team.contributorsSource}
+            target="_blank"
+            rel="noopener noreferrer"
+            dir="auto"
+          >
+            {tr('Ranked by Soup CLI commits')}
+            <PixelIcon name="arrowUpRight" size={14} />
+          </a>
+        )}
       </div>
       <div className="team-grid team-contributors">
         {team.contributors.map((person) => (
