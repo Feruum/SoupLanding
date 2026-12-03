@@ -39,7 +39,26 @@ export default defineConfig({
     },
   ],
   resolve: {
-    alias: { '@': fileURLToPath(new URL('../src/', import.meta.url)) },
+    // Keep the existing React component API while avoiding React DOM's
+    // large uncompressed client renderer in the contest transfer budget.
+    // This applies only to Vite; the original Astro site still uses React.
+    alias: [
+      { find: /^react-dom\/client$/, replacement: 'preact/compat/client' },
+      { find: /^react-dom$/, replacement: 'preact/compat' },
+      {
+        find: /^react\/jsx-runtime$/,
+        replacement: 'preact/compat/jsx-runtime',
+      },
+      {
+        find: /^react\/jsx-dev-runtime$/,
+        replacement: 'preact/compat/jsx-dev-runtime',
+      },
+      { find: /^react$/, replacement: 'preact/compat' },
+      {
+        find: '@',
+        replacement: fileURLToPath(new URL('../src/', import.meta.url)),
+      },
+    ],
   },
   define: {
     __LOCAL_IMAGES__: JSON.stringify(assets),

@@ -1,5 +1,4 @@
 import { createRoot } from 'react-dom/client'
-import './fonts/core.css'
 import '../../src/soup/themes/theme-transition.css'
 import './styles.css'
 import './reference.css'

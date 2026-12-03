@@ -28,6 +28,7 @@ npm run typecheck
 npm run lint
 npm run test:browser:submission
 node scripts/verify-submission-browser.mjs --root dist/submission --budget-only  # dense UTF-8 transfer budgets
+node scripts/verify-submission-browser.mjs --root dist/submission --intro-only  # nonblocking pixel entrance
 npm run test:browser
 npm run test:lighthouse  # after build; Lighthouse 13.6.0, production-like local server
 npm run test:lighthouse -- --strict  # after build:submission; uncompressed contest assets
@@ -35,7 +36,7 @@ npm run test:lighthouse -- --strict  # after build:submission; uncompressed cont
 
 Browser tests require a local Chromium/Chrome installation; use `CHROME_BIN` to override its path.
 
-The strict catalogue uses local, pre-generated Latin font subsets to reduce its uncompressed transfer. The expanded site retains the original Fontsource fonts. The optional maintenance script `scripts/subset-contest-fonts.py` regenerates the subsets and checks their coverage, glyph outlines and advances; it requires FontTools 4.59.2 with WOFF2 support, not needed for the normal build.
+The Vite catalogue compiles the existing React components against pinned `preact/compat` to reduce uncompressed transfer; the legacy Astro app still uses React. The strict catalogue uses local, pre-generated Latin font subsets for normal datasets. When `site.json` exceeds 1.2 MB, it retains system fonts for the visit rather than consuming the remaining transfer budget. The expanded site retains the original Fontsource fonts. The budget test covers formatted UTF-8 JSON with 40 projects and 16 features each, including every bounded list and text field. The optional maintenance script `scripts/subset-contest-fonts.py` regenerates the subsets and checks their coverage, glyph outlines and advances; it requires FontTools 4.59.2 with WOFF2 support, not needed for the normal build.
 
 ## Design notes
 

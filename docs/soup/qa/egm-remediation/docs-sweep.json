@@ -1,7 +1,7 @@
 {
   "root": "/home/ferum/Проекты/soup/souplanding/dist/client",
   "slugs": 131,
-  "browser": "Chrome/158.0.8127.36",
+  "browser": "Chrome/158.0.8127.88",
   "pages": [
     {
       "width": 360,
@@ -32,6 +32,6 @@
     }
   ],
   "originalWithoutArchive": true,
-  "startedAt": "2026-12-01T09:58:43.205Z",
-  "finishedAt": "2026-12-01T09:59:42.819Z"
+  "startedAt": "2026-12-03T18:27:53.620Z",
+  "finishedAt": "2026-12-03T18:28:46.816Z"
 }

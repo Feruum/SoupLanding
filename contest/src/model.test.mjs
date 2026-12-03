@@ -14,11 +14,44 @@ import {
   ecosystemMetrics,
 } from './model.ts'
 import { parseExpandedSite } from './showcase-model.ts'
+import {
+  denseCatalogue,
+  denseCompleteCatalogue,
+  denseLatinCatalogue,
+} from '../fixtures/site.dense-forty.mjs'
 
 const fixture = (name) =>
   JSON.parse(readFileSync(new URL(name, import.meta.url), 'utf8'))
 const real = () => parseSite(fixture('../public/site.json'))
 const stress = () => parseSite(fixture('../fixtures/site.stress.json'))
+
+test('dense budget fixtures cover all forty records and sixteen features at the prose limits', () => {
+  for (const site of [
+    denseCatalogue,
+    denseLatinCatalogue,
+    denseCompleteCatalogue,
+  ]) {
+    assert.equal(site.projects.length, 40)
+    for (const project of site.projects) {
+      assert.equal(project.tagline.length, 200)
+      assert.equal(project.summary.length, 600)
+      assert.equal(project.description.length, 6000)
+      assert.equal(project.audience.length, 300)
+      assert.equal(project.features.length, 16)
+    }
+  }
+  assert.equal(denseCompleteCatalogue.company.name.length, 60)
+  assert.equal(denseCompleteCatalogue.company.tagline.length, 200)
+  assert.equal(denseCompleteCatalogue.company.about.length, 1500)
+  for (const project of denseCompleteCatalogue.projects) {
+    assert.equal(project.id.length, 40)
+    assert.equal(project.name.length, 120)
+    assert.equal(project.status_note.length, 120)
+    assert.equal(project.tags.length, 12)
+    assert.equal(project.links.length, 12)
+    assert.equal(project.highlights.length, 6)
+  }
+})
 
 test('the supplied data is the source of all project names', () => {
   assert.equal(real().company.name, 'Soup')

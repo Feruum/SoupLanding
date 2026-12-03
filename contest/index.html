@@ -53,8 +53,8 @@
         document
           .querySelectorAll('link[data-catalogue-font]')
           .forEach(function (link) {
-            if (link.dataset.catalogueFont === mode) link.media = 'all'
-            else link.remove()
+            if (link.dataset.catalogueFont !== mode) link.remove()
+            else if (mode === 'expanded') link.media = 'all'
           })
         try {
           var c = localStorage.getItem('contest-theme')
@@ -67,8 +67,126 @@
         } catch {}
       })()
     </script>
+    <style>
+      /* Inline, so the real entry screen is available before the app module. */
+      #entry-preloader {
+        --cover: #2b1510;
+        --ink: #f7d4c4;
+        --edge: #e07b4f;
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        overflow: hidden;
+      }
+      html[data-theme='light'] #entry-preloader {
+        --cover: #221713;
+      }
+      html[data-entry-preloader] #entry-preloader {
+        display: grid;
+        grid-template-rows: repeat(9, minmax(0, 1fr));
+      }
+      .entry-preloader-row {
+        background: var(--cover);
+      }
+      .entry-preloader-copy {
+        position: absolute;
+        inset: 50% auto auto 50%;
+        transform: translate(-50%, -50%);
+        color: var(--ink);
+        font: 500 13px/1.5 monospace;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .entry-preloader-copy::before {
+        content: '';
+        width: 9px;
+        height: 9px;
+        background: var(--edge);
+        box-shadow: -5px 5px 0 #c0512d;
+      }
+      html[data-entry-preloader='revealing'] .entry-preloader-copy {
+        opacity: 0;
+        transition: opacity 120ms ease-out;
+      }
+      html[data-entry-preloader='revealing'] .entry-preloader-row {
+        animation: entry-reveal 640ms steps(16, end) both;
+        animation-delay: calc(var(--d) * 45ms);
+        box-shadow: -4px 0 var(--edge);
+      }
+      @keyframes entry-reveal {
+        to {
+          transform: translateX(101%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #entry-preloader {
+          display: none !important;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="entry-preloader" aria-hidden="true">
+      <div class="entry-preloader-row" style="--d: 4"></div>
+      <div class="entry-preloader-row" style="--d: 3"></div>
+      <div class="entry-preloader-row" style="--d: 2"></div>
+      <div class="entry-preloader-row" style="--d: 1"></div>
+      <div class="entry-preloader-row" style="--d: 0"></div>
+      <div class="entry-preloader-row" style="--d: 1"></div>
+      <div class="entry-preloader-row" style="--d: 2"></div>
+      <div class="entry-preloader-row" style="--d: 3"></div>
+      <div class="entry-preloader-row" style="--d: 4"></div>
+      <span class="entry-preloader-copy">Loading projects…</span>
+    </div>
+    <script>
+      ;(function () {
+        var screen = document.getElementById('entry-preloader')
+        var root = document.documentElement
+        var reduced = matchMedia('(prefers-reduced-motion: reduce)')
+        if (!['', '#', '#/'].includes(location.hash) || reduced.matches) {
+          screen.remove()
+          return
+        }
+        root.dataset.entryPreloader = 'loading'
+        var start = performance.now()
+        var timer = setTimeout(finish, 3000)
+        function finish() {
+          clearTimeout(timer)
+          delete root.dataset.entryPreloader
+          screen.remove()
+          window.removeEventListener('catalogue-ready', reveal)
+          window.removeEventListener('keydown', key)
+          window.removeEventListener('hashchange', finish)
+          reduced.removeEventListener('change', preference)
+        }
+        function reveal() {
+          if (!screen.isConnected) return
+          clearTimeout(timer)
+          timer = setTimeout(
+            function () {
+              root.dataset.entryPreloader = 'revealing'
+              timer = setTimeout(finish, 850)
+            },
+            Math.max(0, 200 - (performance.now() - start)),
+          )
+        }
+        function key(event) {
+          if (event.key === 'Tab' || event.key === 'Escape') finish()
+        }
+        function preference() {
+          if (reduced.matches) finish()
+        }
+        window.addEventListener('catalogue-ready', reveal, { once: true })
+        window.addEventListener('keydown', key)
+        window.addEventListener('hashchange', finish)
+        reduced.addEventListener('change', preference)
+        screen.addEventListener('pointerdown', finish, { once: true })
+      })()
+    </script>
     <div id="root"></div>
     <noscript
       >This website requires JavaScript to load its project catalogue.</noscript

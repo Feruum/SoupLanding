@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
 import {
   denseCatalogue,
+  denseCompleteCatalogue,
   denseLatinCatalogue,
 } from '../contest/fixtures/site.dense-forty.mjs'
 import { parseSite, safeHref, statusLabel } from '../contest/src/model.ts'
@@ -21,18 +22,22 @@ import {
 const workspace = fileURLToPath(new URL('..', import.meta.url))
 const docsOnly = process.argv.includes('--docs-only')
 const budgetOnly = process.argv.includes('--budget-only')
+const introOnly = process.argv.includes('--intro-only')
 assert.ok(
-  !(docsOnly && budgetOnly),
-  'Choose either --docs-only or --budget-only',
+  [docsOnly, budgetOnly, introOnly].filter(Boolean).length <= 1,
+  'Choose only one focused check',
 )
 const args = process.argv
   .slice(2)
   .filter(
-    (arg) => !['--gate-only', '--docs-only', '--budget-only'].includes(arg),
+    (arg) =>
+      !['--gate-only', '--docs-only', '--budget-only', '--intro-only'].includes(
+        arg,
+      ),
   )
 assert.ok(
   args.length === 0 || (args.length === 2 && args[0] === '--root'),
-  'Usage: node scripts/verify-submission-browser.mjs [--root DIR] [--budget-only | --docs-only]',
+  'Usage: node scripts/verify-submission-browser.mjs [--root DIR] [--budget-only | --docs-only | --intro-only]',
 )
 const root = resolve(args[1] ?? join(workspace, 'dist/client'))
 const originalBytes = await readFile(
@@ -68,10 +73,14 @@ const fixtures = await Promise.all(
     )),
     ...(strict
       ? [
-          ['dense-forty', Buffer.from(JSON.stringify(denseCatalogue))],
+          ['dense-forty', Buffer.from(JSON.stringify(denseCatalogue, null, 2))],
           [
             'dense-latin-forty',
-            Buffer.from(JSON.stringify(denseLatinCatalogue)),
+            Buffer.from(JSON.stringify(denseLatinCatalogue, null, 2)),
+          ],
+          [
+            'dense-complete-forty',
+            Buffer.from(JSON.stringify(denseCompleteCatalogue, null, 2)),
           ],
           [
             'unknown-fields',
@@ -105,7 +114,7 @@ const fixtures = await Promise.all(
 )
 assert.deepEqual(
   fixtures.map((f) => f.site.projects.length),
-  [4, 4, 1, 18, 40, 4, ...(strict ? [40, 40, 4] : [])],
+  [4, 4, 1, 18, 40, 4, ...(strict ? [40, 40, 40, 4] : [])],
 )
 const original = parseSite(JSON.parse(originalBytes))
 const localeCopy = JSON.parse(
@@ -304,6 +313,104 @@ async function route(hash, selector) {
   await evaluate(
     'new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(()=>ok(true))))',
   )
+}
+async function checkIntroSweep() {
+  // The entry screen must be visible during real page loading, then leave via
+  // nine animated rows. Observe both phases even on very fast local loads.
+  const { identifier } = await command(
+    'Page.addScriptToEvaluateOnNewDocument',
+    {
+      source: `window.__introSweep = null;
+      const observer = new MutationObserver(() => {
+        const screen = document.getElementById('entry-preloader');
+        const phase = document.documentElement?.dataset.entryPreloader;
+        if (!screen || !phase || getComputedStyle(screen).display === 'none') return;
+        const rows = screen.querySelectorAll('.entry-preloader-row');
+        window.__introSweep ??= { rows: rows.length, hidden: screen.getAttribute('aria-hidden'), fixed: getComputedStyle(screen).position === 'fixed', loading: false, revealing: false };
+        if (phase === 'loading') window.__introSweep.loading = true;
+        if (phase === 'revealing') window.__introSweep.revealing = getComputedStyle(rows[0]).animationName !== 'none';
+      });
+      observer.observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-entry-preloader'] });`,
+    },
+  )
+  try {
+    data = actualFixture
+    await resize(
+      process.env.INTRO_SCREENSHOT ? 1440 : 360,
+      process.env.INTRO_SCREENSHOT ? 900 : 800,
+    )
+    await motion('no-preference', 'dark')
+    await coldHome()
+    if (process.env.INTRO_SCREENSHOT) {
+      await until(
+        'document.documentElement.dataset.entryPreloader === "revealing"',
+        'capture the reveal in progress',
+      )
+      await delay(240)
+      const { data: screenshot } = await command('Page.captureScreenshot', {
+        format: 'png',
+      })
+      await writeFile(
+        process.env.INTRO_SCREENSHOT,
+        Buffer.from(screenshot, 'base64'),
+      )
+    }
+    await until(
+      '!document.getElementById("entry-preloader")',
+      'entry preloader removes itself after revealing the page',
+    )
+    assert.deepEqual(await evaluate('window.__introSweep'), {
+      rows: 9,
+      hidden: 'true',
+      fixed: true,
+      loading: true,
+      revealing: true,
+    })
+    // A full navigation to the hash homepage is also an initial entry.
+    await command('Page.navigate', { url: 'about:blank' })
+    await route('#/', '.hero-headline')
+    await until(
+      '!document.getElementById("entry-preloader")',
+      'hash home intro completes',
+    )
+    assert.equal(await evaluate('window.__introSweep?.revealing'), true)
+    const skipProbe = await command('Page.addScriptToEvaluateOnNewDocument', {
+      source: `const skipObserver = new MutationObserver(() => {
+        if (document.documentElement?.dataset.entryPreloader !== 'loading') return;
+        skipObserver.disconnect();
+        window.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape'}));
+        window.__entrySkip = true;
+      });
+      skipObserver.observe(document, {childList: true, subtree: true, attributes: true, attributeFilter: ['data-entry-preloader']});`,
+    })
+    try {
+      await coldHome()
+      assert.equal(await evaluate('window.__entrySkip'), true)
+      assert.equal(
+        await evaluate('!!document.getElementById("entry-preloader")'),
+        false,
+      )
+    } finally {
+      await command('Page.removeScriptToEvaluateOnNewDocument', {
+        identifier: skipProbe.identifier,
+      })
+    }
+    await motion('reduce')
+    await coldHome()
+    assert.equal(await evaluate('window.__introSweep'), null)
+    await motion('no-preference')
+    await command('Page.navigate', { url: 'about:blank' })
+    await route(
+      `#/projects/${actualFixture.site.projects[0].id}`,
+      '.product-page h1',
+    )
+    assert.equal(await evaluate('window.__introSweep'), null)
+    console.log(
+      'Intro: visible loading screen, nine-row reveal, root/hash-home entry, Escape skip, automatic removal, reduced motion and deep-link skip passed',
+    )
+  } finally {
+    await command('Page.removeScriptToEvaluateOnNewDocument', { identifier })
+  }
 }
 async function homeCheck(label) {
   const { site } = data
@@ -833,6 +940,7 @@ async function checkStrictLanguages() {
 // fixture, reserve an additional 50 kB rather than merely passing at the edge.
 const transferLimit = 1_500_000
 const denseTransferLimits = new Map([
+  ['dense-complete-forty', 1_480_000],
   ['dense-forty', 1_450_000],
   ['dense-latin-forty', 1_480_000],
 ])
@@ -922,7 +1030,31 @@ async function checkStrictCompactFonts(label) {
     [],
     `${label}: downloaded font failed decoding`,
   )
-  const minimum = data.name === 'dense-latin-forty' ? 2 : 1
+  if (data.name === 'dense-complete-forty') {
+    assert.equal(
+      await evaluate('document.documentElement.dataset.catalogueFonts'),
+      'system',
+      `${label}: large formatted data must select system fonts`,
+    )
+    assert.ok(
+      !transfers.some(({ pathname }) => /\.woff2?$/.test(pathname)),
+      `${label}: large data must not download webfonts`,
+    )
+    assert.ok(
+      !transfers.some(({ pathname }) =>
+        pathname.includes('community-brand-marks'),
+      ),
+      `${label}: generic links must not download platform-specific artwork`,
+    )
+    await pageCheck(`${label}: cold load settled`)
+    return
+  }
+  assert.equal(
+    await evaluate('document.documentElement.dataset.catalogueFonts'),
+    'custom',
+    `${label}: ordinary data must keep the branded fonts`,
+  )
+  const minimum = data.name === 'dense-forty' ? 1 : 2
   for (const [family, count] of Object.entries(counts))
     assert.ok(
       count >= minimum,
@@ -1193,6 +1325,8 @@ try {
   console.log(`Testing exact static assets under ${root}`)
   if (docsOnly) {
     await docsSweep()
+  } else if (introOnly) {
+    await checkIntroSweep()
   } else if (budgetOnly) {
     await motion('no-preference')
     for (const [fixtureName, limit] of denseTransferLimits) {
@@ -1214,9 +1348,10 @@ try {
       }
     }
     console.log(
-      'Both dense transfer budgets passed at all three required widths',
+      'All dense transfer budgets passed at all three required widths',
     )
   } else {
+    await checkIntroSweep()
     await motion('no-preference')
     for (const [width, height] of widths) {
       data = actualFixture
@@ -1294,7 +1429,15 @@ try {
         await checkHomePanels(`${fixture.name} home panels ${width}×${height}`)
         if (strict) {
           // The other forty-project fixture already covers every detail route.
-          if (denseTransferLimits.has(fixture.name)) continue
+          // The fully populated variant also exercises a detail page with all
+          // bounded lists present and a large child-project list.
+          if (denseTransferLimits.has(fixture.name)) {
+            if (fixture.name === 'dense-complete-forty') {
+              await motion('reduce')
+              await detailCheck(fixture.site.projects[0])
+            }
+            continue
+          }
           await motion('reduce')
         }
         if (fixture.name === 'unknown-fields') {

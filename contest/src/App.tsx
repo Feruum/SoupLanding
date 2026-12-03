@@ -4,6 +4,7 @@ import {
   Suspense,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -11,7 +12,7 @@ import {
 import type { MouseEvent, ReactNode } from 'react'
 import { PixelIcon } from '../../src/soup/PixelIcon'
 import { communityIcon } from './community-icons'
-import { CommunityIcon } from './CommunityIcon'
+import { CommunityIcon, preloadCommunityBrandMarks } from './CommunityIcon'
 import { OYU_ROWS } from '../../src/soup/ornament/bitmap'
 import {
   filterProjects,
@@ -35,7 +36,6 @@ import { FooterLanguages, HeaderLanguage, useLocale } from './locale'
 import { hasCompactPresentation } from './presentation-copy'
 import { fieldGlyph } from './wordmark'
 import { OYU_GLYPH } from '../../src/soup/glyphs'
-import { Intro, useIntro } from './motion'
 import { ProductMark } from './ProductMark'
 import { homeResources, portfolioIsProjectIndex } from './home-story'
 import { projectTone } from './product-hero'
@@ -46,6 +46,20 @@ import type * as HomeStoryComponents from './HomeStory'
 import { useScrollMotion } from '../../src/soup/motion/useScrollMotion'
 import type { ScrollGroup } from '../../src/soup/motion/scroll-motion'
 import { useViewportReady } from './viewport-ready'
+import { shouldLoadCatalogueFonts } from './font-budget'
+
+// Keep the large font definitions out of exceptionally heavy strict loads.
+// A missing optional stylesheet must leave the system-font catalogue usable.
+const loadCatalogueFonts = () => {
+  // The HTML starts strict font preloads only after the data-size check.
+  document
+    .querySelectorAll<HTMLLinkElement>('link[data-catalogue-font="strict"]')
+    .forEach((link) => (link.media = 'all'))
+  return import('./fonts/core.css').then(
+    () => true,
+    () => false,
+  )
+}
 
 let navigationRequest: Promise<typeof import('./NavigationPanels')> | undefined
 const loadNavigationPanels = () =>
@@ -261,7 +275,8 @@ function Header({
     mobile.addEventListener('change', reset)
     return () => mobile.removeEventListener('change', reset)
   }, [])
-  useEffect(() => {
+  // Install dismissal handlers before an opened menu can be interacted with.
+  useLayoutEffect(() => {
     if (!open && !mobileOpen) return
     const close = () => {
       setOpen(false)
@@ -723,7 +738,6 @@ function Hero({
   strictMode?: boolean
 }) {
   const { copy } = useLocale()
-  const introPhase = useIntro()
   const glyph = useMemo(() => fieldGlyph(company.name), [company.name])
   const [painted, setPainted] = useState(false)
   const [fieldActive, setFieldActive] = useState(!strictMode)
@@ -766,7 +780,6 @@ function Hero({
       ) : (
         <div className="hero-grid" aria-hidden="true" />
       )}
-      {!strictMode && <Intro phase={introPhase} />}
       <div className="wrap hero-content">
         {glyph ? (
           <div className="original-wordmark-slot hero-mark">
@@ -1150,6 +1163,11 @@ export default function App() {
     typeof HomeStoryComponents | null
   >()
   const [error, setError] = useState(false)
+  // Release the independent HTML entry screen only after the content or error
+  // state has actually committed to the document.
+  useLayoutEffect(() => {
+    if (site || error) window.dispatchEvent(new Event('catalogue-ready'))
+  }, [site, error])
   const [attempt, setAttempt] = useState(0)
   const [hash, setHash] = useState(location.hash)
   const docsScope = useMemo(
@@ -1171,6 +1189,7 @@ export default function App() {
     const expandedMode =
       document.documentElement.dataset.catalogueMode === 'expanded'
     const expandedParser = expandedMode ? import('./showcase-model') : undefined
+    const expandedFonts = expandedMode ? loadCatalogueFonts() : undefined
     void expandedParser?.catch(() => undefined)
     const entry = routeFromHash(location.hash)
     // The expanded home opens with the selected portfolio. Fetch its panels
@@ -1182,9 +1201,10 @@ export default function App() {
     fetch('./site.json', { signal: controller.signal, cache: 'no-store' })
       .then((response) => {
         if (!response.ok) throw new Error('Could not load content')
-        return response.json()
+        return response.arrayBuffer()
       })
-      .then(async (data: unknown) => {
+      .then(async (body) => {
+        const data: unknown = JSON.parse(new TextDecoder().decode(body))
         const expanded =
           expandedMode &&
           data !== null &&
@@ -1194,7 +1214,25 @@ export default function App() {
           expanded && expandedParser
             ? (await expandedParser).parseExpandedSite(data)
             : parseSite(data)
-        if (!controller.signal.aborted) setSite(parsed)
+        if (controller.signal.aborted) return
+        const needsBrandMarks =
+          expandedMode ||
+          parsed.company.links.some((link) => {
+            const icon = communityIcon(link.url)
+            return icon !== 'globe' && icon !== 'chat'
+          })
+        const [customFonts] = await Promise.all([
+          shouldLoadCatalogueFonts(expandedMode, body.byteLength)
+            ? (expandedFonts ?? loadCatalogueFonts())
+            : false,
+          needsBrandMarks ? preloadCommunityBrandMarks() : undefined,
+        ])
+        if (!controller.signal.aborted) {
+          document.documentElement.dataset.catalogueFonts = customFonts
+            ? 'custom'
+            : 'system'
+          setSite(parsed)
+        }
       })
       .catch(() => {
         if (!controller.signal.aborted) setError(true)

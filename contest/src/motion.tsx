@@ -1,79 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import type { CSSProperties } from 'react'
 import { PixelIcon } from '../../src/soup/PixelIcon'
 import type { PixelIconName } from '../../src/soup/PixelIcon'
 import type { Project } from './model'
-
-const greetings = [
-  'Hello',
-  'Сәлем',
-  'Привет',
-  'Bonjour',
-  'Ciao',
-  'こんにちは',
-  'مرحبًا',
-]
-
-// A small greeting inside the painted hero, never a loading screen. The
-// hero mounts only when the catalogue is ready; deep links skip the greeting.
-export function useIntro() {
-  const [phase, setPhase] = useState<'intro' | 'done'>(() =>
-    !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? 'intro'
-      : 'done',
-  )
-  useEffect(() => {
-    if (phase !== 'intro') return
-    const timer = setTimeout(() => setPhase('done'), 1100)
-    return () => clearTimeout(timer)
-  }, [phase])
-  useEffect(() => {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-    const skip = () => setPhase('done')
-    const key = (event: KeyboardEvent) => {
-      if (event.key === 'Tab' || event.key === 'Escape') skip()
-    }
-    const preference = () => {
-      if (reduced.matches) skip()
-    }
-    reduced.addEventListener('change', preference)
-    window.addEventListener('keydown', key)
-    window.addEventListener('hashchange', skip)
-    return () => {
-      reduced.removeEventListener('change', preference)
-      window.removeEventListener('keydown', key)
-      window.removeEventListener('hashchange', skip)
-    }
-  }, [])
-  return phase
-}
-
-export function Intro({ phase }: { phase: 'intro' | 'done' }) {
-  if (phase === 'done') return null
-  return (
-    <div className="intro-greeting-field" aria-hidden="true">
-      <div className="intro-core">
-        <img src="./brand/mark.svg" alt="" className="intro-mark" />
-        <div className="intro-greeting">
-          {greetings.map((g, index) => (
-            <span
-              key={g}
-              dir="auto"
-              style={{ '--greeting-index': index } as CSSProperties}
-            >
-              {g}
-            </span>
-          ))}
-        </div>
-        <div className="intro-pixels">
-          {Array.from({ length: 7 }, (_, i) => (
-            <i key={i} style={{ '--pixel-index': i } as CSSProperties} />
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
 
 export function useInViewMotion(threshold = 0) {
   const ref = useRef<HTMLDivElement>(null)

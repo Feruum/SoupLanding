@@ -2665,7 +2665,7 @@ try {
     await command('Page.navigate', { url: 'about:blank' })
     await command('Page.navigate', { url: base + '#/' })
     await until(
-      `!document.querySelector('.intro-greeting-field') && !!document.querySelector('.soup-hero-field canvas') && !!document.querySelector('.portfolio-section')`,
+      `!document.getElementById('entry-preloader') && !!document.querySelector('.soup-hero-field canvas') && !!document.querySelector('.portfolio-section')`,
     )
     await evaluate('document.fonts.ready.then(() => true)')
     await delay(300)
@@ -5185,19 +5185,13 @@ try {
     )
     assert.ok(
       await evaluate(
-        `!document.querySelector('.intro-screen') && document.querySelector('main h1').getBoundingClientRect().height>0`,
+        `document.querySelector('main h1').getBoundingClientRect().height>0`,
       ),
-      'The greeting never blocks company content',
-    )
-    assert.ok(
-      await evaluate(
-        `[...document.querySelectorAll('.intro-greeting span')].filter(el=>Number(getComputedStyle(el).opacity)>.5).length <= 1`,
-      ),
-      'Only one greeting may be visible at a time',
+      'Company content is rendered independently of the entry screen',
     )
     await screenshot('preloader')
     await until(
-      `!document.querySelector('.intro-greeting-field') && !!document.querySelector('.soup-hero-field canvas')`,
+      `!document.getElementById('entry-preloader') && !!document.querySelector('.soup-hero-field canvas')`,
     )
     await delay(850)
     await evaluate('document.fonts.ready.then(() => true)')
