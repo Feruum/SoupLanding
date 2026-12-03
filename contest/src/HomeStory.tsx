@@ -541,7 +541,7 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
     undefined,
   )
   useEffect(() => () => clearTimeout(settleTimer.current), [])
-  const { copy, language, tr } = useLocale()
+  const { copy, language, tr, dataText } = useLocale()
   const trackId = useId()
   if (!resources.length) return null
   function select(index: number) {
@@ -664,7 +664,7 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
                     {resource.archived ? ' / ' + tr('Archived guide') : ''}
                   </div>
                   <h3 lang="" dir="auto">
-                    {tr(resource.title)}
+                    {dataText(resource.title)}
                   </h3>
                   <p lang="" dir="auto">
                     {resource.project.name}
@@ -679,7 +679,9 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
           })}
         </div>
         <p className="sr-only" role="status" aria-live="polite">
-          Resource {settled + 1} of {resources.length}
+          {tr('Resource {current} of {total}')
+            .replace('{current}', String(settled + 1))
+            .replace('{total}', String(resources.length))}
         </p>
         <div className="resource-controls" hidden={resources.length < 2}>
           <div className="resource-dots" aria-label={tr('Select slide')}>
@@ -687,7 +689,9 @@ export function HomeResourceCarousel({ site }: { site: Site }) {
               <button
                 key={resource.href}
                 type="button"
-                aria-label={`Show ${tr(resource.title)}`}
+                aria-label={tr('Show {title}').replace('{title}', () =>
+                  dataText(resource.title),
+                )}
                 aria-current={active === i ? 'true' : undefined}
                 aria-controls={trackId}
                 onClick={() => select(i)}

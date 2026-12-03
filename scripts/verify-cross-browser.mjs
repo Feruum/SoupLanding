@@ -14,6 +14,21 @@ const root = resolve(process.argv[3] ?? 'dist/client')
 const screenshots = process.env.CROSS_BROWSER_SCREENSHOTS
 if (screenshots) await mkdir(screenshots, { recursive: true })
 const original = JSON.parse(await readFile(join(root, 'site.json'), 'utf8'))
+const strict = (await readFile(join(root, 'index.html'), 'utf8')).includes(
+  'data-catalogue-mode="strict"',
+)
+const localeCopy = JSON.parse(
+  await readFile(
+    new URL('../contest/src/locale-copy.json', import.meta.url),
+    'utf8',
+  ),
+)
+const presentation = JSON.parse(
+  await readFile(
+    new URL('../contest/src/presentation-translations.json', import.meta.url),
+    'utf8',
+  ),
+)
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
@@ -477,10 +492,29 @@ async function run() {
     )
     assert.ok(
       await E(
-        `['.skip-link','.about-team-cta','.company-mission .eyebrow','.footer-sandbox'].every(selector=>document.querySelector(selector)?.closest('[lang]')?.lang==='en')`,
+        `['.skip-link','.footer-sandbox'].every(selector=>document.querySelector(selector)?.closest('[lang]')?.lang==='en')`,
       ),
       'Untranslated controls retain English language in Arabic interface',
     )
+    for (const [selector, phrase] of [
+      ['.about-team-cta', 'Meet the team'],
+      ['.company-mission .eyebrow', 'Our mission'],
+    ]) {
+      assert.equal(
+        (
+          await E(`document.querySelector(${quote(selector)}).textContent`)
+        ).trim(),
+        presentation[phrase][1],
+        `Arabic interface translation: ${phrase}`,
+      )
+      assert.equal(
+        await E(
+          `document.querySelector(${quote(selector)})?.closest('[lang]')?.lang`,
+        ),
+        'ar',
+        `Arabic language metadata: ${phrase}`,
+      )
+    }
     await click('.footer-languages a[hreflang="en"]')
     await until(`document.documentElement.lang==='en'`)
     await open('#/docs', '.docs-intro h1')
@@ -629,6 +663,114 @@ async function run() {
     )
   }
 }
+/** Cross-browser contract for the unextended submission, without showcase-only UI. */
+async function runStrict() {
+  const normalize = (value) => value.replace(/\s+/g, ' ').trim()
+  const views = [
+    [360, 800, 'ar'],
+    [768, 1024, 'zh-CN'],
+    [1440, 900, 'kk'],
+  ]
+  for (const [width, height, locale] of views) {
+    await adapter.size(width, height)
+    await open('#/', '.hero-headline')
+    const dim = await E('({w:innerWidth,h:innerHeight})')
+    console.log('Viewport', dim)
+    assert.equal(dim.w, width, `Wrong viewport width for ${engine}`)
+    assert.equal(
+      await E('document.documentElement.dataset.catalogueMode'),
+      'strict',
+    )
+    await until(
+      `document.querySelectorAll('#projects [data-project-id]').length===${original.projects.length}`,
+      'authoritative project catalogue',
+    )
+    assert.equal(
+      normalize(
+        await E('document.querySelector(".hero-headline").textContent'),
+      ),
+      normalize(original.company.tagline ?? original.company.name),
+      'Authoritative company headline',
+    )
+    const theme = await E('document.documentElement.dataset.theme')
+    await click('.theme-control')
+    await until(
+      `document.documentElement.dataset.theme!==${quote(theme)}`,
+      'theme toggle',
+    )
+    await click('.theme-control')
+    await until(
+      `document.documentElement.dataset.theme===${quote(theme)}`,
+      'theme restore',
+    )
+    await shot('strict-home-' + width)
+    // Enter the footer from a stable detail route. Home's deferred panels can
+    // insert into the layout after a synthetic scroll directly to the footer.
+    await open('#/about', '.company-page h1', original.company.name)
+    await click(`.footer-languages a[hreflang="${locale}"]`)
+    await until(
+      `document.documentElement.lang===${quote(locale)} && document.activeElement===document.querySelector('main') && scrollY===0`,
+      'locale focus',
+    )
+    await open('#/', '.hero-headline')
+    await until(
+      `document.querySelectorAll('#projects [data-project-id]').length===${original.projects.length}`,
+    )
+    assert.equal(
+      normalize(await E('document.querySelector("#projects h2").textContent')),
+      localeCopy[locale].allProjects + '.',
+      'Localized catalogue heading',
+    )
+    assert.equal(
+      normalize(
+        await E('document.querySelector(".hero-headline").textContent'),
+      ),
+      normalize(original.company.tagline ?? original.company.name),
+      'Locale preserves company supplied text',
+    )
+    for (const project of original.projects) {
+      assert.equal(
+        normalize(
+          await E(
+            `document.querySelector(${quote('#projects [data-project-id="' + project.id + '"] h3 a')}).textContent`,
+          ),
+        ),
+        normalize(project.name),
+        'Locale preserves project name',
+      )
+      await open('#/projects/' + project.id, '.product-page h1', project.name)
+      assert.equal(
+        await E('document.documentElement.lang'),
+        locale,
+        'Locale persists on detail route',
+      )
+      if (project.summary)
+        assert.equal(
+          normalize(
+            await E('document.querySelector(".detail-summary").innerText'),
+          ),
+          normalize(project.summary),
+          project.id + ' literal summary',
+        )
+      await shot('strict-' + project.id + '-' + width)
+      await open('#/', '.hero-headline')
+    }
+    await open('#/about', '.company-page h1', original.company.name)
+    assert.ok(
+      normalize(await E('document.querySelector("main").innerText')).includes(
+        normalize(original.company.about),
+      ),
+      'Locale preserves company about',
+    )
+    await open('#/docs', '.docs-intro h1')
+    await click('.footer-languages a[hreflang="en"]')
+    await until(`document.documentElement.lang==='en'`, 'English restored')
+    await open('#/missing-route', '.state-panel h1', 'Page not found')
+    console.log(
+      `PASS ${engine} strict ${width}: catalogue, theme, locale ${locale}, literal routes, About, docs and missing route`,
+    )
+  }
+}
 async function featureProbe() {
   await adapter.size(360, 800)
   for (const p of original.projects) {
@@ -682,6 +824,7 @@ try {
   adapter = await (engine === 'firefox' ? firefox() : webkit())
   if (process.argv.includes('--inventory-probe')) await inventoryProbe()
   else if (process.argv.includes('--features-only')) await featureProbe()
+  else if (strict) await runStrict()
   else await run()
   assert.deepEqual(exceptions, [], 'Uncaught Firefox JavaScript errors')
   assert.deepEqual(remote, [], 'External Firefox requests')

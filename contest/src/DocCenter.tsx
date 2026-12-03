@@ -14,7 +14,7 @@ import { docManifest, loadDocument } from '../../src/soup/docs/documents'
 import type { DocPage } from '../../src/soup/docs/documents'
 import { searchDocuments, searchWords } from '../../src/soup/docs/search'
 import type { SearchIndex } from '../../src/soup/docs/search'
-import { safeHref, projectHref, statusLabel } from './model'
+import { safeHref, projectHref } from './model'
 import type { Site } from './model'
 import type { ArchiveDescriptor } from './showcase-data'
 import {
@@ -119,13 +119,13 @@ function useDocSearch(query: string) {
   }
 }
 function ResourceLink({ url, label }: { url: string; label: string }) {
-  const { tr, language } = useLocale()
+  const { tr, dataText, language } = useLocale()
   const local = useLocalResourceHref(url)
   const href = local ?? safeHref(url)
   if (!href)
     return (
       <span className="docs-disabled" lang="" dir="auto">
-        {tr(label)}
+        {dataText(label)}
       </span>
     )
   return (
@@ -136,7 +136,7 @@ function ResourceLink({ url, label }: { url: string; label: string }) {
       rel="noopener noreferrer"
     >
       <span lang="" dir="auto">
-        {tr(label)}
+        {dataText(label)}
         {isArchiveHref(local) && (
           <small className="archive-link-label" lang={language}>
             {tr('Archived guide')}
@@ -149,7 +149,7 @@ function ResourceLink({ url, label }: { url: string; label: string }) {
 }
 
 function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
-  const { copy, language, tr, dictionary } = useLocale()
+  const { copy, language, tr, statusText, dictionary } = useLocale()
   const [query, setQuery] = useState('')
   const searchInput = useRef<HTMLInputElement>(null)
   const searching = Boolean(query.trim())
@@ -279,7 +279,7 @@ function DocsOverview({ site, scope }: { site: Site; scope: Set<string> }) {
                     {project.name}
                   </a>
                   <span lang="" dir="auto">
-                    {tr(statusLabel(project.status))}
+                    {statusText(project.status)}
                   </span>
                 </div>
                 {project.summary && (

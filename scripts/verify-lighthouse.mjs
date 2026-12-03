@@ -1,5 +1,7 @@
-/** Production-like, local-only Lighthouse audit of the built expanded frontend.
- * Usage: npm run test:lighthouse (after npm run build). Reports stay in dist/.
+/** Local-only Lighthouse audit of either built frontend.
+ * Usage: npm run test:lighthouse (after npm run build), or
+ * npm run test:lighthouse -- --strict (after npm run build:submission).
+ * Reports stay in dist/.
  * Pin the version used in the preceding audits; no runtime dependency is added. */
 import { createServer } from 'node:http'
 import { readFile, mkdir, writeFile, readdir } from 'node:fs/promises'
@@ -8,8 +10,12 @@ import { gzipSync, brotliCompressSync, constants } from 'node:zlib'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 
-const root = resolve('dist/client')
-const output = resolve(process.env.LIGHTHOUSE_OUTPUT || 'dist/lighthouse')
+const strict = process.argv.includes('--strict')
+const root = resolve(strict ? 'dist/submission' : 'dist/client')
+const output = resolve(
+  process.env.LIGHTHOUSE_OUTPUT ||
+    (strict ? 'dist/lighthouse-strict' : 'dist/lighthouse'),
+)
 await mkdir(output, { recursive: true })
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -38,12 +44,13 @@ for (const entry of await readdir(root, {
   files.set(path, {
     body,
     type: types[extension] ?? 'application/octet-stream',
-    gzip: compressible.has(extension) ? gzipSync(body) : undefined,
-    br: compressible.has(extension)
-      ? brotliCompressSync(body, {
-          params: { [constants.BROTLI_PARAM_QUALITY]: 5 },
-        })
-      : undefined,
+    gzip: !strict && compressible.has(extension) ? gzipSync(body) : undefined,
+    br:
+      !strict && compressible.has(extension)
+        ? brotliCompressSync(body, {
+            params: { [constants.BROTLI_PARAM_QUALITY]: 5 },
+          })
+        : undefined,
   })
 }
 const server = createServer((request, response) => {
@@ -90,13 +97,15 @@ await once(server, 'listening')
 const base = `http://127.0.0.1:${server.address().port}/`
 const summary = {
   lighthouseVersion: '13.6.0',
-  server: 'local static Brotli/gzip, immutable hashed assets',
+  server: strict
+    ? 'local strict submission, no compression'
+    : 'local static Brotli/gzip, immutable hashed assets',
   results: {},
 }
 try {
   for (const [name, hash, preset] of [
     ['mobile-home', '', ''],
-    ['desktop-home', '', 'desktop'],
+    ...(strict ? [] : [['desktop-home', '', 'desktop']]),
     ['mobile-cli', '#/projects/soup-cli', ''],
   ]) {
     const path = join(output, `${name}.json`)

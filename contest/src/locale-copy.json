@@ -28,7 +28,11 @@
     "evidenceTitle": "Facts and benchmarks",
     "evidenceSources": "Sources & context",
     "portfolioPlay": "Resume automatic preview",
-    "portfolioPause": "Pause automatic preview"
+    "portfolioPause": "Pause automatic preview",
+    "ornamentPlay": "Resume ornament scrolling",
+    "ornamentPause": "Pause ornament scrolling",
+    "contributorTop": "Top {count} contributors",
+    "contributorSnapshot": "As of {date}"
   },
   "zh-CN": {
     "scroll": "向下滚动，了解更多",
@@ -59,7 +63,11 @@
     "evidenceTitle": "事实与基准测试",
     "evidenceSources": "来源与背景",
     "portfolioPlay": "继续自动预览",
-    "portfolioPause": "暂停自动预览"
+    "portfolioPause": "暂停自动预览",
+    "ornamentPlay": "继续滚动纹饰",
+    "ornamentPause": "暂停滚动纹饰",
+    "contributorTop": "前 {count} 名贡献者",
+    "contributorSnapshot": "截至 {date}"
   },
   "ar": {
     "scroll": "مرّر للاستكشاف",
@@ -90,7 +98,11 @@
     "evidenceTitle": "الحقائق والقياسات",
     "evidenceSources": "المصادر والسياق",
     "portfolioPlay": "استئناف العرض التلقائي",
-    "portfolioPause": "إيقاف العرض التلقائي مؤقتًا"
+    "portfolioPause": "إيقاف العرض التلقائي مؤقتًا",
+    "ornamentPlay": "استئناف تمرير الزخرفة",
+    "ornamentPause": "إيقاف تمرير الزخرفة مؤقتًا",
+    "contributorTop": "أفضل {count} مساهمًا",
+    "contributorSnapshot": "حتى {date}"
   },
   "kk": {
     "scroll": "ТАНЫСУ ҮШІН ТӨМЕН ЖЫЛЖЫТЫҢЫЗ",
@@ -121,6 +133,10 @@
     "evidenceTitle": "Деректер мен өлшемдер",
     "evidenceSources": "Дереккөздер мен мәнмәтін",
     "portfolioPlay": "Автоматты көрсетуді жалғастыру",
-    "portfolioPause": "Автоматты көрсетуді кідірту"
+    "portfolioPause": "Автоматты көрсетуді кідірту",
+    "ornamentPlay": "Өрнектің жылжуын жалғастыру",
+    "ornamentPause": "Өрнектің жылжуын кідірту",
+    "contributorTop": "Үздік {count} қатысушы",
+    "contributorSnapshot": "{date} күйі"
   }
 }

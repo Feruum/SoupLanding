@@ -29,6 +29,7 @@ npm run lint
 npm run test:browser:submission
 npm run test:browser
 npm run test:lighthouse  # after build; Lighthouse 13.6.0, production-like local server
+npm run test:lighthouse -- --strict  # after build:submission; uncompressed contest assets
 ```
 
 Browser tests require a local Chromium/Chrome installation; use `CHROME_BIN` to override its path.

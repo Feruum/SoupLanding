@@ -1,4 +1,4 @@
-// UTF-8 text within the contest field limits. The uncompressed JSON is 944,948 bytes.
+// UTF-8 text within the contest field limits, including maximum-length descriptions.
 const sentence =
   '这款工具帮助团队整理资料，了解项目进展，并用简单的图表核对每一条记录。'
 const text = (length) =>
@@ -13,7 +13,7 @@ export const denseCatalogue = {
     status: 'released',
     tagline: text(90),
     summary: text(440),
-    description: text(5200),
+    description: text(6000),
     audience: text(150),
     features: Array.from({ length: 12 }, (_, j) => ({
       title: `研究方法 ${j + 1}`,

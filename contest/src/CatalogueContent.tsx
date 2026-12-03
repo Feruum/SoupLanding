@@ -4,7 +4,7 @@ import type { CommunityIconName } from './community-icons'
 import { communityIcon } from './community-icons'
 import { useLocalResourceHref } from './docs-context'
 import { isArchiveHref } from './docs-routing'
-import { safeHref, statusLabel } from './model'
+import { safeHref } from './model'
 import { cataloguePresentation } from './presentation-copy'
 import { useLocale } from './locale'
 import type { DataLink, Project } from './model'
@@ -16,9 +16,9 @@ export function Paragraphs({
   value?: string
   className?: string
 }) {
-  const { tr, language } = useLocale()
+  const { dataText, language } = useLocale()
   if (!value) return null
-  const localized = tr(value)
+  const localized = dataText(value)
   return (
     <div className={className ?? 'prose'}>
       {localized
@@ -58,7 +58,7 @@ export function Status({
   project: Project
   compact?: boolean
 }) {
-  const { tr, language } = useLocale()
+  const { statusText, language } = useLocale()
   const known = ['released', 'beta', 'in_development', 'archived'].includes(
     project.status,
   )
@@ -69,7 +69,7 @@ export function Status({
     >
       <span className="status-pixel" aria-hidden="true" />
       <span lang={known ? language : ''} dir="auto">
-        {tr(statusLabel(project.status))}
+        {statusText(project.status)}
       </span>
     </span>
   )
@@ -86,8 +86,8 @@ export function ExternalLink({
 }) {
   const localDoc = useLocalResourceHref(link.url)
   const href = localDoc ?? safeHref(link.url)
-  const { tr, language } = useLocale()
-  const label = tr(link.label || link.kind || link.url)
+  const { tr, dataText, language } = useLocale()
+  const label = dataText(link.label || link.kind || link.url)
   if (!href)
     return (
       <span className="disabled-link" title="This address cannot be opened">
@@ -157,5 +157,18 @@ export function LinkList({
         />
       ))}
     </div>
+  )
+}
+
+export function CompanyEmail({ email }: { email: string }) {
+  const href = safeHref(`mailto:${email}`)
+  return href ? (
+    <a className="text-link" href={href} lang="" dir="auto">
+      {email}
+    </a>
+  ) : (
+    <span lang="" dir="auto">
+      {email}
+    </span>
   )
 }

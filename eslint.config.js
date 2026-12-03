@@ -25,6 +25,7 @@ export default [
       'src/parked/**',
       'dist/**',
       '.astro/**',
+      '.vercel/**',
       // Vendored and generated web assets, not source.
       'assets/**',
       'public/**',

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { initChartReveal } from './chart-reveal'
 import { PixelIcon } from '../../src/soup/PixelIcon'
-import { ecosystemMetrics, statusLabel } from './model'
+import { ecosystemMetrics } from './model'
 import type { Project } from './model'
 import {
   cataloguePopularity,
@@ -17,8 +17,8 @@ import type {
   PopularitySnapshot,
 } from './popularity'
 const number = (value: number) => new Intl.NumberFormat('en-US').format(value)
-const dateText = (value: string | number) =>
-  new Intl.DateTimeFormat('en', {
+const dateText = (value: string | number, language = 'en') =>
+  new Intl.DateTimeFormat(language, {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -96,7 +96,7 @@ function DownloadChart({
   metric: DownloadMetric
   mode: DownloadMode
 }) {
-  const { tr } = useLocale()
+  const { tr, language } = useLocale()
   const series = downloadSeries(metric.points, mode)
   const [selected, setSelected] = useState<number>()
   const [announceSelection, setAnnounceSelection] = useState(false)
@@ -127,11 +127,13 @@ function DownloadChart({
       <div className="timeline-reading">
         {active ? (
           <>
-            <time dateTime={active.date}>{dateText(active.time)}</time>
+            <time dateTime={active.date}>
+              {dateText(active.time, language)}
+            </time>
             <strong>
               {number(active.value)}{' '}
-              {mode === 'cumulative' ? 'cumulative' : 'daily'} ·{' '}
-              {number(active.daily)} that day
+              {tr(mode === 'cumulative' ? 'cumulative' : 'daily')} ·{' '}
+              {tr('{count} that day').replace('{count}', number(active.daily))}
             </strong>
           </>
         ) : (
@@ -139,18 +141,30 @@ function DownloadChart({
             <span>
               {mode === 'cumulative'
                 ? tr('Cumulative downloads')
-                : 'Downloads per day'}
+                : tr('Downloads per day')}
             </span>
             <strong>
               {number(mode === 'cumulative' ? last.value : maximum)}{' '}
-              {mode === 'daily' ? 'peak' : ''}
+              {mode === 'daily' ? tr('peak') : ''}
             </strong>
           </>
         )}
       </div>
-      <span className="sr-only" role="status" aria-atomic="true" lang="en">
+      <span
+        className="sr-only"
+        role="status"
+        aria-atomic="true"
+        lang={language}
+      >
         {announceSelection && active
-          ? `${dateText(active.time)}: ${number(active.value)} ${mode === 'cumulative' ? 'cumulative downloads' : 'downloads'}, ${number(active.daily)} on that day.`
+          ? tr(
+              mode === 'cumulative'
+                ? '{date}: {count} cumulative downloads, {daily} on that day.'
+                : '{date}: {count} downloads, {daily} on that day.',
+            )
+              .replace('{date}', dateText(active.time, language))
+              .replace('{count}', number(active.value))
+              .replace('{daily}', number(active.daily))
           : ''}
       </span>
       <div
@@ -158,7 +172,9 @@ function DownloadChart({
         className="timeline-plot"
         tabIndex={0}
         role="group"
-        aria-label="Explore downloads by date with the left and right arrow keys"
+        aria-label={tr(
+          'Explore downloads by date with the left and right arrow keys',
+        )}
         onKeyDown={(event) => {
           if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) {
             event.preventDefault()
@@ -207,7 +223,18 @@ function DownloadChart({
           viewBox="0 0 600 240"
           preserveAspectRatio="none"
           role="img"
-          aria-label={`${mode === 'cumulative' ? 'Cumulative' : 'Daily'} PyPI downloads, ${first.date} to ${last.date}. Recorded observations: ${series.length}. ${mode === 'cumulative' ? `Total: ${last.value}` : `Peak day: ${maximum}`}.`}
+          aria-label={tr(
+            mode === 'cumulative'
+              ? 'Cumulative PyPI downloads, {start} to {end}. Recorded observations: {days}. Total: {count}.'
+              : 'Daily PyPI downloads, {start} to {end}. Recorded observations: {days}. Peak day: {count}.',
+          )
+            .replace('{start}', first.date)
+            .replace('{end}', last.date)
+            .replace('{days}', String(series.length))
+            .replace(
+              '{count}',
+              String(mode === 'cumulative' ? last.value : maximum),
+            )}
         >
           <defs>
             <linearGradient
@@ -269,20 +296,25 @@ function DownloadChart({
         </svg>
       </div>
       <div className="timeline-dates">
-        <time dateTime={first.date}>{dateText(first.time)}</time>
-        <time dateTime={last.date}>{dateText(last.time)}</time>
+        <time dateTime={first.date}>{dateText(first.time, language)}</time>
+        <time dateTime={last.date}>{dateText(last.time, language)}</time>
       </div>
       <figcaption className="metrics-caption">
         <a href={metric.source} target="_blank" rel="noopener noreferrer">
-          Source: PyPI Stats <PixelIcon name="arrowUpRight" size={12} />
+          {tr('Source: PyPI Stats')} <PixelIcon name="arrowUpRight" size={12} />
         </a>{' '}
-        · excludes known mirrors <span>· {series.length} recorded days</span>
+        · {tr('excludes known mirrors')}{' '}
+        <span>
+          ·{' '}
+          {tr('{days} recorded days').replace('{days}', String(series.length))}
+        </span>
       </figcaption>
     </figure>
   )
 }
 
 function AvailabilityRows({ projects }: { projects: Project[] }) {
+  const { tr, statusText } = useLocale()
   const stats = ecosystemMetrics(projects)
   return (
     <>
@@ -290,7 +322,7 @@ function AvailabilityRows({ projects }: { projects: Project[] }) {
         {stats.statuses.map(({ status, count }) => (
           <div className="metric-row" key={status}>
             <div>
-              <span dir="auto">{statusLabel(status)}</span>
+              <span dir="auto">{statusText(status)}</span>
               <strong>{count}</strong>
             </div>
             <div className="metric-track">
@@ -313,26 +345,30 @@ function AvailabilityRows({ projects }: { projects: Project[] }) {
         ))}
       </div>
       <p className="metrics-caption">
-        Status breakdown · {stats.total}{' '}
-        {stats.total === 1 ? 'project' : 'projects'}
+        {tr(
+          stats.total === 1
+            ? 'Status breakdown · {count} project'
+            : 'Status breakdown · {count} projects',
+        ).replace('{count}', String(stats.total))}
       </p>
     </>
   )
 }
 
 function CatalogueDashboard({ projects }: { projects: Project[] }) {
+  const { tr } = useLocale()
   const stats = ecosystemMetrics(projects)
   return (
     <>
       <div className="metrics-main">
         <div className="metrics-total">
-          <span>Total projects</span>
+          <span>{tr('Total projects')}</span>
           <strong data-metric="total">{stats.total}</strong>
-          <p>In the current project catalogue</p>
+          <p>{tr('In the current project catalogue')}</p>
         </div>
         <div className="metrics-chart">
           <div className="metrics-chart-head">
-            <span>Project availability</span>
+            <span>{tr('Project availability')}</span>
           </div>
           <AvailabilityRows projects={projects} />
         </div>
@@ -340,15 +376,15 @@ function CatalogueDashboard({ projects }: { projects: Project[] }) {
       <div className="metrics-bottom">
         <div>
           <strong data-metric="released">{stats.released}</strong>
-          <span>Available now</span>
+          <span>{tr('Available now')}</span>
         </div>
         <div>
           <strong data-metric="github">{stats.githubLinks}</strong>
-          <span>GitHub project links</span>
+          <span>{tr('GitHub project links')}</span>
         </div>
         <div>
           <strong data-metric="features">{stats.features}</strong>
-          <span>Documented features</span>
+          <span>{tr('Documented features')}</span>
         </div>
       </div>
     </>
@@ -362,7 +398,7 @@ function PopularityDashboard({
   data: ReturnType<typeof cataloguePopularity>
   snapshot: PopularitySnapshot
 }) {
-  const { tr } = useLocale()
+  const { tr, language } = useLocale()
   const selected = data.downloads[0]
   const repo = selected
     ? data.repositories.find((r) => r.project.id === selected.project.id)
@@ -370,19 +406,21 @@ function PopularityDashboard({
   const total =
     selected?.points.reduce((sum, p) => sum + p.downloads, 0) ??
     data.repositories.reduce((sum, r) => sum + r.stars, 0)
-  const sourceDate = dateText(snapshot.retrievedAt)
+  const sourceDate = dateText(snapshot.retrievedAt, language)
   if (!selected)
     return (
       <>
         <div className="metrics-main">
           <div className="metrics-total">
-            <span>GitHub stars across listed repositories</span>
+            <span>{tr('GitHub stars across listed repositories')}</span>
             <AnimatedNumber value={total} metric="github-stars-total" />
-            <p>Snapshot · {sourceDate}</p>
+            <p>
+              {tr('Snapshot')} · {sourceDate}
+            </p>
           </div>
           <div className="metrics-chart">
             <div className="metrics-chart-head">
-              <span>GitHub repository stars</span>
+              <span>{tr('GitHub repository stars')}</span>
             </div>
             <div className="metric-rows">
               {data.repositories.map((r) => (
@@ -424,8 +462,11 @@ function PopularityDashboard({
             metric="download-total"
           />
           <p>
-            {dateText(selected.points[0].date)} —{' '}
-            {dateText(selected.points[selected.points.length - 1].date)}
+            {dateText(selected.points[0].date, language)} —{' '}
+            {dateText(
+              selected.points[selected.points.length - 1].date,
+              language,
+            )}
           </p>
         </div>
         <div className="metrics-chart timeline-panel">
@@ -484,7 +525,7 @@ function PopularityDashboard({
           ) : (
             <>
               <AnimatedNumber value={selected.monthly} />
-              <span>Monthly PyPI downloads</span>
+              <span>{tr('Monthly PyPI downloads')}</span>
             </>
           )}
         </div>
@@ -497,9 +538,11 @@ function PopularityDashboard({
                 metric="github-contributors"
               />
               <span>
-                {repo.contributors === undefined
-                  ? 'GitHub forks'
-                  : 'Contributors'}
+                {tr(
+                  repo.contributors === undefined
+                    ? 'GitHub forks'
+                    : 'Contributors',
+                )}
               </span>
               <a
                 className="metrics-source"
@@ -514,7 +557,7 @@ function PopularityDashboard({
           ) : (
             <>
               <AnimatedNumber value={selected.points.length} />
-              <span>Recorded days</span>
+              <span>{tr('Recorded days')}</span>
             </>
           )}
         </div>
@@ -571,7 +614,7 @@ export function ProjectPopularity({
   detail?: boolean
   snapshot?: PopularitySnapshot
 }) {
-  const { tr } = useLocale()
+  const { tr, language } = useLocale()
   if (!snapshot) return null
   const { downloads, repositories } = projectPopularity(project, snapshot)
   if (!downloads.length && !repositories.length) return null
@@ -620,7 +663,7 @@ export function ProjectPopularity({
             {tr(item.label)} · {item.source}
           </span>
           <small className="metric-snapshot-date">
-            {dateText(snapshot.retrievedAt)}
+            {dateText(snapshot.retrievedAt, language)}
           </small>
           <PixelIcon name="arrowUpRight" size={12} />
         </a>
@@ -638,6 +681,7 @@ export function ProjectMetricRows({
   projects: Project[]
   snapshot?: PopularitySnapshot
 }) {
+  const { language } = useLocale()
   if (!snapshot) return null
   const main = cataloguePopularity(projects, snapshot).downloads[0]?.project.id
   const records = projects.filter((project) => {
@@ -649,7 +693,7 @@ export function ProjectMetricRows({
   })
   if (!records.length) return null
   return (
-    <div className="home-project-metrics wrap" lang="en">
+    <div className="home-project-metrics wrap" lang={language}>
       {records.map((project) => (
         <div key={project.id}>
           <strong lang="" dir="auto">

@@ -1,3 +1,7 @@
+.oyu-band-frame {
+  position: relative;
+  min-width: 0;
+}
 .oyu-band {
   overflow: hidden;
   width: 100%;
@@ -22,7 +26,8 @@
 }
 .oyu-band:where(
     [data-process-visible='true'][data-particle-state='idle']:not(
-        [data-particle-pressed='true']
+        [data-particle-pressed='true'],
+        [data-scroll-paused='true']
       )
   )
   .oyu-band-track {
@@ -31,6 +36,29 @@
 .oyu-band-track svg {
   display: block;
   overflow: visible;
+}
+.oyu-band-toggle {
+  position: absolute;
+  inset-inline-end: 8px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--muted, #8b7e74);
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+.oyu-band-toggle:is(:hover, :focus-visible) {
+  color: var(--accent-light, #c0512d);
+  border-color: currentColor;
+  background: var(--bg, #0a0a0a);
+}
+.oyu-band-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 @keyframes oyu-cycle {
   to {
@@ -55,5 +83,8 @@
   }
   .oyu-band-track {
     animation: none;
+  }
+  .oyu-band-toggle {
+    display: none;
   }
 }

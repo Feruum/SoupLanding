@@ -51,6 +51,7 @@ export function readShowcaseSite(): string {
     extras.team = {
       ...team,
       contributorsSource: ranking.source,
+      contributorsRetrieved: ranking.retrieved,
       contributors: ranking.contributors.map((entry) => {
         const { login, commits } = object(entry)
         if (

@@ -39,7 +39,7 @@ function PersonCard({
         </span>
         <span className="team-commit-total">
           {person.commits.toLocaleString(language)}
-          <span className="sr-only"> {tr('Commits')}</span>
+          <span className="team-commit-label"> {tr('Commits')}</span>
         </span>
       </a>
     )
@@ -99,7 +99,12 @@ export function SoupTeam({
   team: TeamShowcaseData
   companyName: string
 }) {
-  const { tr, language } = useLocale()
+  const { tr, language, copy } = useLocale()
+  const ranked =
+    team.contributors.length > 0 &&
+    team.contributorsSource &&
+    team.contributors.every((person) => person.commits !== undefined)
+  const [beforeDate, afterDate] = copy.contributorSnapshot.split('{date}')
   return (
     <section
       className="company-team"
@@ -127,20 +132,44 @@ export function SoupTeam({
           <PersonCard key={person.name} person={person} group="founder" />
         ))}
       </div>
-      <div className="team-group-label">
-        <h3>{tr('Contributors')}</h3>
-        {team.contributorsSource && (
-          <a
-            className="text-link team-contributor-source"
-            href={team.contributorsSource}
-            target="_blank"
-            rel="noopener noreferrer"
-            dir="auto"
-          >
-            {tr('Ranked by Soup CLI commits')}
-            <PixelIcon name="arrowUpRight" size={14} />
-          </a>
-        )}
+      <div className="team-group-label team-ranking-heading">
+        <h3>
+          {ranked
+            ? copy.contributorTop.replace(
+                '{count}',
+                team.contributors.length.toLocaleString(language),
+              )
+            : tr('Contributors')}
+        </h3>
+        <div className="team-ranking-meta">
+          {ranked && team.contributorsRetrieved && (
+            <span className="team-ranking-asof">
+              {beforeDate}
+              <time
+                className="team-ranking-date"
+                dateTime={team.contributorsRetrieved}
+              >
+                {new Intl.DateTimeFormat(language, {
+                  dateStyle: 'medium',
+                  timeZone: 'UTC',
+                }).format(new Date(team.contributorsRetrieved))}
+              </time>
+              {afterDate}
+            </span>
+          )}
+          {team.contributorsSource && (
+            <a
+              className="text-link team-contributor-source"
+              href={team.contributorsSource}
+              target="_blank"
+              rel="noopener noreferrer"
+              dir="auto"
+            >
+              {tr('Ranked by Soup CLI commits')}
+              <PixelIcon name="arrowUpRight" size={14} />
+            </a>
+          )}
+        </div>
       </div>
       <div className="team-grid team-contributors">
         {team.contributors.map((person) => (

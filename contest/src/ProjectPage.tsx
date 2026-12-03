@@ -1,3 +1,4 @@
+import './DetailLayout.css'
 import './ProductHeroLab.css'
 import { lazy, Suspense, useContext, useEffect, useRef, useState } from 'react'
 import { ProductMark } from './ProductMark'
@@ -113,7 +114,7 @@ function FeatureShowcase({
   project: Project
   features: Project['features']
 }) {
-  const { tr, language } = useLocale()
+  const { tr, dataText, language } = useLocale()
   const [active, setActive] = useState(0)
   const showcase = useRef<HTMLDivElement>(null)
   const tabs = useRef<HTMLElement>(null)
@@ -241,7 +242,9 @@ function FeatureShowcase({
             >
               <PixelIcon name={featureTabGlyph(feature.title)} size={16} />
               <span lang="" dir="auto">
-                {tr(feature.title ?? `Feature ${i + 1}`)}
+                {feature.title
+                  ? dataText(feature.title)
+                  : tr('Feature {number}').replace('{number}', String(i + 1))}
               </span>
             </button>
           ))}
@@ -264,7 +267,9 @@ function FeatureShowcase({
                   dir="auto"
                   className={feature.title ? undefined : 'sr-only'}
                 >
-                  {tr(feature.title ?? `Feature ${i + 1}`)}
+                  {feature.title
+                    ? dataText(feature.title)
+                    : tr('Feature {number}').replace('{number}', String(i + 1))}
                 </h3>
                 <Paragraphs value={feature.text} />
                 <FeatureContext project={project} title={feature.title} />
@@ -309,7 +314,7 @@ export default function ProjectPage({
       <LinkList links={project.links} showKind />
     </ProjectLinkScope.Provider>
   )
-  const { copy, tr, language } = useLocale()
+  const { copy, tr, dataText, language } = useLocale()
   const scene = heroScene(project)
   const features = projectFeatureSections(project)
   const staticSnapshot = productSnapshot(project)
@@ -374,7 +379,7 @@ export default function ProjectPage({
             {project.tagline ? (
               <>
                 <span className="sr-only">{project.name}: </span>
-                {tr(project.tagline)}
+                {dataText(project.tagline)}
               </>
             ) : (
               <>
@@ -393,7 +398,7 @@ export default function ProjectPage({
           )}
           {project.status_note && (
             <p className="detail-status-note" lang="" dir="auto">
-              {tr(project.status_note)}
+              {dataText(project.status_note)}
             </p>
           )}
           {project.install ||
@@ -413,7 +418,10 @@ export default function ProjectPage({
                   }
                 >
                   {releasedTarget
-                    ? tr(`Explore ${releasedTarget.name} (available now)`)
+                    ? tr('Explore {project} (available now)').replace(
+                        '{project}',
+                        () => releasedTarget.name,
+                      )
                     : copy.allProjects}
                   <PixelIcon name="arrowRight" />
                 </a>
@@ -522,7 +530,7 @@ export default function ProjectPage({
                 <h2 id="project-overview-title" tabIndex={-1}>
                   {project.install
                     ? `${tr('Get started with')} ${project.name}`
-                    : tr(story?.title ?? project.name)}
+                    : dataText(story?.title ?? project.name)}
                 </h2>
                 <Paragraphs value={project.description} />
                 {!project.description && project.summary && (
@@ -638,7 +646,7 @@ export default function ProjectPage({
                 <div>
                   <dt>{tr('Category')}</dt>
                   <dd lang="" dir="auto">
-                    {tr(project.category)}
+                    {dataText(project.category)}
                   </dd>
                 </div>
               )}

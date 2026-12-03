@@ -66,6 +66,8 @@ export type HomeModuleData = {
   projectId: string
   kind: Exclude<HeroKind, 'generic'>
   action: string
+  purpose?: string
+  audience?: string
   color: string
   icon: 'terminal' | 'layers' | 'monitor' | 'shield'
 }
@@ -109,6 +111,7 @@ export type TeamShowcaseData = {
   founders: Person[]
   contributors: Person[]
   contributorsSource?: string
+  contributorsRetrieved?: string
   description: string
   join?: {
     title: string
@@ -519,7 +522,13 @@ function normalizeHome(
           ] as const)
         const ink = color(r.color)
         return fields && ids.has(fields.projectId) && kind && icon && ink
-          ? { ...fields, kind, icon, color: ink }
+          ? {
+              ...fields,
+              ...optional(r, ['purpose', 'audience']),
+              kind,
+              icon,
+              color: ink,
+            }
           : undefined
       }),
       (entry) => entry.projectId,
@@ -640,6 +649,7 @@ function normalizeTeam(
     founders,
     contributors,
     contributorsSource: webUrl(v.contributorsSource),
+    contributorsRetrieved: date(v.contributorsRetrieved),
     join: joinFields && {
       ...joinFields,
       contributeUrl: webUrl(join.contributeUrl),

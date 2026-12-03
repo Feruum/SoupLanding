@@ -10,6 +10,7 @@ import {
 import type { ReactNode } from 'react'
 import { PixelIcon } from '../../src/soup/PixelIcon'
 import { SOUP_GLYPH } from '../../src/soup/glyphs'
+import './WorldPreview.css'
 
 const FooterSandbox = lazy(() => import('./FooterSandbox'))
 

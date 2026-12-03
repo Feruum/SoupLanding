@@ -136,11 +136,26 @@
 .team-contributor-account svg {
   flex: none;
 }
+.team-ranking-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.team-ranking-asof {
+  color: var(--muted);
+  font: 11px/1.35 var(--font-mono);
+}
 .team-commit-total {
   color: var(--muted);
   flex: none;
   font: 12px/1.35 var(--font-mono);
   font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.team-commit-label {
+  display: block;
+  font-size: 10px;
 }
 .team-person:last-child {
   border-inline-end: 0;

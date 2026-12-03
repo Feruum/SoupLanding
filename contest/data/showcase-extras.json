@@ -6,6 +6,8 @@
         "projectId": "soup-cli",
         "kind": "terminal",
         "action": "Teach, check and run",
+        "purpose": "Train, check and run",
+        "audience": "Developers & ML engineers",
         "color": "#d16e42",
         "icon": "terminal"
       },
@@ -13,6 +15,8 @@
         "projectId": "layer-streaming",
         "kind": "layers",
         "action": "Part of Soup CLI",
+        "purpose": "Train on smaller GPUs",
+        "audience": "GPU users & researchers",
         "color": "#53a6a4",
         "icon": "layers"
       },
@@ -20,6 +24,8 @@
         "projectId": "soup-zero",
         "kind": "workspace",
         "action": "Desktop app in development",
+        "purpose": "Teach and run desktop AI",
+        "audience": "Personal AI users",
         "color": "#9477c0",
         "icon": "monitor"
       },
@@ -27,6 +33,8 @@
         "projectId": "soup-wall",
         "kind": "shield",
         "action": "Protect connected AI apps",
+        "purpose": "Protect AI apps & agents",
+        "audience": "AI app teams",
         "color": "#c69c56",
         "icon": "shield"
       }

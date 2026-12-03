@@ -12,7 +12,7 @@ import {
 } from './product-hero'
 
 export function ProjectPreview({ project }: { project: Project }) {
-  const { tr, language } = useLocale()
+  const { tr, language, dataText } = useLocale()
   const kind = heroScene(project).kind
   const preview = project.showcase?.preview
   if (
@@ -44,7 +44,7 @@ export function ProjectPreview({ project }: { project: Project }) {
                     {h.value}
                   </strong>
                   <span lang="" dir="auto">
-                    {h.label && tr(h.label)}
+                    {h.label && dataText(h.label)}
                   </span>
                 </div>
               ))}
@@ -129,7 +129,7 @@ export function ProjectPreview({ project }: { project: Project }) {
                   {h.value}
                 </strong>
                 <span lang="" dir="auto">
-                  {h.label && tr(h.label)}
+                  {h.label && dataText(h.label)}
                 </span>
               </div>
             ))}

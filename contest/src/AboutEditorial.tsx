@@ -24,6 +24,7 @@ import {
 import type { AsciiKind } from './about-editorial'
 import { attachWaveInteraction } from './about-wave-interaction'
 import './AboutEditorial.css'
+import { useLocale } from './locale'
 
 const missionGlyphs = asciiGlyphs('mission')
 const fields = {
@@ -288,6 +289,7 @@ function useEmblemDrag(reduced: boolean, onActivate: () => void) {
 }
 
 export function AboutEmblem() {
+  const { tr } = useLocale()
   const stage = useRef<HTMLElement>(null)
   const reduced = useReduced()
   const [paused, setPaused] = useState(false)
@@ -425,18 +427,18 @@ export function AboutEmblem() {
       <button
         type="button"
         className="about-emblem-drag"
-        aria-label={
+        aria-label={tr(
           reduced
             ? 'Rotate Soup logo'
             : paused
               ? 'Play logo animation'
-              : 'Pause logo animation'
-        }
-        title={
+              : 'Pause logo animation',
+        )}
+        title={tr(
           reduced
             ? 'Drag or use arrow keys to rotate'
-            : 'Click to play or pause; drag or use arrow keys to rotate'
-        }
+            : 'Click to play or pause; drag or use arrow keys to rotate',
+        )}
         {...drag.handlers}
       />
     </figure>

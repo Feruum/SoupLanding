@@ -66,6 +66,7 @@ test('the live composer reads the refreshed snapshot and shipped archive manifes
   assert.match(parsed.showcase.team.description, /Based in Kazakhstan/)
   const contributors = parsed.showcase.team.contributors
   assert.equal(contributors.length, 40)
+  assert.equal(parsed.showcase.team.contributorsRetrieved, '2026-12-02')
   assert.equal(
     new Set(contributors.map((person) => person.name.toLowerCase())).size,
     40,
@@ -81,6 +82,11 @@ test('the live composer reads the refreshed snapshot and shipped archive manifes
   )
   assert.equal(parsed.showcase.archive.slugs.length, 131)
   assert.equal(parsed.showcase.home.modules.length, 4)
+  assert.ok(
+    parsed.showcase.home.modules.every(
+      (module) => module.purpose && module.audience,
+    ),
+  )
   assert.equal(parsed.projects.filter((p) => p.showcase.scene).length, 4)
   assert.equal(
     parsed.projects.find((p) => p.showcase.scene.kind === 'terminal').showcase

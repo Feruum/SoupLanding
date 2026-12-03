@@ -4,10 +4,12 @@ import { PixelIcon } from '../../src/soup/PixelIcon'
 import translations from './locale-copy.json'
 import {
   currentPresentationDictionary,
+  dataPresentationDictionary,
   loadPresentationDictionary,
+  presentationStatus,
   presentationText,
 } from './presentation-copy'
-import type { PresentationDictionary } from './presentation-copy'
+import type { CatalogueMode, PresentationDictionary } from './presentation-copy'
 import {
   defaultLanguage,
   isLanguage,
@@ -45,16 +47,23 @@ function persistLanguage(next: Language, updateUrl = true) {
 const LocaleContext = createContext({
   language: defaultLanguage as Language,
   copy: translations.en,
+  mode: 'strict' as CatalogueMode,
   dictionary: undefined as PresentationDictionary | undefined,
   select: (_language: Language) => {},
 })
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState(readLanguage)
-  const [dictionary, setDictionary] = useState(currentPresentationDictionary)
+  const mode: CatalogueMode =
+    document.documentElement.dataset.catalogueMode === 'expanded'
+      ? 'expanded'
+      : 'strict'
+  const [dictionary, setDictionary] = useState(() =>
+    currentPresentationDictionary(mode),
+  )
   useEffect(() => {
     if (language === 'en' || dictionary) return
     let current = true
-    loadPresentationDictionary().then(
+    loadPresentationDictionary(mode).then(
       (value) => {
         if (current) setDictionary(value)
       },
@@ -65,7 +74,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     return () => {
       current = false
     }
-  }, [language, dictionary])
+  }, [language, dictionary, mode])
   useEffect(() => {
     if (language !== 'en' && !dictionary) return
     document.documentElement.lang = language
@@ -91,7 +100,13 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   }
   return (
     <LocaleContext.Provider
-      value={{ language, copy: translations[language], dictionary, select }}
+      value={{
+        language,
+        copy: translations[language],
+        mode,
+        dictionary,
+        select,
+      }}
     >
       {children}
     </LocaleContext.Provider>
@@ -99,16 +114,30 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 }
 export function useLocale() {
   const locale = useContext(LocaleContext)
+  const dataDictionary = dataPresentationDictionary(
+    locale.mode,
+    locale.dictionary,
+  )
   return {
     ...locale,
+    dictionary: dataDictionary,
     tr: (value: string) =>
       presentationText(value, locale.language, locale.dictionary),
+    dataText: (value: string) =>
+      presentationText(value, locale.language, dataDictionary),
+    statusText: (status: string) =>
+      presentationStatus(
+        status,
+        locale.language,
+        locale.mode,
+        locale.dictionary,
+      ),
   }
 }
 
 /** Native picker: keyboard/touch support without another dropdown state machine. */
 export function HeaderLanguage({ onOpen }: { onOpen?: () => void }) {
-  const { language, copy, select } = useLocale()
+  const { language, copy, mode, select } = useLocale()
   return (
     <label className="header-language" title={copy.language}>
       <PixelIcon name="globe" size={16} />
@@ -117,9 +146,11 @@ export function HeaderLanguage({ onOpen }: { onOpen?: () => void }) {
         aria-label={copy.language}
         value={language}
         lang={language}
-        onFocus={() => void loadPresentationDictionary().catch(() => undefined)}
+        onFocus={() =>
+          void loadPresentationDictionary(mode).catch(() => undefined)
+        }
         onPointerDown={() => {
-          void loadPresentationDictionary().catch(() => undefined)
+          void loadPresentationDictionary(mode).catch(() => undefined)
           onOpen?.()
         }}
         onChange={(event) => {

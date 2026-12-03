@@ -1,7 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/onest'
 import '@fontsource-variable/jetbrains-mono'
-import '../../src/soup/themes/themes.css'
+import '../../src/soup/themes/theme-transition.css'
 import './styles.css'
 import './reference.css'
 import './pages.css'

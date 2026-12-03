@@ -90,6 +90,9 @@ assert.deepEqual(
   [4, 4, 1, 18, 40, 4, ...(strict ? [40, 4] : [])],
 )
 const original = parseSite(JSON.parse(originalBytes))
+const localeCopy = JSON.parse(
+  await readFile(join(workspace, 'contest/src/locale-copy.json'), 'utf8'),
+)
 const actualFixture = fixtures[0]
 let data = actualFixture
 const types = {
@@ -263,7 +266,7 @@ async function coldHome(waitForNetworkIdle = false) {
   const start = Date.now()
   const { loaderId } = await command('Page.navigate', { url: base })
   await until(
-    'document.readyState==="complete" && !!document.querySelector("main [data-project-id]")',
+    'document.readyState==="complete" && !!document.querySelector("main [data-project-id], main #projects.portfolio-section .portfolio-plane")',
     'home loaded',
   )
   await evaluate('document.fonts.ready.then(()=>true)')
@@ -361,21 +364,6 @@ async function homeCheck(label) {
       )
   }
   assert.equal(
-    await evaluate('document.querySelectorAll(".portfolio-plane").length'),
-    site.projects.length >= 2 && site.projects.length <= 4
-      ? site.projects.length
-      : 0,
-    `${label}: exactly one portfolio plane per project in small catalogues`,
-  )
-  if (site.projects.length >= 2 && site.projects.length <= 4)
-    assert.ok(
-      await evaluate(
-        `document.querySelector('.portfolio-section .portfolio-heading h2').textContent.includes(${JSON.stringify(site.company.name)})`,
-      ),
-      `${label}: current company in portfolio heading`,
-    )
-
-  assert.equal(
     await evaluate(
       'document.querySelectorAll(".header-language select option").length',
     ),
@@ -406,6 +394,49 @@ async function homeCheck(label) {
   }
   await pageCheck(label)
 }
+
+/** The complete catalogue is present on load. Secondary presentation may wait
+ * until the reader scrolls past it, outside the cold-transfer budget. */
+async function checkHomePanels(label) {
+  const { site } = data
+  if (strict) {
+    await until(
+      '!!document.querySelector(".home-panels-anchor")',
+      `${label}: secondary content anchor`,
+    )
+    await evaluate(
+      'document.querySelector(".home-panels-anchor").scrollIntoView({block:"center",behavior:"instant"});true',
+    )
+  }
+  await until(
+    '!!document.querySelector(".ecosystem-dashboard")',
+    `${label}: secondary catalogue dashboard`,
+  )
+  assert.equal(
+    await evaluate('document.querySelectorAll(".portfolio-plane").length'),
+    site.projects.length >= 2 && site.projects.length <= 4
+      ? site.projects.length
+      : 0,
+    `${label}: exactly one portfolio plane per project in small catalogues`,
+  )
+  if (site.projects.length >= 2 && site.projects.length <= 4)
+    assert.ok(
+      await evaluate(
+        `document.querySelector('.portfolio-section .portfolio-heading h2').textContent.includes(${JSON.stringify(site.company.name)})`,
+      ),
+      `${label}: current company in portfolio heading`,
+    )
+  if (!site.showcase)
+    assert.equal(
+      await evaluate(
+        'document.querySelectorAll(".company-team,.company-join,.workflow-section,.platform-section,.hero-lab,.world-screen,.world-play,.footer-sandbox,.popularity-main,.popularity-bottom").length',
+      ),
+      0,
+      `${label}: deferred panels must not add showcase blocks without extension`,
+    )
+  await pageCheck(`${label}: secondary content`)
+}
+
 async function checkFilters() {
   const item = data.site.projects[21]
   const selector = '#projects [data-project-id]'
@@ -551,6 +582,185 @@ async function detailCheck(project) {
     )
   await pageCheck(label)
 }
+
+/** UI labels may be translated; supplied company and project fields must stay literal. */
+async function checkStrictLanguages() {
+  const collision = {
+    schema: 1,
+    company: {
+      name: 'Aster',
+      tagline: 'Filter by status',
+      about: 'Reset',
+      links: [{ kind: 'site', label: 'Category', url: 'https://example.org/' }],
+    },
+    projects: [
+      {
+        id: 'literal',
+        name: 'Literal project',
+        status: 'Category',
+        tagline: 'Explore project',
+        summary: 'Reset',
+        audience: 'Category',
+        status_note: 'Filter by status',
+        description: 'Project information',
+        category: 'About',
+        features: [{ title: 'Reset', text: 'Category' }],
+        links: [{ kind: 'site', label: 'Reset', url: 'https://example.org/' }],
+      },
+    ],
+  }
+  const literalFixture = {
+    name: 'interface-word collision',
+    site: parseSite(collision),
+    bytes: Buffer.from(JSON.stringify(collision)),
+  }
+  await resize(360, 800)
+  await motion('reduce')
+  for (const fixture of [actualFixture, literalFixture]) {
+    data = fixture
+    await coldHome()
+    for (const code of ['zh-CN', 'ar', 'kk']) {
+      const label = `${fixture.name} strict locale ${code}`
+      await route('#/', 'main .hero-headline')
+      await evaluate(
+        `(()=>{const select=document.querySelector('.header-language select'); select.value=${string(code)}; select.dispatchEvent(new Event('change',{bubbles:true})); return true})()`,
+      )
+      await until(
+        `document.documentElement.lang===${string(code)} && document.querySelector('.header-language select').value===${string(code)}`,
+        label,
+      )
+      assert.equal(
+        normalized(
+          await evaluate(
+            'document.querySelector(".hero-headline").textContent',
+          ),
+        ),
+        fixture.site.company.tagline ?? fixture.site.company.name,
+        `${label}: literal headline`,
+      )
+      assert.equal(
+        normalized(
+          await evaluate('document.querySelector("#projects h2").textContent'),
+        ),
+        `${localeCopy[code].allProjects}.`,
+        `${label}: localized catalogue heading`,
+      )
+      const cards = await evaluate(
+        `[...document.querySelectorAll('main [data-project-id]')].map(el=>({id:el.dataset.projectId, name:el.querySelector('h3 a')?.textContent, summary:el.querySelector('.card-summary')?.textContent, audience:el.querySelector('.audience p')?.textContent, category:el.querySelector('.card-category')?.textContent, status:el.querySelector('.status')?.textContent, note:el.querySelector('.status-note')?.textContent}))`,
+      )
+      assert.equal(cards.length, fixture.site.projects.length, label)
+      for (const project of fixture.site.projects) {
+        const card = cards.find((record) => record.id === project.id)
+        assert.ok(card, `${label}: missing card ${project.id}`)
+        for (const [actual, expected, field] of [
+          [card.name, project.name, 'name'],
+          [card.summary, project.summary || project.tagline, 'summary'],
+          [card.audience, project.audience, 'audience'],
+          [card.category, project.category, 'category'],
+          [card.note, project.status_note, 'status note'],
+          ...(fixture === literalFixture
+            ? [[card.status, project.status, 'unknown status']]
+            : []),
+        ])
+          if (expected)
+            assert.equal(
+              normalized(actual ?? ''),
+              normalized(expected),
+              `${label} ${project.id}: literal ${field}`,
+            )
+      }
+      await pageCheck(`${label} home`)
+      for (const project of fixture.site.projects) {
+        await route('#/projects/' + project.id, '.product-hero')
+        await until(
+          `document.querySelector('main h1')?.textContent.includes(${string(project.name)})`,
+          `${label} ${project.id}`,
+        )
+        const detail = normalized(await mainText())
+        for (const value of [
+          project.name,
+          project.tagline,
+          project.summary,
+          project.description,
+          project.audience,
+          project.status_note,
+          project.category,
+          project.license,
+          project.install,
+          project.updated,
+          project.parent,
+          ...project.tags,
+          ...project.highlights.flatMap((highlight) => [
+            highlight.label,
+            highlight.value,
+          ]),
+          ...project.features.flatMap((feature) => [
+            feature.title,
+            feature.text,
+          ]),
+          ...project.links.map((link) => link.label),
+        ])
+          if (value)
+            assert.ok(
+              detail.includes(normalized(value)),
+              `${label} ${project.id}: missing literal ${value.slice(0, 100)}`,
+            )
+        if (project.summary)
+          assert.equal(
+            normalized(
+              await evaluate(
+                'document.querySelector(".detail-summary").innerText',
+              ),
+            ),
+            normalized(project.summary),
+            `${label}: exact detail summary`,
+          )
+        if (project.description)
+          assert.equal(
+            normalized(
+              await evaluate(
+                'document.querySelector(".project-intro-copy .prose").innerText',
+              ),
+            ),
+            normalized(project.description),
+            `${label}: exact detail description`,
+          )
+        await pageCheck(`${label} ${project.id}`)
+      }
+      await route('#/about', 'main .company-page')
+      if (fixture.site.company.tagline)
+        assert.equal(
+          normalized(
+            await evaluate(
+              'document.querySelector(".company-cover-tagline").innerText',
+            ),
+          ),
+          normalized(fixture.site.company.tagline),
+          `${label}: exact about tagline`,
+        )
+      if (fixture.site.company.about)
+        assert.equal(
+          normalized(
+            await evaluate(
+              'document.querySelector(".company-mission .prose").innerText',
+            ),
+          ),
+          normalized(fixture.site.company.about),
+          `${label}: exact about description`,
+        )
+      await pageCheck(`${label} about`)
+      console.log(`${label}: supplied text unchanged and interface localized`)
+    }
+  }
+  await evaluate(
+    `(()=>{const select=document.querySelector('.header-language select'); select.value='en'; select.dispatchEvent(new Event('change',{bubbles:true})); return true})()`,
+  )
+  await until(
+    `document.documentElement.lang==='en'`,
+    'reset interface language',
+  )
+}
+
 function checkTransfer(label) {
   const images = new Set()
   const origin = new URL(base).origin
@@ -742,7 +952,9 @@ async function docsSweep() {
     evidence.originalArchiveError = String(error)
   }
   evidence.finishedAt = new Date().toISOString()
-  const output = join(workspace, 'docs/soup/qa/egm-remediation/docs-sweep.json')
+  const output = process.env.DOCS_SWEEP_OUTPUT
+    ? resolve(process.env.DOCS_SWEEP_OUTPUT)
+    : join(workspace, 'docs/soup/qa/egm-remediation/docs-sweep.json')
   await mkdir(dirname(output), { recursive: true })
   await writeFile(output, JSON.stringify(evidence, null, 2) + '\n')
   console.log(`Wrote ${output}`)
@@ -892,6 +1104,7 @@ try {
       }
       checkTransfer(`Cold home ${width}×${height} normal motion, 10 s`)
       await pageCheck(`Cold home ${width}×${height} after 10 s`)
+      await checkHomePanels(`Home panels ${width}×${height}`)
     }
 
     await motion('reduce')
@@ -906,6 +1119,9 @@ try {
           if (fixture.name === 'dense-forty')
             await delay(Math.max(0, 10_000 - (Date.now() - start)))
           checkTransfer(`${fixture.name} cold home ${width}×${height}`)
+        }
+        await checkHomePanels(`${fixture.name} home panels ${width}×${height}`)
+        if (strict) {
           // The other forty-project fixture already covers every detail route.
           if (fixture.name === 'dense-forty') continue
           await motion('reduce')
@@ -979,7 +1195,9 @@ try {
     await coldHome()
     await evaluate('document.documentElement.dir="rtl"; true')
     await homeCheck('40 entries · RTL dark · 360 px')
+    await checkHomePanels('40 entries · RTL dark · 360 px')
     await detailCheck(data.site.projects[0])
+    if (strict) await checkStrictLanguages()
     console.log(
       'Offline submission browser gate passed (1, 4, 18, 40, same-ID replacement; all required widths)',
     )

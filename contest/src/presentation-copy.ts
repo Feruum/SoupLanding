@@ -1,32 +1,73 @@
 import type { Language } from './locale-settings'
 import type { Project } from './model'
-import { catalogueSummary } from './model.ts'
+import { catalogueSummary, statusLabel } from './model.ts'
 import summaries from './compact-summaries.json' with { type: 'json' }
 
 export type PresentationDictionary = Readonly<Record<string, readonly string[]>>
+export type CatalogueMode = 'strict' | 'expanded'
 const compact: Readonly<Record<string, string>> = summaries
 const indexes = { 'zh-CN': 0, ar: 1, kk: 2 } as const
 
-let loaded: PresentationDictionary | undefined
-let loading: Promise<PresentationDictionary> | undefined
+const loaded: Partial<Record<CatalogueMode, PresentationDictionary>> = {}
+const loading: Partial<Record<CatalogueMode, Promise<PresentationDictionary>>> =
+  {}
 
-/** Only alternative-language readers pay for the additional marketing copy. */
-export function loadPresentationDictionary(): Promise<PresentationDictionary> {
-  if (loaded) return Promise.resolve(loaded)
-  if (!loading) {
-    loading = import('./presentation-translations.json', {
+/** Strict readers load interface labels only; the expanded catalogue can also
+ * translate its known supplied copy. */
+export function loadPresentationDictionary(
+  mode: CatalogueMode = 'expanded',
+): Promise<PresentationDictionary> {
+  if (loaded[mode]) return Promise.resolve(loaded[mode])
+  if (!loading[mode]) {
+    const labels = import('./interface-translations.json', {
       with: { type: 'json' },
     })
-      .then(({ default: dictionary }) => (loaded = dictionary))
+    const dictionary =
+      mode === 'strict'
+        ? labels.then(({ default: dictionary }) => dictionary)
+        : Promise.all([
+            labels,
+            import('./presentation-translations.json', {
+              with: { type: 'json' },
+            }),
+          ]).then(([labels, copy]) => ({ ...labels.default, ...copy.default }))
+    loading[mode] = dictionary
+      .then((value) => (loaded[mode] = value))
       .catch((error) => {
-        loading = undefined
+        delete loading[mode]
         throw error
       })
   }
-  return loading
+  return loading[mode]
 }
 
-export const currentPresentationDictionary = () => loaded
+export const currentPresentationDictionary = (mode: CatalogueMode) =>
+  loaded[mode]
+
+/** Supplied values are authoritative in the strict contest catalogue, even
+ * when their wording coincides with an interface label. */
+export function dataPresentationDictionary(
+  mode: CatalogueMode,
+  dictionary?: PresentationDictionary,
+): PresentationDictionary | undefined {
+  return mode === 'expanded' ? dictionary : undefined
+}
+
+export function presentationStatus(
+  status: string,
+  language: Language,
+  mode: CatalogueMode,
+  dictionary?: PresentationDictionary,
+) {
+  const label = statusLabel(status)
+  return presentationText(
+    label,
+    language,
+    label !== status
+      ? dictionary
+      : dataPresentationDictionary(mode, dictionary),
+  )
+}
 
 /** Translate exact source phrases only. Unknown replacement data stays authoritative. */
 export function presentationText(

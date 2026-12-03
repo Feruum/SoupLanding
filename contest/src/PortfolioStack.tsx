@@ -10,6 +10,7 @@ import { ProductMark, ProductPlate } from './ProductMark'
 import { Status } from './CatalogueContent'
 import { ProjectPreview } from './ProjectEvidence'
 import { useLocale } from './locale'
+import './PortfolioStack.css'
 
 const CYCLE_MS = 3400
 
@@ -25,11 +26,8 @@ export function PortfolioStack({
   asProjectIndex?: boolean
 }) {
   const layers = portfolioProjects(projects)
-  const roles = new Map(
-    homeModules(projects, home).map((module) => [
-      module.project.id,
-      module.action,
-    ]),
+  const modules = new Map(
+    homeModules(projects, home).map((module) => [module.project.id, module]),
   )
   const [selection, setSelection] = useState<string>()
   const [manualPause, setManualPause] = useState(false)
@@ -46,7 +44,7 @@ export function PortfolioStack({
   const id = useId()
   const headingId = asProjectIndex ? 'projects-title' : `${id}-title`
   const controls = useRef(new Map<string, HTMLButtonElement>())
-  const { copy, tr } = useLocale()
+  const { copy, dataText } = useLocale()
   const autoEnabled = asProjectIndex && layers.length > 1
   const playing =
     autoEnabled &&
@@ -181,7 +179,12 @@ export function PortfolioStack({
             setFocused(false)
         }}
       >
-        <div className="portfolio-visual" data-aligned={aligned} ref={visual}>
+        <div
+          className="portfolio-visual"
+          data-aligned={aligned}
+          data-rich-labels={asProjectIndex}
+          ref={visual}
+        >
           <div className="portfolio-art">
             <svg
               className="portfolio-svg"
@@ -251,6 +254,7 @@ export function PortfolioStack({
           >
             {visualOrder.map((project, index) => {
               const chosen = active.id === project.id
+              const module = modules.get(project.id)
               return (
                 <button
                   key={project.id}
@@ -274,10 +278,37 @@ export function PortfolioStack({
                   onKeyDown={(event) => onKey(event, index)}
                 >
                   <ProductMark project={project} />
-                  <span lang="" dir="auto">
-                    {project.name}
-                  </span>
+                  {asProjectIndex ? (
+                    <span className="portfolio-tab-name">
+                      <span lang="" dir="auto">
+                        {project.name}
+                      </span>
+                      <Status project={project} compact />
+                    </span>
+                  ) : (
+                    <span lang="" dir="auto">
+                      {project.name}
+                    </span>
+                  )}
                   <PixelIcon name="arrowRight" size={16} />
+                  {asProjectIndex && (module?.purpose || module?.audience) && (
+                    <span className="portfolio-tab-summary">
+                      {module.purpose && (
+                        <span lang="" dir="auto">
+                          {dataText(module.purpose)}
+                        </span>
+                      )}
+                      {module.audience && (
+                        <span
+                          className="portfolio-tab-audience"
+                          lang=""
+                          dir="auto"
+                        >
+                          {dataText(module.audience)}
+                        </span>
+                      )}
+                    </span>
+                  )}
                 </button>
               )
             })}
@@ -294,7 +325,7 @@ export function PortfolioStack({
           {layers.map((project) => {
             const selected = active.id === project.id
             const { parent } = relatedProjects(project, projects)
-            const role = roles.get(project.id)
+            const role = modules.get(project.id)?.action
             const parentRole = parent && role === `Part of ${parent.name}`
             const tagline = parentRole
               ? project.tagline
@@ -327,12 +358,12 @@ export function PortfolioStack({
                 </h3>
                 {tagline && (
                   <p className="portfolio-tagline" lang="" dir="auto">
-                    {tr(tagline)}
+                    {dataText(tagline)}
                   </p>
                 )}
                 {context && (
                   <p className="portfolio-context" lang="" dir="auto">
-                    {tr(context)}
+                    {dataText(context)}
                   </p>
                 )}
                 {parent && (
@@ -345,7 +376,7 @@ export function PortfolioStack({
                 )}
                 {project.status_note && (
                   <p className="status-note" lang="" dir="auto">
-                    {tr(project.status_note)}
+                    {dataText(project.status_note)}
                   </p>
                 )}
                 {project.showcase?.preview && (

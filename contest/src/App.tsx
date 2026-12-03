@@ -20,7 +20,6 @@ import {
   projectHref,
   routeFromHash,
   safeHref,
-  statusLabel,
 } from './model'
 import type { Company, Filters, Project, Site } from './model'
 import { useTheme } from './theme'
@@ -28,37 +27,36 @@ import {
   CatalogueSummary,
   ExternalLink,
   LinkList,
-  Paragraphs,
+  CompanyEmail,
   Status,
 } from './CatalogueContent'
 import { CopyCommand } from './CopyCommand'
 import { LazySectionBoundary } from './LazySectionBoundary'
 import { FooterLanguages, HeaderLanguage, useLocale } from './locale'
 import { hasCompactPresentation } from './presentation-copy'
-import { EcosystemDashboard, ProjectMetricRows } from './PopularityPanel'
 import { fieldGlyph } from './wordmark'
 import { OYU_GLYPH } from '../../src/soup/glyphs'
-import { Intro, jumpTo, useIntro } from './motion'
+import { Intro, useIntro } from './motion'
 import { SoupBowl } from '../../src/soup/SoupBowl'
-import FooterPixelWordmark from './FooterPixelWordmark'
-import FooterWorldPreview from './FooterWorldPreview'
 import { ProductMark } from './ProductMark'
-import { PortfolioStack } from './PortfolioStack'
-import { HomeEvidence } from './HomeEvidence'
 import { homeResources, portfolioIsProjectIndex } from './home-story'
 import { projectTone } from './product-hero'
 import { docsHref, accessibleDocs } from './docs-routing'
 import { DocumentationScope, ProjectLinkScope } from './docs-context'
-import type * as CompanyPeopleComponents from './CompanyPeople'
-import type * as AboutEditorialComponents from './AboutEditorial'
+import type { AboutExtras } from './CompanyPage'
 import type * as HomeStoryComponents from './HomeStory'
 import { useScrollMotion } from '../../src/soup/motion/useScrollMotion'
 import type { ScrollGroup } from '../../src/soup/motion/scroll-motion'
+import { useViewportReady } from './viewport-ready'
 
 const loadDocCenter = () => import('./DocCenter')
 const loadProjectPage = () => import('./ProjectPage')
 const DocCenter = lazy(loadDocCenter)
 const ProjectPage = lazy(loadProjectPage)
+const loadHomePanels = () => import('./HomePanels')
+const HomePanels = lazy(loadHomePanels)
+const FooterPixelWordmark = lazy(() => import('./FooterPixelWordmark'))
+const FooterWorldPreview = lazy(() => import('./FooterWorldPreview'))
 const HeroPixelField = lazy(() =>
   import('../../src/components/HeroPixelField').then(({ HeroPixelField }) => ({
     default: HeroPixelField,
@@ -67,16 +65,11 @@ const HeroPixelField = lazy(() =>
 // The Motion-powered editorial page and its team illustrations are needed
 // only on the extended About route. Mount the full page after they load so
 // scroll observers still see every section on their first measurement.
-type AboutExtras = Pick<
-  typeof AboutEditorialComponents,
-  'AboutEmblem' | 'AboutMissionWave'
-> &
-  Pick<typeof CompanyPeopleComponents, 'SoupTeam' | 'SoupJoin'>
 const ExtendedAboutPage = lazy(async () => {
-  const [editorial, people] = await Promise.all([
+  const [editorial, people, company] = await Promise.all([
     import('./AboutEditorial'),
     import('./CompanyPeople'),
-    import('./CompanyMotion.css'),
+    import('./CompanyPage'),
   ])
   const extras: AboutExtras = {
     AboutEmblem: editorial.AboutEmblem,
@@ -84,16 +77,14 @@ const ExtendedAboutPage = lazy(async () => {
     SoupTeam: people.SoupTeam,
     SoupJoin: people.SoupJoin,
   }
+  const CompanyPage = company.default
   return {
     default: ({ site }: { site: Site }) => (
-      <AboutPage site={site} extras={extras} />
+      <CompanyPage site={site} extras={extras} />
     ),
   }
 })
-const CoreAboutPage = lazy(async () => {
-  await import('./CompanyMotion.css')
-  return { default: AboutPage }
-})
+const CoreAboutPage = lazy(() => import('./CompanyPage'))
 
 // The static wordmark is independent of the progressive canvas effect.
 // A failed decorative chunk must never take the catalogue offline.
@@ -128,19 +119,6 @@ function OrnamentMark({ className = '' }: { className?: string }) {
     >
       <path d={pixelPath} />
     </svg>
-  )
-}
-
-function CompanyEmail({ email }: { email: string }) {
-  const href = safeHref(`mailto:${email}`)
-  return href ? (
-    <a className="text-link" href={href} lang="" dir="auto">
-      {email}
-    </a>
-  ) : (
-    <span lang="" dir="auto">
-      {email}
-    </span>
   )
 }
 
@@ -183,7 +161,7 @@ function Header({
   projects: Project[]
 }) {
   const { resolved, toggle } = useTheme()
-  const { copy, tr, language } = useLocale()
+  const { copy, tr, language, dataText } = useLocale()
   const [open, setOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false)
@@ -550,7 +528,7 @@ function Header({
                         lang=""
                         dir="auto"
                       >
-                        {tr(project.category)}
+                        {dataText(project.category)}
                       </small>
                     )}
                     <Status project={project} compact />
@@ -643,7 +621,7 @@ function Header({
                     <Status project={project} />
                     {project.status_note && (
                       <small className="status-note" lang="" dir="auto">
-                        {tr(project.status_note)}
+                        {dataText(project.status_note)}
                       </small>
                     )}
                   </a>
@@ -662,16 +640,22 @@ function Footer({
   projects,
   pageKey,
   world = false,
+  strictMode = false,
 }: {
   company: Company
   projects: Project[]
   pageKey: string
   world?: boolean
+  strictMode?: boolean
 }) {
   const { copy } = useLocale()
+  const decoration = useViewportReady<HTMLDivElement>(!strictMode)
   return (
     <footer className="footer site-footer">
-      <OrnamentBand />
+      <OrnamentBand
+        pauseLabel={copy.ornamentPause}
+        resumeLabel={copy.ornamentPlay}
+      />
       <div className="footer-columns wrap">
         <div className="footer-identity">
           <a className="brand" href="#/">
@@ -728,11 +712,29 @@ function Footer({
         )}
       </div>
       <FooterLanguages />
-      {world ? (
-        <FooterWorldPreview key={pageKey} />
-      ) : (
-        <FooterPixelWordmark key={pageKey} name={company.name} />
-      )}
+      <div
+        ref={decoration.ref}
+        className={
+          decoration.ready ? undefined : 'footer-decoration-placeholder'
+        }
+      >
+        {decoration.ready && (
+          <Suspense
+            fallback={
+              <div
+                className="footer-decoration-placeholder"
+                aria-hidden="true"
+              />
+            }
+          >
+            {world ? (
+              <FooterWorldPreview key={pageKey} />
+            ) : (
+              <FooterPixelWordmark key={pageKey} name={company.name} />
+            )}
+          </Suspense>
+        )}
+      </div>
       <div className="footer-bottom wrap">
         <span lang="" dir="auto">
           {company.name}
@@ -765,15 +767,26 @@ function Hero({
   company,
   projects,
   compact = false,
+  strictMode = false,
 }: {
   company: Company
   projects: Project[]
   compact?: boolean
+  strictMode?: boolean
 }) {
   const { copy } = useLocale()
   const introPhase = useIntro()
   const glyph = useMemo(() => fieldGlyph(company.name), [company.name])
   const [painted, setPainted] = useState(false)
+  const [fieldActive, setFieldActive] = useState(!strictMode)
+  const activateField = () => {
+    if (
+      strictMode &&
+      !fieldActive &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+      setFieldActive(true)
+  }
   const onPainted = useCallback(() => setPainted(true), [])
   const onFieldFailure = useCallback(() => setPainted(false), [])
   const ready = projects.find(
@@ -786,8 +799,10 @@ function Hero({
       id="home"
       data-hero-layout={compact ? 'viewport' : undefined}
       data-hero-sentinel
+      onPointerMove={strictMode && !fieldActive ? activateField : undefined}
+      onPointerDown={strictMode && !fieldActive ? activateField : undefined}
     >
-      {glyph ? (
+      {glyph && fieldActive ? (
         <div className="soup-hero-field" aria-hidden="true">
           <DecorativeBoundary onFailure={onFieldFailure}>
             <Suspense fallback={null}>
@@ -803,7 +818,7 @@ function Hero({
       ) : (
         <div className="hero-grid" aria-hidden="true" />
       )}
-      <Intro phase={introPhase} />
+      {!strictMode && <Intro phase={introPhase} />}
       <div className="wrap hero-content">
         {glyph ? (
           <div className="original-wordmark-slot hero-mark">
@@ -880,61 +895,9 @@ function Hero({
   )
 }
 
-function EcosystemPreview({
-  company,
-  projects,
-}: {
-  company: Company
-  projects: Project[]
-}) {
-  const featured = filterProjects(projects, emptyFilters).slice(0, 4)
-  const [hovered, setHovered] = useState<Project>()
-  return (
-    <div className="ecosystem-preview ecosystem-map">
-      <div className="ecosystem-preview-name">
-        <span
-          key={hovered?.id ?? 'company'}
-          className={hovered ? 'wordmark-swap masked-label' : 'masked-label'}
-          lang=""
-          dir="auto"
-        >
-          {hovered?.name ?? company.name}
-        </span>
-      </div>
-      <div className="ecosystem-preview-links">
-        {featured.map((p) => (
-          <a
-            key={p.id}
-            href={projectHref(p.id)}
-            className="ecosystem-link"
-            data-tone={projectTone(p)}
-            onPointerEnter={() => setHovered(p)}
-            onPointerLeave={() => setHovered(undefined)}
-            onFocus={() => setHovered(p)}
-            onBlur={() => setHovered(undefined)}
-          >
-            <ProductMark project={p} />
-            <span className="ecosystem-map-copy">
-              <strong lang="" dir="auto">
-                {p.name}
-              </strong>
-              <small lang="" dir="auto">
-                {p.parent
-                  ? `Part of ${projects.find((parent) => parent.id === p.parent)?.name ?? p.parent}`
-                  : (p.category ?? statusLabel(p.status))}
-              </small>
-            </span>
-            <PixelIcon name="arrowRight" size={12} />
-          </a>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 function CompanyTeaser({ site }: { site: Site }) {
   const { company } = site
-  const { copy, tr } = useLocale()
+  const { copy, dataText } = useLocale()
   return (
     <section className="company-teaser" id="company-preview">
       <div className="company-teaser-copy">
@@ -945,7 +908,7 @@ function CompanyTeaser({ site }: { site: Site }) {
         </h2>
         {company.tagline && (
           <p lang="" dir="auto">
-            {tr(company.tagline)}
+            {dataText(company.tagline)}
           </p>
         )}
         <a href="#/about" className="button secondary">
@@ -964,169 +927,9 @@ function CompanyTeaser({ site }: { site: Site }) {
   )
 }
 
-function AboutPage({ site, extras }: { site: Site; extras?: AboutExtras }) {
-  const { company, projects } = site
-  const { copy, tr } = useLocale()
-  const root = useRef<HTMLDivElement>(null)
-  const team = site.showcase?.team
-  const about = site.showcase?.about
-  const description = about?.description ?? company.about
-  const soupCompany = Boolean(about || team)
-  useScrollMotion(root, companyMotion, true, soupCompany ? 0.14 : 0)
-  return (
-    <div
-      ref={root}
-      className={
-        'company-page marketing-page' +
-        (soupCompany ? ' soup-about-editorial' : '')
-      }
-    >
-      <section
-        className={
-          'company-hero page-intro' +
-          (soupCompany ? ' company-editorial-cover' : '')
-        }
-      >
-        <div className="company-cover-copy">
-          <div className="company-cover-heading">
-            <p className="eyebrow">
-              {copy.company} / {copy.about} {company.name}
-            </p>
-            <h1 lang="" dir="auto">
-              {about?.title ? tr(about.title) : `${copy.about} ${company.name}`}
-              <span className="heading-dot">.</span>
-            </h1>
-          </div>
-          <div className="company-cover-main">
-            {company.tagline && (
-              <p className="company-cover-tagline" lang="" dir="auto">
-                {tr(company.tagline)}
-              </p>
-            )}
-            <div className="company-cover-actions">
-              {team ? (
-                <button
-                  className="button primary about-team-cta"
-                  dir="auto"
-                  aria-controls="about-team"
-                  onClick={(event) => jumpTo('about-team', event.detail > 0)}
-                >
-                  {tr('Meet the team')} <PixelIcon name="arrowRight" />
-                </button>
-              ) : (
-                <>
-                  <a className="button primary" href="#/projects">
-                    {copy.allProjects} <PixelIcon name="arrowRight" />
-                  </a>
-                  <a className="button secondary" href={docsHref()}>
-                    {copy.documentation} <PixelIcon name="arrowRight" />
-                  </a>
-                </>
-              )}
-              {team && (
-                <a className="button secondary" href="#/projects">
-                  {copy.allProjects}
-                  <PixelIcon name="arrowRight" />
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-        {soupCompany && extras && <extras.AboutEmblem />}
-      </section>
-      {description && (
-        <section
-          className={
-            soupCompany
-              ? 'company-mission company-mission--soup'
-              : 'company-mission'
-          }
-        >
-          <div>
-            <p className="eyebrow" dir="auto">
-              {tr(soupCompany ? 'Our mission' : 'Our company')}
-            </p>
-            <h2 dir="auto">
-              {tr(about?.mission ?? 'What we do')}
-              <span className="heading-dot">.</span>
-            </h2>
-          </div>
-          <Paragraphs value={description} />
-          {soupCompany && extras && <extras.AboutMissionWave />}
-        </section>
-      )}
-      {team && extras ? (
-        <>
-          <extras.SoupTeam team={team} companyName={company.name} />
-          {team.join && <extras.SoupJoin company={company} join={team.join} />}
-        </>
-      ) : (
-        <section className="company-teaser company-ecosystem">
-          <div className="company-teaser-copy">
-            <p className="eyebrow">Projects</p>
-            <h2>
-              Our projects<span className="heading-dot">.</span>
-            </h2>
-            <p>
-              {projects.length} {projects.length === 1 ? 'project' : 'projects'}{' '}
-              in the catalogue. See what each does and where to find it.
-            </p>
-            <a className="button secondary" href="#/projects">
-              {copy.allProjects} <PixelIcon name="arrowRight" />
-            </a>
-          </div>
-          <EcosystemPreview company={company} projects={projects} />
-        </section>
-      )}
-      {(company.email || company.links.length > 0) && (
-        <section className="company-contact">
-          <div className="company-contact-copy">
-            <p className="eyebrow">Get in touch</p>
-            <h2>
-              {tr('Contact us')}
-              <span className="heading-dot">.</span>
-            </h2>
-            {company.email && <CompanyEmail email={company.email} />}
-          </div>
-          {company.links.length > 0 && (
-            <div className="company-community">
-              <span className="meta-label">Community & resources</span>
-              <LinkList links={company.links} icons />
-            </div>
-          )}
-        </section>
-      )}
-    </div>
-  )
-}
-const companyMotion: readonly ScrollGroup[] = [
-  {
-    selector:
-      '.company-mission > div:first-child, .company-teaser-copy, .company-contact-copy',
-    kind: 'text-mask',
-  },
-  {
-    selector: '.company-mission > .prose, .company-community',
-    kind: 'text-mask',
-    delay: 70,
-  },
-  { selector: '.team-heading, .join-intro', kind: 'text-mask' },
-  { selector: '.team-group-label', kind: 'copy' },
-  { selector: '.team-founders .team-person', kind: 'panel', stagger: 75 },
-  { selector: '.team-contributors .team-person', kind: 'panel', stagger: 65 },
-  { selector: '.join-details', kind: 'graphic', delay: 85 },
-  { selector: '.join-fit > h3, .join-fit > p', kind: 'copy' },
-  { selector: '.join-fit li', kind: 'copy', stagger: 65 },
-  {
-    selector: '.company-page .ecosystem-preview',
-    kind: 'horizontal-wipe',
-    delay: 60,
-  },
-]
-
 function ProjectCard({ project }: { project: Project }) {
   const condensed = hasCompactPresentation(project)
-  const { copy, tr } = useLocale()
+  const { copy, tr, dataText } = useLocale()
   return (
     <article
       className="project-card showcase-project catalogue-card-compact"
@@ -1152,7 +955,7 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
         {project.category && (
           <p className="card-category" lang="" dir="auto">
-            {tr(project.category)}
+            {dataText(project.category)}
           </p>
         )}
         <h3 tabIndex={-1} lang="" dir="auto">
@@ -1166,14 +969,14 @@ function ProjectCard({ project }: { project: Project }) {
                 {tr("Who it's for")}
               </span>
               <p lang="" dir="auto">
-                {tr(project.audience)}
+                {dataText(project.audience)}
               </p>
             </div>
           </div>
         )}
         {project.status_note && (
           <p className="status-note" lang="" dir="auto">
-            {tr(project.status_note)}
+            {dataText(project.status_note)}
           </p>
         )}
         <a
@@ -1190,7 +993,7 @@ function ProjectCard({ project }: { project: Project }) {
 }
 
 function ProjectCatalogue({ projects }: { projects: Project[] }) {
-  const { copy, tr } = useLocale()
+  const { copy, tr, dataText, statusText } = useLocale()
   const [filters, setFilters] = useState<Filters>(emptyFilters)
   const visible = filterProjects(projects, filters)
   const condensed =
@@ -1245,7 +1048,7 @@ function ProjectCatalogue({ projects }: { projects: Project[] }) {
               <option value="">{copy.allStatuses}</option>
               {statuses.map((status) => (
                 <option key={status} value={status}>
-                  {tr(statusLabel(status))}
+                  {statusText(status)}
                 </option>
               ))}
             </select>
@@ -1262,7 +1065,7 @@ function ProjectCatalogue({ projects }: { projects: Project[] }) {
               <option value="">{tr('All categories')}</option>
               {categories.map((category) => (
                 <option key={category} value={category}>
-                  {tr(category)}
+                  {dataText(category)}
                 </option>
               ))}
             </select>
@@ -1319,28 +1122,26 @@ function Home({
   site,
   story,
   storyPending,
+  strictMode,
+  belowFoldReady,
+  onBelowFoldReady,
 }: {
   site: Site
   story?: typeof HomeStoryComponents
   storyPending: boolean
+  strictMode: boolean
+  belowFoldReady: boolean
+  onBelowFoldReady: () => void
 }) {
   const root = useRef<HTMLDivElement>(null)
+  const panels = useViewportReady<HTMLDivElement>(!strictMode || belowFoldReady)
+  useEffect(() => {
+    if (panels.ready) onBelowFoldReady()
+  }, [panels.ready, onBelowFoldReady])
   useScrollMotion(root, showcaseMotion, location.hash === '#/')
   const portfolioIndex = portfolioIsProjectIndex(
     site.projects,
     site.showcase?.home,
-  )
-  const metrics = (
-    <>
-      <EcosystemDashboard
-        projects={site.projects}
-        snapshot={site.showcase?.popularity}
-      />
-      <ProjectMetricRows
-        projects={site.projects}
-        snapshot={site.showcase?.popularity}
-      />
-    </>
   )
   return (
     <div ref={root} className="home-page">
@@ -1348,16 +1149,23 @@ function Home({
         company={site.company}
         projects={site.projects}
         compact={portfolioIndex}
+        strictMode={strictMode}
       />
-      {portfolioIndex ? metrics : <ProjectCatalogue projects={site.projects} />}
-      <PortfolioStack
-        projects={site.projects}
-        companyName={site.company.name}
-        home={site.showcase?.home}
-        asProjectIndex={portfolioIndex}
-      />
-      <HomeEvidence projects={site.projects} />
-      {!portfolioIndex && metrics}
+      {!portfolioIndex && <ProjectCatalogue projects={site.projects} />}
+      {strictMode && (
+        <div
+          ref={panels.ref}
+          className="home-panels-anchor"
+          aria-hidden="true"
+        />
+      )}
+      {panels.ready && (
+        <LazySectionBoundary label="project overview">
+          <Suspense fallback={null}>
+            <HomePanels site={site} portfolioIndex={portfolioIndex} />
+          </Suspense>
+        </LazySectionBoundary>
+      )}
       {story && site.showcase?.home && (
         <LazySectionBoundary label="quickstart">
           <story.HomePlatform site={site} />
@@ -1368,7 +1176,7 @@ function Home({
           <story.HomeResourceCarousel site={site} />
         </LazySectionBoundary>
       )}
-      {!storyPending && <CompanyTeaser site={site} />}
+      {(!storyPending || strictMode) && <CompanyTeaser site={site} />}
     </div>
   )
 }
@@ -1387,6 +1195,9 @@ function NotFound({ project = false }: { project?: boolean }) {
 
 export default function App() {
   const [site, setSite] = useState<Site>()
+  const strictMode = document.documentElement.dataset.catalogueMode === 'strict'
+  const [belowFoldReady, setBelowFoldReady] = useState(false)
+  const onBelowFoldReady = useCallback(() => setBelowFoldReady(true), [])
   const [homeStory, setHomeStory] = useState<
     typeof HomeStoryComponents | null
   >()
@@ -1414,6 +1225,10 @@ export default function App() {
     const expandedParser = expandedMode ? import('./showcase-model') : undefined
     void expandedParser?.catch(() => undefined)
     const entry = routeFromHash(location.hash)
+    // The expanded home opens with the selected portfolio. Fetch its panels
+    // concurrently with the site data; strict catalogue pages defer them.
+    if (expandedMode && entry.view === 'home')
+      void loadHomePanels().catch(() => undefined)
     if (entry.view === 'project') void loadProjectPage().catch(() => undefined)
     if (entry.view === 'docs') void loadDocCenter().catch(() => undefined)
     fetch('./site.json', { signal: controller.signal, cache: 'no-store' })
@@ -1447,9 +1262,11 @@ export default function App() {
   const needsStory = useMemo(
     () =>
       Boolean(
-        site && (site.showcase?.home || homeResources(site.projects).length),
+        site &&
+        (!strictMode || belowFoldReady) &&
+        (site.showcase?.home || homeResources(site.projects).length),
       ),
-    [site],
+    [site, strictMode, belowFoldReady],
   )
   const storyPending =
     route.view === 'home' && needsStory && homeStory === undefined
@@ -1540,6 +1357,9 @@ export default function App() {
                 site={site}
                 story={homeStory ?? undefined}
                 storyPending={storyPending}
+                strictMode={strictMode}
+                belowFoldReady={belowFoldReady}
+                onBelowFoldReady={onBelowFoldReady}
               />
             ) : route.view === 'about' ? (
               <LazySectionBoundary label="company">
@@ -1596,11 +1416,12 @@ export default function App() {
               <NotFound project={route.view === 'project'} />
             )}
           </main>
-          {site && !storyPending && (
+          {site && (!storyPending || strictMode) && (
             <Footer
               company={site.company}
               projects={site.projects}
               world={site.showcase?.decorations?.world}
+              strictMode={strictMode}
               pageKey={
                 route.view === 'project'
                   ? `project/${route.id}`

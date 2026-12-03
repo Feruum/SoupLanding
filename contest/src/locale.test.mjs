@@ -103,3 +103,57 @@ test('known expanded projects have concise localized cards but strict and replac
     'Train your first model',
   )
 })
+
+test('strict catalogue translates interface labels without translating supplied text', async () => {
+  const {
+    cataloguePresentation,
+    currentPresentationDictionary,
+    dataPresentationDictionary,
+    loadPresentationDictionary,
+    presentationStatus,
+    presentationText,
+  } = await import('./presentation-copy.ts')
+  const { parseSite } = await import('./model.ts')
+  const strict = await loadPresentationDictionary('strict')
+  const expanded = await loadPresentationDictionary('expanded')
+  assert.notEqual(strict, expanded)
+  assert.equal(currentPresentationDictionary('strict'), strict)
+  assert.equal(currentPresentationDictionary('expanded'), expanded)
+
+  const source = parseSite(read('../public/site.json'))
+  const collision = { ...source.projects[0], summary: 'Reset' }
+  for (const lang of ['zh-CN', 'ar', 'kk']) {
+    const suppliedCopy = dataPresentationDictionary('strict', strict)
+    assert.equal(suppliedCopy, undefined)
+    assert.notEqual(presentationText('Reset', lang, strict), 'Reset')
+    assert.equal(
+      cataloguePresentation(collision, lang, true, suppliedCopy),
+      'Reset',
+    )
+    assert.equal(presentationStatus('Reset', lang, 'strict', strict), 'Reset')
+    assert.notEqual(
+      presentationStatus('released', lang, 'strict', strict),
+      'Released',
+    )
+    for (const project of source.projects) {
+      assert.equal(
+        cataloguePresentation(project, lang, true, suppliedCopy),
+        project.summary,
+      )
+      assert.equal(Object.hasOwn(strict, project.summary), false)
+      assert.ok(Object.hasOwn(expanded, project.summary))
+    }
+    assert.equal(
+      presentationText(source.company.about, lang, suppliedCopy),
+      source.company.about,
+    )
+    assert.notEqual(
+      presentationText(
+        source.company.about,
+        lang,
+        dataPresentationDictionary('expanded', expanded),
+      ),
+      source.company.about,
+    )
+  }
+})

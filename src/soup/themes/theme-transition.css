@@ -1,0 +1,53 @@
+/* A hard edged pixel wave replaces the entire old page, including its canvas. */
+html[data-soup-theme-transition]::view-transition-group(root) {
+  animation: none;
+}
+html[data-soup-theme-transition]::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+  mix-blend-mode: normal;
+}
+html[data-soup-theme-transition]::view-transition-new(root) {
+  z-index: 2;
+  mix-blend-mode: normal;
+  animation: soup-theme-pixel-wave 650ms steps(13, end) both;
+}
+@keyframes soup-theme-pixel-wave {
+  from {
+    clip-path: polygon(
+      100% 0,
+      100% 100%,
+      100% 100%,
+      100% calc(var(--soup-theme-y) + 120px),
+      100% calc(var(--soup-theme-y) + 120px),
+      100% calc(var(--soup-theme-y) + 60px),
+      var(--soup-theme-x) calc(var(--soup-theme-y) + 60px),
+      var(--soup-theme-x) calc(var(--soup-theme-y) - 60px),
+      100% calc(var(--soup-theme-y) - 60px),
+      100% calc(var(--soup-theme-y) - 120px),
+      100% calc(var(--soup-theme-y) - 120px),
+      100% 0
+    );
+  }
+  to {
+    clip-path: polygon(
+      100% 0,
+      100% 100%,
+      -240px 100%,
+      -240px calc(var(--soup-theme-y) + 120px),
+      -180px calc(var(--soup-theme-y) + 120px),
+      -180px calc(var(--soup-theme-y) + 60px),
+      -120px calc(var(--soup-theme-y) + 60px),
+      -120px calc(var(--soup-theme-y) - 60px),
+      -180px calc(var(--soup-theme-y) - 60px),
+      -180px calc(var(--soup-theme-y) - 120px),
+      -240px calc(var(--soup-theme-y) - 120px),
+      -240px 0
+    );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-soup-theme-transition]::view-transition-new(root) {
+    animation: none;
+  }
+}

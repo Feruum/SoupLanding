@@ -1,0 +1,112 @@
+.footer-sandbox {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(38px, 5vw, 74px);
+  background:
+    radial-gradient(
+      ellipse at 50% 65%,
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(
+        to right,
+        color-mix(in srgb, var(--line) 40%, transparent) 1px,
+        transparent 1px
+      )
+      center/64px 64px,
+    linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--line) 40%, transparent) 1px,
+        transparent 1px
+      )
+      center/64px 64px,
+    var(--bg);
+}
+.world-inner {
+  width: var(--site-content-width, 100%);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  min-width: 0;
+}
+.world-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+.world-heading h2 {
+  font: 550 clamp(34px, 4.3vw, 66px)/1.05 var(--font-sans);
+  letter-spacing: -0.055em;
+  margin: 12px 0;
+}
+.world-heading p:not(.eyebrow) {
+  color: var(--secondary);
+  font-size: 15px;
+  max-width: 60ch;
+}
+.world-mode {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 11px var(--font-mono);
+  color: var(--muted);
+}
+.world-mode svg {
+  color: var(--accent-light);
+}
+.world-slot {
+  height: clamp(400px, 36vw, 530px);
+  min-width: 0;
+  position: relative;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .world-slot {
+    height: clamp(420px, 60svh, 540px);
+  }
+  .world-heading p:not(.eyebrow) {
+    font-size: 13px;
+  }
+  .world-mode {
+    font-size: 10px;
+  }
+}
+.world-heading-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.world-preview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 0 0 4px var(--surface);
+  background: #9ca75b;
+}
+.world-preview-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.world-preview-controls {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 32px 16px 26px;
+  background: linear-gradient(transparent, #18181de6);
+  text-align: center;
+  color: white;
+}
+.world-preview-controls p {
+  font: 12px/1.5 var(--font-mono);
+  max-width: 50ch;
+}
+.world-play,
+.world-exit {
+  min-height: 44px;
+}

@@ -550,6 +550,19 @@ async function checkAboutSections(label) {
     real.showcase.team.contributorsSource,
     `${label}: contributor ranking links to its source`,
   )
+  assert.equal(
+    await evaluate(
+      `document.querySelector('.team-ranking-date')?.getAttribute('datetime')`,
+    ),
+    real.showcase.team.contributorsRetrieved,
+    `${label}: contributor ranking shows the source snapshot date`,
+  )
+  assert.ok(
+    await evaluate(
+      `document.querySelector('.team-ranking-heading h3')?.textContent.includes('40')`,
+    ),
+    `${label}: contributor ranking explicitly identifies the top 40`,
+  )
   await until(`!!document.querySelector('.company-mission')`)
   await until(`!!document.querySelector('.about-emblem')`)
   assert.equal(
@@ -2005,6 +2018,29 @@ try {
           ),
           real.projects.length,
         )
+        for (const module of real.showcase.home.modules) {
+          const tab = `.portfolio-tabs button[aria-controls$="-panel-${module.projectId}"]`
+          const project = real.projects.find((p) => p.id === module.projectId)
+          assert.ok(project)
+          const summary = await evaluate(
+            `document.querySelector(${JSON.stringify(tab + ' .portfolio-tab-summary')})?.textContent`,
+          )
+          assert.ok(
+            summary?.includes(module.purpose),
+            `${project.name}: purpose is visible without selection`,
+          )
+          assert.ok(
+            summary?.includes(module.audience),
+            `${project.name}: audience is visible without selection`,
+          )
+          assert.equal(
+            await evaluate(
+              `document.querySelector(${JSON.stringify(tab + ' .status')})?.dataset.status`,
+            ),
+            project.status,
+            `${project.name}: status is visible without selection`,
+          )
+        }
         assert.equal(
           await evaluate(
             `document.querySelectorAll('.portfolio-plane[data-selected=true]').length`,
@@ -3431,6 +3467,43 @@ try {
         `particles-rest-${route.replace(/[^a-z0-9]+/g, '-')}-${width}-${selector.includes('oyu') ? 'oyu' : 'stage'}`,
       )
       if (selector === '.oyu-band') {
+        if (!touch) {
+          const toggle = "document.querySelector('.oyu-band-toggle')"
+          const key = {
+            key: ' ',
+            code: 'Space',
+            windowsVirtualKeyCode: 32,
+          }
+          await evaluate(`${toggle}.focus();true`)
+          await until(`document.activeElement===${toggle}`)
+          await command('Input.dispatchKeyEvent', { type: 'keyDown', ...key })
+          await command('Input.dispatchKeyEvent', { type: 'keyUp', ...key })
+          await until(
+            `${surface}.dataset.scrollPaused==='true' && getComputedStyle(${surface}.querySelector('.oyu-band-track')).animationPlayState==='paused'`,
+          )
+          assert.equal(
+            await evaluate(
+              `localStorage.getItem('soup-ornament-scroll-paused')`,
+            ),
+            'true',
+            'The keyboard pause persists',
+          )
+          await command('Page.navigate', { url: 'about:blank' })
+          await open(route)
+          await until(`${surface}?.dataset.scrollPaused==='true'`)
+          await evaluate(
+            `${surface}.scrollIntoView({block:'center',behavior:'instant'});true`,
+          )
+          await until(
+            `${toggle} && getComputedStyle(${surface}.querySelector('.oyu-band-track')).animationPlayState==='paused'`,
+          )
+          await evaluate(`${toggle}.focus();true`)
+          await command('Input.dispatchKeyEvent', { type: 'keyDown', ...key })
+          await command('Input.dispatchKeyEvent', { type: 'keyUp', ...key })
+          await until(
+            `${surface}.dataset.scrollPaused!=='true' && getComputedStyle(${surface}.querySelector('.oyu-band-track')).animationPlayState==='running'`,
+          )
+        }
         await evaluate(`window.scrollTo({top:0,behavior:'instant'});true`)
         await until(
           `getComputedStyle(${surface}.querySelector('.oyu-band-track')).animationPlayState === 'paused'`,
@@ -4022,6 +4095,9 @@ try {
         if (fixture === real) initialRequests = new Map()
         await open()
         if (fixture === real) {
+          await until(
+            `document.querySelectorAll('#projects .portfolio-tabs [role=tab]').length === ${fixture.projects.length}`,
+          )
           assert.equal(
             await evaluate(
               `new Set([...document.querySelectorAll('.portfolio-tabs [role=tab]')].map(el=>getComputedStyle(el).getPropertyValue('--project-accent'))).size`,
@@ -4076,6 +4152,7 @@ try {
           ),
           `${name}: cards do not overlap and have real detail destinations`,
         )
+        await until('!!document.querySelector(".ecosystem-dashboard")')
         assert.equal(
           await evaluate(
             `document.querySelectorAll('.portfolio-plane').length`,
@@ -4729,8 +4806,10 @@ try {
         await evaluate(`location.hash = '#/about'; true`)
         await until(`!!document.querySelector('.company-page h1')`)
         await contains(fixture.company.name, name + ' company page')
-        if (fixture.company.about)
-          await contains(fixture.company.about, name + ' company description')
+        const description =
+          fixture.showcase?.about?.description ?? fixture.company.about
+        if (description)
+          await contains(description, name + ' company description')
         await checkPage(`${name} about ${width}`)
         assert.equal(
           await evaluate(

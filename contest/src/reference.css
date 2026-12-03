@@ -435,96 +435,6 @@
 .project-explore {
   margin-top: 22px;
 }
-.project-art {
-  border: 1px solid var(--line-strong);
-  min-width: 0;
-  background: var(--surface);
-}
-.art-window-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--line);
-  font: 10px/1.4 var(--font-mono);
-  color: var(--muted);
-}
-.art-window-bar > span:first-child {
-  display: flex;
-  gap: 4px;
-  flex: none;
-}
-.art-window-bar i {
-  width: 5px;
-  height: 5px;
-  background: var(--line-strong);
-}
-.art-window-bar i:first-child {
-  background: var(--accent-light);
-}
-.art-field {
-  position: relative;
-  min-height: 190px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  isolation: isolate;
-  overflow: hidden;
-}
-.art-pixel-grid {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  opacity: 0.5;
-  background: radial-gradient(
-    circle,
-    var(--line-strong) 1px,
-    transparent 1.4px
-  );
-  background-size: 8px 8px;
-  mask-image: radial-gradient(#000, transparent 75%);
-}
-.pixel-art-emblem {
-  width: min(100%, 220px);
-  height: 112px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  color: var(--accent-light);
-  overflow: hidden;
-}
-.art-ornament {
-  position: absolute;
-  width: 100%;
-  height: auto;
-  opacity: 0.11;
-}
-.art-symbol {
-  position: relative;
-  width: 94px;
-  height: 94px;
-  display: grid;
-  place-items: center;
-  background: var(--accent-soft);
-  border: 1px solid var(--line-strong);
-}
-.art-scanline {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  height: 1px;
-  background: var(--accent-light);
-  opacity: 0.45;
-  transform: translateY(-50px);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .project-art[data-moving] .art-scanline {
-    animation: art-scan 3.2s var(--ease-in-out) infinite;
-  }
-}
 @keyframes art-scan {
   0%,
   100% {
@@ -539,47 +449,6 @@
     transform: translateY(50px);
     opacity: 0;
   }
-}
-.art-field > img {
-  max-width: 100%;
-  height: 112px;
-  object-fit: contain;
-}
-.art-highlights {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 90px), 1fr));
-  gap: 12px;
-  margin-top: 18px;
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
-}
-.art-highlights > div {
-  min-width: 0;
-}
-.art-highlights strong {
-  display: block;
-  font: 550 21px/1.25 var(--font-mono);
-  color: var(--accent-light);
-}
-.art-highlights span {
-  display: block;
-  font-size: 12px;
-  color: var(--secondary);
-  margin-top: 5px;
-}
-.art-command {
-  display: flex;
-  gap: 8px;
-  align-items: flex-start;
-  padding: 13px;
-  border-top: 1px solid var(--line);
-  font: 11px/1.65 var(--font-mono);
-  color: var(--accent-light);
-}
-.art-command code {
-  font: inherit;
-  min-width: 0;
 }
 /* Decorative greeting in the hero margin; it never covers content. */
 .intro-greeting-field {
@@ -686,12 +555,6 @@
   }
   .project-showcase {
     grid-template-columns: minmax(175px, 0.37fr) minmax(0, 1fr);
-  }
-  .project-art {
-    max-width: 100%;
-  }
-  .art-field {
-    min-height: 145px;
   }
 }
 @media (max-width: 767px) {
@@ -801,24 +664,17 @@
   .project-card.showcase-project {
     padding: 20px;
   }
-  .art-field {
-    padding: 16px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .intro-greeting-field {
     display: none;
   }
   .orbit-node,
-  .art-scanline,
   .masked-label,
   .hero-headline,
   .hero-actions,
   .hero-ecosystem {
     animation: none !important;
-  }
-  .art-scanline {
-    display: none;
   }
 }
 /* A filled grid for four projects, rather than empty placeholder tiles. */
@@ -950,115 +806,3 @@
 }
 
 /* Shared geometry for the static and playing footer world. */
-.footer-sandbox {
-  border-top: 1px solid var(--line);
-  padding-block: clamp(38px, 5vw, 74px);
-  background:
-    radial-gradient(
-      ellipse at 50% 65%,
-      color-mix(in srgb, var(--accent) 12%, transparent),
-      transparent 72%
-    ),
-    linear-gradient(
-        to right,
-        color-mix(in srgb, var(--line) 40%, transparent) 1px,
-        transparent 1px
-      )
-      center/64px 64px,
-    linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--line) 40%, transparent) 1px,
-        transparent 1px
-      )
-      center/64px 64px,
-    var(--bg);
-}
-.world-inner {
-  width: var(--site-content-width, 100%);
-  margin-inline: auto;
-  padding-inline: var(--gutter);
-  min-width: 0;
-}
-.world-heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 22px;
-  margin-bottom: 24px;
-}
-.world-heading h2 {
-  font: 550 clamp(34px, 4.3vw, 66px)/1.05 var(--font-sans);
-  letter-spacing: -0.055em;
-  margin: 12px 0;
-}
-.world-heading p:not(.eyebrow) {
-  color: var(--secondary);
-  font-size: 15px;
-  max-width: 60ch;
-}
-.world-mode {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font: 11px var(--font-mono);
-  color: var(--muted);
-}
-.world-mode svg {
-  color: var(--accent-light);
-}
-.world-slot {
-  height: clamp(400px, 36vw, 530px);
-  min-width: 0;
-  position: relative;
-}
-@media (pointer: coarse), (max-width: 760px) {
-  .world-slot {
-    height: clamp(420px, 60svh, 540px);
-  }
-  .world-heading p:not(.eyebrow) {
-    font-size: 13px;
-  }
-  .world-mode {
-    font-size: 10px;
-  }
-}
-.world-heading-actions {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.world-preview {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 0 0 4px var(--surface);
-  background: #9ca75b;
-}
-.world-preview-art {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.world-preview-controls {
-  position: absolute;
-  inset: auto 0 0;
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  padding: 32px 16px 26px;
-  background: linear-gradient(transparent, #18181de6);
-  text-align: center;
-  color: white;
-}
-.world-preview-controls p {
-  font: 12px/1.5 var(--font-mono);
-  max-width: 50ch;
-}
-.world-play,
-.world-exit {
-  min-height: 44px;
-}

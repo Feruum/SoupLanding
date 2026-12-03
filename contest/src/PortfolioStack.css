@@ -1,0 +1,66 @@
+/* Compact status and audience information on the existing layer selectors. */
+.portfolio-visual[data-rich-labels='true'] {
+  container-type: inline-size;
+}
+.portfolio-visual[data-rich-labels='true'] .portfolio-tabs button {
+  display: grid;
+  grid-template-columns: 29px minmax(0, 1fr) 16px;
+  gap: 3px 7px;
+  min-height: 74px;
+  padding-block: 8px;
+}
+.portfolio-visual[data-rich-labels='true']
+  .portfolio-tabs
+  button
+  > svg:nth-of-type(2) {
+  color: var(--muted);
+}
+.portfolio-visual[data-rich-labels='true']
+  .portfolio-tabs
+  button[aria-selected='true']
+  > svg:nth-of-type(2) {
+  color: var(--project-accent);
+}
+.portfolio-tab-name {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 7px;
+  color: var(--fg);
+}
+.portfolio-tabs button .portfolio-tab-name .status {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 10px;
+  gap: 4px;
+}
+.portfolio-tab-name .status-pixel {
+  width: 5px;
+  height: 5px;
+}
+.portfolio-tab-summary {
+  grid-column: 1/-1;
+  display: grid;
+  gap: 1px;
+  color: var(--secondary);
+  font: 12px/1.25 var(--font-sans);
+}
+.portfolio-tab-audience {
+  color: var(--muted);
+  font-size: 11px;
+}
+/* Tight split layouts need normal-flow rows to avoid overlapping wrapped labels. */
+@container (max-width: 620px) {
+  .portfolio-visual[data-rich-labels='true'][data-aligned='true']
+    .portfolio-tabs
+    button {
+    position: relative;
+    inset-block-start: auto;
+    transform: none;
+  }
+  .portfolio-visual[data-rich-labels='true'] .portfolio-tabs button::before,
+  .portfolio-visual[data-rich-labels='true'] .portfolio-guide {
+    display: none;
+  }
+}
