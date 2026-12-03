@@ -8,8 +8,14 @@ const cell = 4
 export const ornamentWidth = OYU_ROWS[0].length * cell
 export const ornamentHeight = OYU_ROWS.length * cell
 const gap = 71
-const repeat = 12
-export const ornamentTrackWidth = repeat * ornamentWidth + (repeat - 1) * gap
+export const ornamentPitch = ornamentWidth + gap
+export const ornamentDisplayHeight = 59
+export const ornamentDisplayPitch =
+  (ornamentPitch * ornamentDisplayHeight) / ornamentHeight
+
+export function ornamentCount(width: number) {
+  return Math.ceil(width / ornamentDisplayPitch) + 2
+}
 
 export const ornamentGlyphs: AsciiGlyph[] = []
 for (let y = 0; y < OYU_ROWS.length; y += 2) {
@@ -33,14 +39,16 @@ export const ornamentGlyphPath = (
   y = glyph.y,
 ) => asciiGlyphPath(glyph, x, y, 1.75)
 
-export const ornamentGroups = Array.from({ length: repeat }, (_, index) => {
-  const shift = index * (ornamentWidth + gap)
-  const points = ornamentGlyphs.map((glyph) => ({
-    ...glyph,
-    x: glyph.x + shift,
-  }))
-  return {
-    points,
-    restPath: points.map((point) => ornamentGlyphPath(point)).join(''),
-  }
-})
+export function createOrnamentGroups(count: number) {
+  return Array.from({ length: count }, (_, index) => {
+    const shift = index * ornamentPitch
+    const points = ornamentGlyphs.map((glyph) => ({
+      ...glyph,
+      x: glyph.x + shift,
+    }))
+    return {
+      points,
+      restPath: points.map((point) => ornamentGlyphPath(point)).join(''),
+    }
+  })
+}

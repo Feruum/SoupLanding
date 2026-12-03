@@ -2,8 +2,13 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 
 test('ASCII ornament samples stay on the original symmetric qoshqar muyiz bitmap', async () => {
-  const { ornamentGlyphs, ornamentGroups } =
-    await import('../../src/soup/ornament/ascii-ornament.ts')
+  const {
+    ornamentGlyphs,
+    createOrnamentGroups,
+    ornamentCount,
+    ornamentDisplayPitch,
+    ornamentPitch,
+  } = await import('../../src/soup/ornament/ascii-ornament.ts')
   const { OYU_ROWS } = await import('../../src/soup/ornament/bitmap.ts')
   assert.ok(ornamentGlyphs.length >= 160 && ornamentGlyphs.length < 400)
   const centers = new Set(ornamentGlyphs.map((g) => `${g.x},${g.y}`))
@@ -13,12 +18,21 @@ test('ASCII ornament samples stay on the original symmetric qoshqar muyiz bitmap
     assert.equal(OYU_ROWS[row][column], '1')
     assert.ok(centers.has(`${260 - glyph.x},${glyph.y}`))
   }
-  assert.equal(ornamentGroups.length, 12)
-  assert.ok(
-    ornamentGroups.every(
-      (group) => group.points.length === ornamentGlyphs.length,
-    ),
-  )
+  for (const width of [360, 1440, 1920, 3440, 7680]) {
+    const count = ornamentCount(width)
+    const groups = createOrnamentGroups(count)
+    assert.ok((count - 1) * ornamentDisplayPitch >= width)
+    assert.ok(
+      groups.every((group) => group.points.length === ornamentGlyphs.length),
+    )
+    assert.deepEqual(
+      groups[1].points.map((point) => ({
+        ...point,
+        x: point.x - ornamentPitch,
+      })),
+      groups[0].points,
+    )
+  }
 })
 
 test('project pixel chunks preserve the original deterministic tapestry', async () => {

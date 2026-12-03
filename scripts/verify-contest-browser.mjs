@@ -3348,10 +3348,35 @@ try {
         `${surface}.scrollIntoView({block:'center',behavior:'instant'});true`,
       )
       await delay(200)
+      if (selector === '.oyu-band') {
+        await until(
+          `${surface}.querySelector('.oyu-band-track').getAnimations()[0]?.playState === 'running'`,
+        )
+        const position = await evaluate(
+          `${surface}.querySelector('.oyu-band-track').getBoundingClientRect().left`,
+        )
+        await delay(240)
+        assert.notEqual(
+          await evaluate(
+            `${surface}.querySelector('.oyu-band-track').getBoundingClientRect().left`,
+          ),
+          position,
+          'The ornament band moves automatically',
+        )
+        const loop = await evaluate(
+          `(()=>{const band=${surface};const track=band.querySelector('.oyu-band-track');const a=track.getAnimations()[0];const time=a.currentTime;const duration=a.effect.getTiming().duration;const [first,next]=track.querySelectorAll('path[data-particle-group]');a.currentTime=0;const start=first.getBoundingClientRect().left;a.currentTime=duration-0.001;const end=next.getBoundingClientRect().left;const covered=track.getBoundingClientRect().right>=band.getBoundingClientRect().right;a.currentTime=time;return {seam:Math.abs(start-end),covered,iterations:a.effect.getTiming().iterations===Infinity}})()`,
+        )
+        assert.ok(
+          loop.seam < 1 && loop.covered && loop.iterations,
+          'The ornament loop repeats at exactly one ornament pitch without gaps',
+        )
+      }
       const initial = await evaluate(allPaths)
       assert.ok(initial.length > 3, `${route}: discrete particle groups`)
       const point = await evaluate(
-        `(()=>{const r=${surface}.getBoundingClientRect();const y=Math.min(innerHeight-35,Math.max(90,r.top+r.height*.52));return {x:Math.round(r.left+r.width*${selector.includes('oyu') ? '0.32' : '0.16'}),y:Math.round(y)}})()`,
+        selector === '.oyu-band'
+          ? `(()=>{const band=${surface};const center=band.getBoundingClientRect().width/2;const rects=[...band.querySelectorAll('path[data-particle-group]')].map(p=>p.getBoundingClientRect());const r=rects.sort((a,b)=>Math.abs(a.left+a.width/2-center)-Math.abs(b.left+b.width/2-center))[0];return {x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height*.7)}})()`
+          : `(()=>{const r=${surface}.getBoundingClientRect();const y=Math.min(innerHeight-35,Math.max(90,r.top+r.height*.52));return {x:Math.round(r.left+r.width*.16),y:Math.round(y)}})()`,
       )
       if (touch)
         await command('Input.dispatchTouchEvent', {
@@ -3367,6 +3392,14 @@ try {
         `JSON.stringify(${allPaths}) !== ${JSON.stringify(JSON.stringify(initial))}`,
       )
       await delay(260)
+      if (selector === '.oyu-band')
+        assert.equal(
+          await evaluate(
+            `getComputedStyle(${surface}.querySelector('.oyu-band-track')).animationPlayState`,
+          ),
+          'paused',
+          'The ornament band pauses during interaction',
+        )
       const moved = await evaluate(allPaths)
       assert.ok(
         moved.some((d, i) => d !== initial[i]) &&
@@ -3390,9 +3423,34 @@ try {
       await until(
         `JSON.stringify(${allPaths}) === ${JSON.stringify(JSON.stringify(initial))} && ${surface}.dataset.particleState === 'idle'`,
       )
+      if (selector === '.oyu-band')
+        await until(
+          `getComputedStyle(${surface}.querySelector('.oyu-band-track')).animationPlayState === 'running'`,
+        )
       await screenshot(
         `particles-rest-${route.replace(/[^a-z0-9]+/g, '-')}-${width}-${selector.includes('oyu') ? 'oyu' : 'stage'}`,
       )
+      if (selector === '.oyu-band') {
+        await evaluate(`window.scrollTo({top:0,behavior:'instant'});true`)
+        await until(
+          `getComputedStyle(${surface}.querySelector('.oyu-band-track')).animationPlayState === 'paused'`,
+        )
+        await command('Emulation.setEmulatedMedia', {
+          features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+        })
+        assert.equal(
+          await evaluate(
+            `${surface}.querySelector('.oyu-band-track').getAnimations().length`,
+          ),
+          0,
+          'Reduced motion keeps the ornament band static',
+        )
+        await command('Emulation.setEmulatedMedia', {
+          features: [
+            { name: 'prefers-reduced-motion', value: 'no-preference' },
+          ],
+        })
+      }
       await checkPage(`Particles ${route} ${width}`)
       console.log(
         `Particles ${route} ${selector} ${width}: local response and exact recovery`,

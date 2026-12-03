@@ -6,6 +6,7 @@
   opacity: 0.8;
   user-select: none;
   touch-action: pan-y;
+  direction: ltr;
   mask-image: linear-gradient(
     90deg,
     transparent,
@@ -15,17 +16,26 @@
   );
 }
 .oyu-band-track {
-  display: grid;
-  place-items: center;
   width: max-content;
-  min-width: 100%;
-  direction: ltr;
+  animation: oyu-cycle 7s linear infinite;
+  animation-play-state: paused;
+}
+.oyu-band:where(
+    [data-process-visible='true'][data-particle-state='idle']:not(
+        [data-particle-pressed='true']
+      )
+  )
+  .oyu-band-track {
+  animation-play-state: running;
 }
 .oyu-band-track svg {
   display: block;
-  width: 1756px;
-  height: 59px;
   overflow: visible;
+}
+@keyframes oyu-cycle {
+  to {
+    transform: translateX(calc(-1 * var(--oyu-step)));
+  }
 }
 @media (hover: hover) and (pointer: fine) {
   .oyu-band {
@@ -34,10 +44,16 @@
   .oyu-band[data-particle-pressed='true'] {
     cursor: grabbing;
   }
+  .oyu-band[data-process-visible='true']:hover .oyu-band-track {
+    animation-play-state: paused;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .oyu-band {
     pointer-events: none;
     cursor: auto;
+  }
+  .oyu-band-track {
+    animation: none;
   }
 }
