@@ -12,7 +12,6 @@ import type { MouseEvent, ReactNode } from 'react'
 import { PixelIcon } from '../../src/soup/PixelIcon'
 import { communityIcon } from './community-icons'
 import { CommunityIcon } from './CommunityIcon'
-import { OrnamentBand } from '../../src/soup/ornament/OrnamentBand'
 import { OYU_ROWS } from '../../src/soup/ornament/bitmap'
 import {
   filterProjects,
@@ -37,7 +36,6 @@ import { hasCompactPresentation } from './presentation-copy'
 import { fieldGlyph } from './wordmark'
 import { OYU_GLYPH } from '../../src/soup/glyphs'
 import { Intro, useIntro } from './motion'
-import { SoupBowl } from '../../src/soup/SoupBowl'
 import { ProductMark } from './ProductMark'
 import { homeResources, portfolioIsProjectIndex } from './home-story'
 import { projectTone } from './product-hero'
@@ -49,6 +47,9 @@ import { useScrollMotion } from '../../src/soup/motion/useScrollMotion'
 import type { ScrollGroup } from '../../src/soup/motion/scroll-motion'
 import { useViewportReady } from './viewport-ready'
 
+let navigationRequest: Promise<typeof import('./NavigationPanels')> | undefined
+const loadNavigationPanels = () =>
+  (navigationRequest ??= import('./NavigationPanels'))
 const loadDocCenter = () => import('./DocCenter')
 const loadProjectPage = () => import('./ProjectPage')
 const DocCenter = lazy(loadDocCenter)
@@ -57,6 +58,12 @@ const loadHomePanels = () => import('./HomePanels')
 const HomePanels = lazy(loadHomePanels)
 const FooterPixelWordmark = lazy(() => import('./FooterPixelWordmark'))
 const FooterWorldPreview = lazy(() => import('./FooterWorldPreview'))
+const FooterOrnament = lazy(() =>
+  import('../../src/soup/ornament/OrnamentBand').then(({ OrnamentBand }) => ({
+    default: OrnamentBand,
+  })),
+)
+const FooterBowl = lazy(() => import('./FooterBowl'))
 const HeroPixelField = lazy(() =>
   import('../../src/components/HeroPixelField').then(({ HeroPixelField }) => ({
     default: HeroPixelField,
@@ -161,10 +168,23 @@ function Header({
   projects: Project[]
 }) {
   const { resolved, toggle } = useTheme()
-  const { copy, tr, language, dataText } = useLocale()
+  const { copy, tr, language } = useLocale()
   const [open, setOpen] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false)
+  const [navigation, setNavigation] =
+    useState<typeof import('./NavigationPanels')>()
+  const [navigationFailed, setNavigationFailed] = useState(false)
+  const menuReady = Boolean(navigation || navigationFailed)
+  const visibleDesktop = open && menuReady
+  const visibleMobile = mobileOpen && menuReady
+  const warmNavigation = () => {
+    if (menuReady) return
+    void loadNavigationPanels().then(setNavigation, () =>
+      setNavigationFailed(true),
+    )
+  }
+
   const header = useRef<HTMLElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const mobileTrigger = useRef<HTMLButtonElement>(null)
@@ -199,6 +219,7 @@ function Header({
   const cancelClose = () => clearTimeout(closeTimer.current)
   const hoverOpen = () => {
     cancelClose()
+    warmNavigation()
     setOpen(true)
   }
   const hoverClose = () => {
@@ -207,7 +228,7 @@ function Header({
       // Incidental pointer movement must not remove a keyboard-focused link.
       if (
         header.current
-          ?.querySelector('.mega-menu')
+          ?.querySelector('.mega-menu, .navigation-recovery')
           ?.contains(document.activeElement)
       )
         return
@@ -326,8 +347,9 @@ function Header({
               className="products-trigger"
               ref={trigger}
               type="button"
-              aria-expanded={open}
-              aria-controls={open ? 'products-menu' : undefined}
+              aria-expanded={visibleDesktop}
+              aria-busy={(open && !menuReady) || undefined}
+              aria-controls={visibleDesktop ? 'products-menu' : undefined}
               onPointerEnter={(event) => {
                 if (event.pointerType === 'mouse' && projects.length)
                   hoverOpen()
@@ -335,11 +357,14 @@ function Header({
               onPointerLeave={(event) => {
                 if (event.pointerType === 'mouse') hoverClose()
               }}
+              onFocus={warmNavigation}
               onPointerDown={(event) => {
+                warmNavigation()
                 triggerPointer.current = event.pointerType
               }}
               onClick={(event) => {
                 cancelClose()
+                warmNavigation()
                 // Use the input that produced this click, not the device's
                 // primary pointer media query (e.g. hybrid/Firefox devices).
                 const mouse =
@@ -441,194 +466,95 @@ function Header({
               type="button"
               ref={mobileTrigger}
               className="mobile-menu-toggle"
-              aria-label={tr(mobileOpen ? 'Close menu' : 'Open menu')}
+              aria-label={tr(visibleMobile ? 'Close menu' : 'Open menu')}
               lang={language}
-              aria-expanded={mobileOpen}
+              aria-expanded={visibleMobile}
+              aria-busy={(mobileOpen && !menuReady) || undefined}
               aria-controls="mobile-navigation-panel"
+              onFocus={warmNavigation}
+              onPointerDown={warmNavigation}
               onClick={() => {
                 cancelClose()
+                warmNavigation()
                 setOpen(false)
                 if (mobileOpen) closeMobile()
                 else setMobileOpen(true)
               }}
             >
-              <PixelIcon name={mobileOpen ? 'close' : 'menu'} size={22} />
+              <PixelIcon name={visibleMobile ? 'close' : 'menu'} size={22} />
             </button>
           </div>
         </div>
         <div
           className="mobile-menu"
           id="mobile-navigation-panel"
-          hidden={!mobileOpen}
+          hidden={!visibleMobile}
+          style={
+            visibleMobile && navigationFailed ? { display: 'block' } : undefined
+          }
         >
-          <nav
-            className="mobile-navigation"
-            aria-label={tr('Mobile navigation')}
-          >
-            <button
-              type="button"
-              className="mobile-nav-row mobile-projects-toggle"
-              aria-expanded={mobileProjectsOpen}
-              aria-controls="mobile-project-list"
-              onClick={() => setMobileProjectsOpen((value) => !value)}
-            >
-              <span>{copy.projects}</span>
-              <svg
-                className="menu-chevron"
-                aria-hidden="true"
-                width="14"
-                height="14"
-                viewBox="0 0 12 12"
-                fill="none"
-              >
-                <path
-                  d="m2.5 4.5 3.5 3.5 3.5-3.5"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </button>
-            <div
-              id="mobile-project-list"
-              className="mobile-project-list"
-              hidden={!mobileProjectsOpen}
-            >
-              <a
-                className="mobile-all-projects"
-                href="#/projects"
-                onClick={chooseNavigation}
-              >
-                {copy.allProjects} <PixelIcon name="arrowRight" size={16} />
-              </a>
-              {filterProjects(projects, emptyFilters).map((project) => (
-                <a
-                  className="mobile-project-link"
-                  href={projectHref(project.id)}
-                  key={project.id}
-                  data-tone={projectTone(project)}
-                  onClick={chooseNavigation}
-                  aria-current={
-                    location.hash === projectHref(project.id)
-                      ? 'page'
-                      : undefined
+          {visibleMobile && (
+            <LazySectionBoundary label="navigation">
+              {navigation ? (
+                <navigation.MobileNavigationPanel
+                  company={company}
+                  projects={projects}
+                  mobileProjectsOpen={mobileProjectsOpen}
+                  onToggleProjects={() =>
+                    setMobileProjectsOpen((value) => !value)
                   }
+                  chooseNavigation={chooseNavigation}
+                />
+              ) : (
+                <nav
+                  className="navigation-recovery"
+                  aria-label={tr('Mobile navigation')}
                 >
-                  <span className="mobile-project-icon">
-                    <ProductMark project={project} />
-                  </span>
-                  <span className="mobile-project-text">
-                    <strong lang="" dir="auto">
-                      {project.name}
-                    </strong>
-                    {project.category && (
-                      <small
-                        className="mobile-project-category"
-                        lang=""
-                        dir="auto"
-                      >
-                        {dataText(project.category)}
-                      </small>
-                    )}
-                    <Status project={project} compact />
-                  </span>
-                  <PixelIcon name="arrowRight" size={15} />
-                </a>
-              ))}
-            </div>
-            {company && (
-              <a
-                className="mobile-nav-row"
-                href={docsHref()}
-                onClick={chooseNavigation}
-                aria-current={
-                  location.hash.startsWith('#/docs') ? 'page' : undefined
-                }
-              >
-                {copy.documentation} <PixelIcon name="arrowRight" size={15} />
-              </a>
-            )}
-            {company && (
-              <a
-                className="mobile-nav-row"
-                href="#/about"
-                onClick={chooseNavigation}
-                aria-current={location.hash === '#/about' ? 'page' : undefined}
-              >
-                {copy.about} <PixelIcon name="arrowRight" size={15} />
-              </a>
-            )}
-            {company?.email && (
-              <a
-                className="mobile-nav-row"
-                href={safeHref(`mailto:${company.email}`)}
-                onClick={chooseNavigation}
-              >
-                {copy.contact} <PixelIcon name="arrowUpRight" size={15} />
-              </a>
-            )}
-          </nav>
+                  <a href="#/projects" onClick={chooseNavigation}>
+                    {copy.allProjects}
+                  </a>
+                  <a href={docsHref()} onClick={chooseNavigation}>
+                    {copy.documentation}
+                  </a>
+                  <a href="#/about" onClick={chooseNavigation}>
+                    {copy.about}
+                  </a>
+                </nav>
+              )}
+            </LazySectionBoundary>
+          )}
         </div>
-        {open && (
-          <div
-            className="mega-menu"
-            id="products-menu"
-            onPointerEnter={cancelClose}
-            onPointerLeave={(event) => {
-              if (event.pointerType === 'mouse') hoverClose()
-            }}
-          >
-            <div className="mega-inner wrap">
-              <div className="mega-heading">
-                <span className="meta-label">{copy.projects} //</span>
-                <div className="mega-heading-actions">
-                  <a
-                    href={docsHref()}
-                    className="text-link"
-                    onClick={chooseNavigation}
-                  >
-                    {copy.documentation} <PixelIcon name="arrowRight" />
-                  </a>
-                  <a
-                    href="#/projects"
-                    className="text-link"
-                    onClick={chooseNavigation}
-                  >
-                    {copy.allProjects} <PixelIcon name="arrowDown" />
-                  </a>
-                </div>
-              </div>
-              <div className="mega-grid" data-count={projects.length}>
-                {filterProjects(projects, emptyFilters).map((project) => (
-                  <a
-                    key={project.id}
-                    href={projectHref(project.id)}
-                    className="mega-project"
-                    data-tone={projectTone(project)}
-                    onClick={chooseNavigation}
-                  >
-                    <div className="mega-icon-row">
-                      <span className="card-icon">
-                        <ProductMark project={project} />
-                      </span>
-                      <PixelIcon name="arrowRight" />
-                    </div>
-                    <strong lang="" dir="auto">
-                      {project.name}
-                    </strong>
-                    <CatalogueSummary project={project} short />
-                    <Status project={project} />
-                    {project.status_note && (
-                      <small className="status-note" lang="" dir="auto">
-                        {dataText(project.status_note)}
-                      </small>
-                    )}
-                  </a>
-                ))}
-              </div>
-            </div>
-          </div>
+        {visibleDesktop && (
+          <LazySectionBoundary label="project menu">
+            {navigation ? (
+              <navigation.DesktopNavigationPanel
+                projects={projects}
+                chooseNavigation={chooseNavigation}
+                onPointerEnter={cancelClose}
+                onPointerLeave={hoverClose}
+              />
+            ) : (
+              <nav
+                id="products-menu"
+                className="navigation-recovery"
+                aria-label={copy.projects}
+                onPointerEnter={cancelClose}
+                onPointerLeave={(event) => {
+                  if (event.pointerType === 'mouse') hoverClose()
+                }}
+              >
+                <a href="#/projects" onClick={chooseNavigation}>
+                  {copy.allProjects}
+                </a>
+                <a href={docsHref()} onClick={chooseNavigation}>
+                  {copy.documentation}
+                </a>
+                <a href="#/about" onClick={chooseNavigation}>
+                  {copy.about}
+                </a>
+              </nav>
+            )}
+          </LazySectionBoundary>
         )}
       </header>
     </>
@@ -649,13 +575,25 @@ function Footer({
   strictMode?: boolean
 }) {
   const { copy } = useLocale()
+  const artwork = useViewportReady<HTMLElement>(!strictMode)
   const decoration = useViewportReady<HTMLDivElement>(!strictMode)
+  // Art is progressive; the always-mounted navigation and its geometry never
+  // depend on an optional animation chunk, including if that chunk fails.
+  const ignoreArtworkFailure = () => undefined
   return (
-    <footer className="footer site-footer">
-      <OrnamentBand
-        pauseLabel={copy.ornamentPause}
-        resumeLabel={copy.ornamentPlay}
-      />
+    <footer ref={artwork.ref} className="footer site-footer">
+      <div style={{ minHeight: 79 }}>
+        {artwork.ready && (
+          <DecorativeBoundary onFailure={ignoreArtworkFailure}>
+            <Suspense fallback={null}>
+              <FooterOrnament
+                pauseLabel={copy.ornamentPause}
+                resumeLabel={copy.ornamentPlay}
+              />
+            </Suspense>
+          </DecorativeBoundary>
+        )}
+      </div>
       <div className="footer-columns wrap">
         <div className="footer-identity">
           <a className="brand" href="#/">
@@ -665,7 +603,15 @@ function Footer({
               <span className="brand-dot">.</span>
             </span>
           </a>
-          <SoupBowl />
+          <div style={{ width: 100, height: 83, flex: 'none', lineHeight: 0 }}>
+            {artwork.ready && (
+              <DecorativeBoundary onFailure={ignoreArtworkFailure}>
+                <Suspense fallback={null}>
+                  <FooterBowl />
+                </Suspense>
+              </DecorativeBoundary>
+            )}
+          </div>
         </div>
         <div className="footer-group">
           <h2>{copy.projects}</h2>

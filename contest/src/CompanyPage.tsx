@@ -12,6 +12,8 @@ import { useScrollMotion } from '../../src/soup/motion/useScrollMotion'
 import type { ScrollGroup } from '../../src/soup/motion/scroll-motion'
 import type * as CompanyPeopleComponents from './CompanyPeople'
 import type * as AboutEditorialComponents from './AboutEditorial'
+import './PageIntro.css'
+import './CompanyPreview.css'
 import './DetailLayout.css'
 import './CompanyMotion.css'
 

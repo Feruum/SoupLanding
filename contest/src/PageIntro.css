@@ -1,0 +1,119 @@
+/* Project/Company page chrome; never needed by the home page. */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--accent-light);
+  font: 500 12px/1.5 var(--font-mono);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color 0.15s;
+}
+.back-link:hover {
+  text-decoration-color: currentColor;
+}
+.back-link {
+  color: var(--muted);
+  margin-block: 0 30px;
+}
+.command {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+.command-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  font: 11px/1.5 var(--font-mono);
+  color: var(--muted);
+}
+.terminal-dots {
+  display: flex;
+  gap: 5px;
+}
+.terminal-dots i {
+  width: 6px;
+  height: 6px;
+  background: var(--line-strong);
+}
+.terminal-dots i:first-child {
+  background: var(--accent-light);
+}
+.command-bar button {
+  margin-inline-start: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  font: inherit;
+  min-height: 32px;
+  padding: 5px 8px;
+  color: var(--fg);
+}
+.command pre {
+  padding: 17px 20px;
+  color: var(--accent-light);
+  font: 13px/1.6 var(--font-mono);
+}
+.command code {
+  font: inherit;
+}
+@keyframes art-scan {
+  0%,
+  100% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  35%,
+  65% {
+    opacity: 0.6;
+  }
+  70% {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+}
+@keyframes headline-reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(90% 0 0);
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+@keyframes diagram-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-intro > h1 {
+    animation: headline-reveal 500ms var(--ease-out) both;
+  }
+  .page-intro > p,
+  .page-intro > .detail-summary {
+    animation: diagram-reveal 480ms 90ms var(--ease-out) both;
+  }
+  .page-intro > .product-actions,
+  .page-intro > .button {
+    animation: diagram-reveal 520ms 150ms var(--ease-out) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-intro > * {
+    animation: none !important;
+  }
+}

@@ -10,6 +10,7 @@ import {
   heroScene,
   projectTone,
 } from './product-hero'
+import './ProjectEvidenceChrome.css'
 
 export function ProjectPreview({ project }: { project: Project }) {
   const { tr, language, dataText } = useLocale()

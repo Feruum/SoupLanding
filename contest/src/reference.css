@@ -62,78 +62,6 @@
 .products-trigger[aria-expanded='true'] .menu-chevron {
   transform: rotate(180deg);
 }
-.mega-menu {
-  position: absolute;
-  inset-inline: 0;
-  top: 100%;
-  background: var(--bg);
-  border-block: 1px solid var(--line);
-  box-shadow: 0 24px 42px #0003;
-  max-height: calc(100dvh - 100px);
-  overflow: auto;
-  animation: menu-appear 200ms var(--ease-out) both;
-}
-@keyframes menu-appear {
-  from {
-    opacity: 0;
-    transform: translateY(-7px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.mega-inner {
-  padding-block: 16px 26px;
-}
-.mega-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 14px;
-}
-.mega-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
-}
-.mega-project {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 10px;
-  padding: 18px;
-  min-width: 0;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
-  transition: background 160ms;
-}
-.mega-project:hover,
-.mega-project:focus-visible {
-  background: var(--surface-alt);
-}
-.mega-icon-row {
-  display: flex;
-  width: 100%;
-  align-items: start;
-  justify-content: space-between;
-  color: var(--accent-light);
-}
-.mega-project strong {
-  font-size: 18px;
-  line-height: 1.25;
-}
-.mega-project p {
-  font-size: 13px;
-  color: var(--secondary);
-  line-height: 1.5;
-}
-.mega-project .status {
-  margin-top: auto;
-}
 .reference-hero {
   min-height: unset;
   overflow: hidden;
@@ -157,11 +85,6 @@
   padding-block: 60px 24px;
   gap: 0;
 }
-.hero-kicker {
-  border: 1px solid var(--line);
-  padding: 7px 10px;
-  background: var(--bg);
-}
 .reference-hero .hero-headline {
   font: 550 clamp(35px, 4.3vw, 66px)/1.08 var(--font-sans);
   letter-spacing: -0.055em;
@@ -172,60 +95,6 @@
 }
 .reference-hero .hero-actions {
   margin-top: 24px;
-}
-.hero-ecosystem {
-  width: min(100%, 920px);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(150px, 360px) minmax(0, 1fr);
-  gap: 8px;
-  align-items: center;
-  margin-top: 34px;
-}
-.ecosystem-side {
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-  min-width: 0;
-}
-.ecosystem-link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font: 11px/1.5 var(--font-mono);
-  color: var(--secondary);
-  text-align: start;
-  min-width: 0;
-}
-.ecosystem-link:hover,
-.ecosystem-link:focus-visible {
-  color: var(--accent-light);
-}
-.ecosystem-link-text {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--bg);
-  border: 1px solid var(--line-strong);
-  padding: 8px 10px;
-  min-width: 0;
-  max-width: 100%;
-}
-.ecosystem-wire {
-  height: 1px;
-  min-width: 8px;
-  flex: 1;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--line-strong) 0 3px,
-    transparent 3px 6px
-  );
-}
-.ecosystem-center {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
 }
 .original-wordmark-slot {
   width: 100%;
@@ -240,162 +109,11 @@
 .soup-wordmark.painted {
   visibility: hidden;
 }
-.orbit-field {
-  width: 100%;
-  height: 145px;
-  position: relative;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-}
-.orbit-ring {
-  position: absolute;
-  width: 88%;
-  height: 62%;
-  border: 1px solid var(--line-strong);
-  transform: rotate(-13deg);
-  border-radius: 50%;
-}
-.orbit-ring-inner {
-  width: 65%;
-  height: 42%;
-  transform: rotate(18deg);
-  border-style: dashed;
-}
-.orbit-core {
-  width: 55px;
-  height: 55px;
-  display: grid;
-  place-items: center;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  transform: rotate(-8deg);
-}
-.orbit-core img {
-  width: 36px;
-  height: 36px;
-}
-.orbit-node {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  margin: -19px 0 0 -19px;
-  width: 38px;
-  height: 38px;
-  border: 1px solid var(--line-strong);
-  display: grid;
-  place-items: center;
-  background: var(--surface-alt);
-  color: var(--accent-light);
-  transform: rotate(calc(360deg * var(--orbit-index) / var(--orbit-count)))
-    translateX(86px)
-    rotate(calc(-360deg * var(--orbit-index) / var(--orbit-count)));
-}
-@media (prefers-reduced-motion: no-preference) {
-  .orbit-node {
-    animation: pixel-orbit 6s linear infinite;
-    animation-delay: calc(-6s * var(--orbit-index) / var(--orbit-count));
-    animation-play-state: paused;
-  }
-  .orbit-field[data-moving] .orbit-node {
-    animation-play-state: running;
-  }
-}
-@keyframes pixel-orbit {
-  0%,
-  100% {
-    transform: translate(-98px, 0) scale(0.72);
-    opacity: 0.72;
-  }
-  25% {
-    transform: translate(0, -48px) scale(0.88);
-    opacity: 1;
-  }
-  50% {
-    transform: translate(98px, 0) scale(1.08);
-    opacity: 1;
-  }
-  75% {
-    transform: translate(0, 48px) scale(0.9);
-    opacity: 1;
-  }
-}
-.ecosystem-caption {
-  width: 100%;
-  min-height: 28px;
-  display: grid;
-  place-items: center;
-  font: 12px/1.5 var(--font-mono);
-  color: var(--accent-light);
-  overflow-wrap: anywhere;
-}
-.masked-label {
-  animation: label-reveal 350ms var(--ease-out) both;
-}
-@keyframes label-reveal {
-  from {
-    clip-path: inset(90% 0 0);
-    transform: translateY(10px);
-    opacity: 0;
-  }
-  to {
-    clip-path: inset(0);
-    transform: none;
-    opacity: 1;
-  }
-}
 .project-showcase {
   display: grid;
   grid-template-columns: minmax(180px, 0.29fr) minmax(0, 1fr);
   border: 1px solid var(--line);
   align-items: start;
-}
-.project-index {
-  position: sticky;
-  top: 92px;
-  max-height: calc(100dvh - 110px);
-  overflow: auto;
-  min-width: 0;
-  padding: 22px 12px 22px 15px;
-}
-.project-index > .meta-label {
-  margin: 0 9px 16px;
-}
-.project-index-list {
-  display: grid;
-  gap: 4px;
-}
-.project-index-list button {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-width: 0;
-  text-align: start;
-  border: 1px solid transparent;
-  padding: 10px 9px;
-  font: 12px/1.5 var(--font-mono);
-  color: var(--muted);
-}
-.project-index-list button span {
-  flex: 1;
-  min-width: 0;
-}
-.project-index-list button svg:last-child {
-  opacity: 0;
-}
-.project-index-list button:hover,
-.project-index-list button[aria-current='location'] {
-  color: var(--fg);
-  background: var(--accent-soft);
-  border-color: var(--line-strong);
-}
-.project-index-list button[aria-current='location'] svg {
-  color: var(--accent-light);
-  opacity: 1;
-}
-.project-jump {
-  display: none;
 }
 .project-sequence {
   border-left: 1px solid var(--line);
@@ -434,21 +152,6 @@
 }
 .project-explore {
   margin-top: 22px;
-}
-@keyframes art-scan {
-  0%,
-  100% {
-    transform: translateY(-50px);
-    opacity: 0;
-  }
-  35%,
-  65% {
-    opacity: 0.6;
-  }
-  70% {
-    transform: translateY(50px);
-    opacity: 0;
-  }
 }
 /* Decorative greeting in the hero margin; it never covers content. */
 .intro-greeting-field {
@@ -526,28 +229,6 @@
     background: var(--accent-light);
   }
 }
-@keyframes headline-reveal {
-  from {
-    opacity: 0;
-    clip-path: inset(90% 0 0);
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0);
-    transform: none;
-  }
-}
-@keyframes diagram-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
 @media (max-width: 1100px) {
   .project-card.showcase-project {
     grid-template-columns: minmax(0, 1fr);
@@ -579,21 +260,6 @@
   .products-trigger {
     padding-block: 8px;
   }
-  .mega-menu {
-    max-height: calc(100dvh - 126px);
-  }
-  .mega-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .mega-project {
-    padding: 13px;
-  }
-  .mega-project strong {
-    font-size: 15px;
-  }
-  .mega-project p {
-    font-size: 12px;
-  }
   .reference-hero .hero-content {
     padding-block: 38px 18px;
   }
@@ -601,62 +267,11 @@
     font-size: clamp(28px, 7.5vw, 48px);
     margin-top: 22px;
   }
-  .hero-ecosystem {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 26px;
-  }
-  .ecosystem-center {
-    grid-column: 1/-1;
-    grid-row: 1;
-    width: min(100%, 310px);
-    justify-self: center;
-  }
-  .ecosystem-side {
-    gap: 8px;
-  }
-  .ecosystem-link {
-    justify-content: center;
-  }
-  .ecosystem-wire {
-    display: none;
-  }
-  .ecosystem-link-text {
-    width: 100%;
-    padding: 7px;
-    font-size: 10px;
-  }
   .original-wordmark-slot .soup-wordmark {
     max-height: 74px;
   }
-  .orbit-field {
-    height: 112px;
-  }
   .project-showcase {
     display: block;
-  }
-  .project-index {
-    position: static;
-    max-height: none;
-    padding: 14px;
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-  }
-  .project-index > .meta-label,
-  .project-index-list {
-    display: none;
-  }
-  .project-jump {
-    display: block;
-  }
-  .project-jump select {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-    border: 1px solid var(--line);
-    background: var(--bg);
-    padding: 10px;
-    font: 12px/1.5 var(--font-mono);
   }
   .project-sequence {
     border: 0;
@@ -669,124 +284,16 @@
   .intro-greeting-field {
     display: none;
   }
-  .orbit-node,
-  .masked-label,
   .hero-headline,
-  .hero-actions,
-  .hero-ecosystem {
+  .hero-actions {
     animation: none !important;
-  }
-}
-/* A filled grid for four projects, rather than empty placeholder tiles. */
-.mega-grid[data-count='1'] {
-  grid-template-columns: minmax(0, 1fr);
-}
-.mega-grid[data-count='2'],
-.mega-grid[data-count='4'] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.orbit-node {
-  transform: translate(var(--orbit-x), var(--orbit-y));
-}
-.original-process-visual {
-  width: 100%;
-  min-width: 0;
-}
-/* The original vector scenes are decorative; all explanatory project text is
-   still sourced only from the current data rather than the old CLI examples. */
-.original-process-visual .pp-art text,
-.original-process-visual .pp-train-flow {
-  display: none;
-}
-.soup-bowl {
-  flex: none;
-  width: 90px;
-  height: 75px;
-  overflow: visible;
-}
-.soup-steam-trail {
-  opacity: 0.45;
-  animation: soup-steam-rise 3.6s steps(6, end) infinite;
-  animation-play-state: paused;
-}
-.soup-steam-trail:nth-child(2) {
-  animation-delay: -1.2s;
-}
-.soup-steam-trail:nth-child(3) {
-  animation-delay: -2.4s;
-}
-.soup-bowl[data-steaming] .soup-steam-trail {
-  animation-play-state: running;
-}
-@keyframes soup-steam-rise {
-  0% {
-    transform: translateY(2px);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.65;
-  }
-  70% {
-    opacity: 0.35;
-  }
-  100% {
-    transform: translateY(-4px);
-    opacity: 0;
-  }
-}
-@media (hover: hover) and (pointer: fine) {
-  .soup-bowl-dish {
-    transform-origin: 18px 25px;
-    transition: transform 180ms steps(3, end);
-  }
-  .soup-bowl:hover .soup-bowl-dish {
-    transform: translateY(-1px) rotate(-4deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .soup-bowl .soup-steam-trail {
-    animation: none;
-    opacity: 0.45;
-  }
-  .soup-bowl .soup-bowl-dish {
-    transition: none;
-    transform: none;
   }
 }
 .original-wordmark-slot {
   position: relative;
 }
-.wordmark-swap {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 3px;
-  background: var(--bg);
-  color: var(--accent-light);
-  overflow: hidden;
-}
-.wordmark-swap span {
-  font: 700 clamp(17px, 3.1vw, 43px)/1.1 var(--font-mono);
-  letter-spacing: -0.07em;
-  text-wrap: balance;
-  max-width: 100%;
-  animation: label-reveal 420ms var(--ease-out) both;
-}
-@media (prefers-reduced-motion: reduce) {
-  .wordmark-swap span {
-    animation: none;
-  }
-}
 
 /* Documentation stays reachable in the main navigation and project menu. */
-.mega-heading-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 8px 24px;
-}
 .site-header nav a[aria-current='page'] {
   color: var(--fg);
 }
@@ -795,14 +302,4 @@
     flex-wrap: wrap;
     gap: 0 14px;
   }
-  .mega-heading {
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .mega-heading-actions {
-    justify-content: flex-start;
-    gap: 8px 16px;
-  }
 }
-
-/* Shared geometry for the static and playing footer world. */

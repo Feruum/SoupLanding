@@ -7,7 +7,10 @@ import { tmpdir } from 'node:os'
 import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { setTimeout as delay } from 'node:timers/promises'
-import { denseCatalogue } from '../contest/fixtures/site.dense-forty.mjs'
+import {
+  denseCatalogue,
+  denseLatinCatalogue,
+} from '../contest/fixtures/site.dense-forty.mjs'
 import { parseSite, safeHref, statusLabel } from '../contest/src/model.ts'
 import { parseExpandedSite } from '../contest/src/showcase-model.ts'
 import {
@@ -17,12 +20,19 @@ import {
 
 const workspace = fileURLToPath(new URL('..', import.meta.url))
 const docsOnly = process.argv.includes('--docs-only')
+const budgetOnly = process.argv.includes('--budget-only')
+assert.ok(
+  !(docsOnly && budgetOnly),
+  'Choose either --docs-only or --budget-only',
+)
 const args = process.argv
   .slice(2)
-  .filter((arg) => !['--gate-only', '--docs-only'].includes(arg))
+  .filter(
+    (arg) => !['--gate-only', '--docs-only', '--budget-only'].includes(arg),
+  )
 assert.ok(
   args.length === 0 || (args.length === 2 && args[0] === '--root'),
-  'Usage: node scripts/verify-submission-browser.mjs [--root DIR]',
+  'Usage: node scripts/verify-submission-browser.mjs [--root DIR] [--budget-only | --docs-only]',
 )
 const root = resolve(args[1] ?? join(workspace, 'dist/client'))
 const originalBytes = await readFile(
@@ -32,6 +42,10 @@ const actualBytes = await readFile(join(root, 'site.json'))
 const actual = JSON.parse(actualBytes)
 const strict = (await readFile(join(root, 'index.html'), 'utf8')).includes(
   'data-catalogue-mode="strict"',
+)
+assert.ok(
+  !budgetOnly || strict,
+  '--budget-only requires the strict submission build',
 )
 if (!actual.showcase)
   assert.deepEqual(
@@ -55,6 +69,10 @@ const fixtures = await Promise.all(
     ...(strict
       ? [
           ['dense-forty', Buffer.from(JSON.stringify(denseCatalogue))],
+          [
+            'dense-latin-forty',
+            Buffer.from(JSON.stringify(denseLatinCatalogue)),
+          ],
           [
             'unknown-fields',
             Buffer.from(
@@ -87,7 +105,7 @@ const fixtures = await Promise.all(
 )
 assert.deepEqual(
   fixtures.map((f) => f.site.projects.length),
-  [4, 4, 1, 18, 40, 4, ...(strict ? [40, 4] : [])],
+  [4, 4, 1, 18, 40, 4, ...(strict ? [40, 40, 4] : [])],
 )
 const original = parseSite(JSON.parse(originalBytes))
 const localeCopy = JSON.parse(
@@ -437,6 +455,56 @@ async function checkHomePanels(label) {
   await pageCheck(`${label}: secondary content`)
 }
 
+/** Cold strict loads keep links immediately available but defer footer artwork. */
+async function checkFooterArtworkCold(label) {
+  assert.equal(
+    await evaluate(
+      'document.querySelectorAll(".site-footer .oyu-band,.site-footer .footer-identity .soup-bowl").length',
+    ),
+    0,
+    `${label}: offscreen footer art must be deferred`,
+  )
+  assert.equal(
+    await evaluate(
+      'document.querySelectorAll(\'.site-footer .footer-columns a[href^="#/projects/"]\').length',
+    ),
+    data.site.projects.length,
+    `${label}: footer links are not deferred with the artwork`,
+  )
+}
+
+async function checkFooterArtworkVisible(label) {
+  await evaluate(
+    'document.querySelector(".site-footer").scrollIntoView({block:"start",behavior:"instant"});true',
+  )
+  await until(
+    '!!document.querySelector(".site-footer .oyu-band") && !!document.querySelector(".site-footer .footer-identity .soup-bowl")',
+    `${label}: footer artwork once in view`,
+  )
+  const before = await evaluate(
+    'document.querySelector(".site-footer .oyu-band").dataset.scrollPaused',
+  )
+  await evaluate(`(()=>{
+    const input = document.querySelector('.site-footer button.oyu-band-toggle');
+    input.focus();
+    if (document.activeElement !== input || !input.getAttribute('aria-label')) throw new Error('Ornament control not focusable or named');
+    input.click();
+    return true;
+  })()`)
+  await until(
+    `document.querySelector('.site-footer .oyu-band').dataset.scrollPaused !== ${string(before)}`,
+    `${label}: footer pause control works`,
+  )
+  await evaluate(
+    'document.querySelector(".site-footer button.oyu-band-toggle").click();true',
+  )
+  await until(
+    `document.querySelector('.site-footer .oyu-band').dataset.scrollPaused === ${string(before)}`,
+    `${label}: restore footer playback state`,
+  )
+  await pageCheck(`${label}: footer artwork`)
+}
+
 async function checkFilters() {
   const item = data.site.projects[21]
   const selector = '#projects [data-project-id]'
@@ -761,7 +829,15 @@ async function checkStrictLanguages() {
   )
 }
 
-function checkTransfer(label) {
+// The official limit applies to every fixture. For the bounded dense regression
+// fixture, reserve an additional 50 kB rather than merely passing at the edge.
+const transferLimit = 1_500_000
+const denseTransferLimits = new Map([
+  ['dense-forty', 1_450_000],
+  ['dense-latin-forty', 1_480_000],
+])
+
+function checkTransfer(label, limit = transferLimit) {
   const images = new Set()
   const origin = new URL(base).origin
   for (const { image } of data.site.projects) {
@@ -785,10 +861,6 @@ function checkTransfer(label) {
     `${label}: current site.json transfer was not recorded`,
   )
   assert.ok(
-    total > 0 && total <= 1_500_000,
-    `${label}: initial transfer ${total} bytes exceeds 1.5 MB`,
-  )
-  assert.ok(
     !transfers.some(({ pathname }) =>
       /\.wasm(?:\?|$)|FooterSandbox|SoupWorld|\.(mp3|ogg|wav)(?:\?|$)/i.test(
         pathname,
@@ -797,8 +869,66 @@ function checkTransfer(label) {
     `${label}: heavyweight interactive resource requested without a user action`,
   )
   console.log(
-    `${label}: ${total.toLocaleString()} bytes (${excluded.toLocaleString()} actual data image bytes excluded)`,
+    `${label}: ${total.toLocaleString()} bytes (${excluded.toLocaleString()} actual data image bytes excluded); ${(transferLimit - total).toLocaleString()} bytes remaining against the contest limit`,
   )
+  if (budgetOnly) {
+    const sizes = new Map()
+    for (const request of transfers) {
+      if (request.image && images.has(request.pathname)) continue
+      sizes.set(
+        request.pathname,
+        (sizes.get(request.pathname) ?? 0) + request.length,
+      )
+    }
+    for (const [pathname, size] of [...sizes].sort((a, b) => b[1] - a[1]))
+      console.log(`  ${size.toString().padStart(7)} B  ${pathname}`)
+  }
+  if (data.name === 'dense-latin-forty') {
+    // The extra Latin glyphs must still render in the branded fonts rather
+    // than passing the budget by silently falling back to a system font.
+    for (const family of ['onest', 'jetbrains-mono'])
+      assert.ok(
+        transfers.some(
+          ({ pathname }) =>
+            pathname.includes(`/assets/${family}-extra-`) &&
+            pathname.endsWith('.woff2'),
+        ),
+        `${label}: the mixed-script fixture must request ${family}'s complementary glyph subset`,
+      )
+  }
+  assert.ok(
+    total > 0 && total <= limit,
+    `${label}: initial transfer ${total} bytes exceeds ${limit} byte ${limit === transferLimit ? 'contest limit' : 'regression budget'}`,
+  )
+}
+
+async function checkStrictCompactFonts(label) {
+  const fonts = await evaluate(
+    `document.fonts.ready.then(()=>Array.from(document.fonts).map(({family,status,unicodeRange})=>({family,status,unicodeRange})))`,
+  )
+  const loaded = fonts.filter((font) => font.status === 'loaded')
+  const counts = Object.fromEntries(
+    ['Onest Compact', 'JetBrains Mono Compact'].map((family) => [
+      family,
+      loaded.filter(
+        (font) =>
+          font.family.replaceAll('"', '').replaceAll("'", '') === family,
+      ).length,
+    ]),
+  )
+  console.log(`${label}: compact faces loaded ${JSON.stringify(counts)}`)
+  assert.deepEqual(
+    fonts.filter((font) => font.status === 'error'),
+    [],
+    `${label}: downloaded font failed decoding`,
+  )
+  const minimum = data.name === 'dense-latin-forty' ? 2 : 1
+  for (const [family, count] of Object.entries(counts))
+    assert.ok(
+      count >= minimum,
+      `${label}: expected at least ${minimum} successfully loaded ${family} face(s), got ${count}`,
+    )
+  await pageCheck(`${label}: cold load settled`)
 }
 const widths = [
   [360, 800],
@@ -1028,6 +1158,13 @@ try {
       p.type === 'error'
     )
       errors.push(p.args.map((v) => v.value ?? v.description).join(' '))
+    else if (
+      message.method === 'Log.entryAdded' &&
+      /failed to decode downloaded font|OTS parsing error|could not decode font/i.test(
+        p.entry?.text ?? '',
+      )
+    )
+      errors.push(p.entry.text)
     else if (message.method === 'Network.requestWillBeSent') {
       const url = p.request.url
       if (/^https?:/.test(url) && !url.startsWith(base)) remote.push(url)
@@ -1042,6 +1179,7 @@ try {
   await command('Page.enable')
   await command('Page.setLifecycleEventsEnabled', { enabled: true })
   await command('Runtime.enable')
+  await command('Log.enable')
   await command('Network.enable')
   await command('Network.setCacheDisabled', { cacheDisabled: true })
   // Links never cause a remote fetch during the offline acceptance test.
@@ -1055,6 +1193,29 @@ try {
   console.log(`Testing exact static assets under ${root}`)
   if (docsOnly) {
     await docsSweep()
+  } else if (budgetOnly) {
+    await motion('no-preference')
+    for (const [fixtureName, limit] of denseTransferLimits) {
+      data = fixtures.find((fixture) => fixture.name === fixtureName)
+      assert.ok(data, `Regression fixture ${fixtureName} is required`)
+      console.log(
+        `${fixtureName} input size: ${data.bytes.length.toLocaleString()} bytes`,
+      )
+      for (const [width, height] of widths) {
+        await resize(width, height)
+        const start = await coldHome(true)
+        await homeCheck(`${fixtureName} budget home ${width}×${height}`)
+        await delay(Math.max(0, 10_000 - (Date.now() - start)))
+        checkTransfer(`${fixtureName} budget ${width}×${height}`, limit)
+        await checkStrictCompactFonts(
+          `${fixtureName} budget ${width}×${height}`,
+        )
+        await checkFooterArtworkCold(`${fixtureName} budget ${width}×${height}`)
+      }
+    }
+    console.log(
+      'Both dense transfer budgets passed at all three required widths',
+    )
   } else {
     await motion('no-preference')
     for (const [width, height] of widths) {
@@ -1103,8 +1264,11 @@ try {
         )
       }
       checkTransfer(`Cold home ${width}×${height} normal motion, 10 s`)
+      if (strict) await checkFooterArtworkCold(`Cold home ${width}×${height}`)
       await pageCheck(`Cold home ${width}×${height} after 10 s`)
       await checkHomePanels(`Home panels ${width}×${height}`)
+      if (strict)
+        await checkFooterArtworkVisible(`Home footer ${width}×${height}`)
     }
 
     await motion('reduce')
@@ -1116,14 +1280,21 @@ try {
         const start = await coldHome(strict)
         await homeCheck(`${fixture.name} home ${width}`)
         if (strict) {
-          if (fixture.name === 'dense-forty')
+          if (denseTransferLimits.has(fixture.name))
             await delay(Math.max(0, 10_000 - (Date.now() - start)))
-          checkTransfer(`${fixture.name} cold home ${width}×${height}`)
+          checkTransfer(
+            `${fixture.name} cold home ${width}×${height}`,
+            denseTransferLimits.get(fixture.name) ?? transferLimit,
+          )
+          if (denseTransferLimits.has(fixture.name))
+            await checkStrictCompactFonts(
+              `${fixture.name} cold home ${width}×${height}`,
+            )
         }
         await checkHomePanels(`${fixture.name} home panels ${width}×${height}`)
         if (strict) {
           // The other forty-project fixture already covers every detail route.
-          if (fixture.name === 'dense-forty') continue
+          if (denseTransferLimits.has(fixture.name)) continue
           await motion('reduce')
         }
         if (fixture.name === 'unknown-fields') {

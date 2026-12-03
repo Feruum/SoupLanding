@@ -55,12 +55,6 @@
   border: 0;
   flex: none;
 }
-.site-shell .ecosystem-link > .product-layer-mark {
-  width: 38px;
-}
-.site-shell .mega-project:hover .product-layer-mark {
-  color: var(--project-accent);
-}
 
 /* Keep the header at the existing height; the native control stays visible on touch. */
 .header-language {
@@ -250,40 +244,6 @@
   }
 }
 
-/* A statistic is only a link where a real destination exists. */
-.project-popularity a {
-  min-height: 34px;
-  padding: 5px 8px;
-  border: 1px solid var(--line);
-  gap: 5px;
-  flex-wrap: wrap;
-  overflow-wrap: anywhere;
-}
-.project-popularity a .metric-link-label,
-.metrics-source,
-.popularity-chart .metrics-caption > a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  color: var(--fg);
-}
-.project-popularity a:is(:hover, :focus-visible) {
-  border-color: var(--project-accent, var(--accent-light));
-  background: var(--surface-alt);
-}
-.project-popularity a:active {
-  background: var(--accent-soft);
-}
-.project-popularity a:is(:hover, :focus-visible) .metric-link-label,
-.metrics-source:is(:hover, :focus-visible) {
-  color: var(--project-accent, var(--accent-light));
-}
-.project-popularity a > svg:last-child {
-  margin-inline-start: 3px;
-}
-.metrics-source {
-  min-height: 26px;
-}
-
 .company-teaser-community {
   display: flex;
   flex-direction: column;
@@ -310,11 +270,6 @@
   }
 }
 
-/* Keep compact menu marks within their existing mobile grid track. */
-.site-shell .mobile-project-icon:has(.product-layer-mark) {
-  width: 32px;
-  height: 26px;
-}
 .company-teaser:not(:has(.company-teaser-community)) {
   grid-template-columns: minmax(0, 1fr);
 }

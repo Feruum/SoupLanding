@@ -16,6 +16,7 @@ import type {
   DownloadMode,
   PopularitySnapshot,
 } from './popularity'
+import './PopularityChrome.css'
 const number = (value: number) => new Intl.NumberFormat('en-US').format(value)
 const dateText = (value: string | number, language = 'en') =>
   new Intl.DateTimeFormat(language, {

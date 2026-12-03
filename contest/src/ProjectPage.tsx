@@ -1,3 +1,4 @@
+import './PageIntro.css'
 import './DetailLayout.css'
 import './ProductHeroLab.css'
 import { lazy, Suspense, useContext, useEffect, useRef, useState } from 'react'

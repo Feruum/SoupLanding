@@ -27,12 +27,15 @@ npm run test:contest
 npm run typecheck
 npm run lint
 npm run test:browser:submission
+node scripts/verify-submission-browser.mjs --root dist/submission --budget-only  # dense UTF-8 transfer budgets
 npm run test:browser
 npm run test:lighthouse  # after build; Lighthouse 13.6.0, production-like local server
 npm run test:lighthouse -- --strict  # after build:submission; uncompressed contest assets
 ```
 
 Browser tests require a local Chromium/Chrome installation; use `CHROME_BIN` to override its path.
+
+The strict catalogue uses local, pre-generated Latin font subsets to reduce its uncompressed transfer. The expanded site retains the original Fontsource fonts. The optional maintenance script `scripts/subset-contest-fonts.py` regenerates the subsets and checks their coverage, glyph outlines and advances; it requires FontTools 4.59.2 with WOFF2 support, not needed for the normal build.
 
 ## Design notes
 

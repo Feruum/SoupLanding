@@ -14,7 +14,27 @@
     <link
       rel="preload"
       as="font"
+      href="./src/fonts/onest-core.woff2"
+      media="not all"
+      data-catalogue-font="strict"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="./src/fonts/jetbrains-mono-core.woff2"
+      media="not all"
+      data-catalogue-font="strict"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
       href="../node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2"
+      media="not all"
+      data-catalogue-font="expanded"
       type="font/woff2"
       crossorigin
     />
@@ -22,11 +42,20 @@
       rel="preload"
       as="font"
       href="../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2"
+      media="not all"
+      data-catalogue-font="expanded"
       type="font/woff2"
       crossorigin
     />
     <script>
       ;(function () {
+        var mode = document.documentElement.dataset.catalogueMode
+        document
+          .querySelectorAll('link[data-catalogue-font]')
+          .forEach(function (link) {
+            if (link.dataset.catalogueFont === mode) link.media = 'all'
+            else link.remove()
+          })
         try {
           var c = localStorage.getItem('contest-theme')
           document.documentElement.dataset.theme =

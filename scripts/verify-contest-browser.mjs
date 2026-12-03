@@ -75,8 +75,12 @@ const types = {
 }
 const holdStory = process.argv.includes('--startup-critical-only')
 const failFooter = process.argv.includes('--optional-footer-failure-only')
+const failNavigation = process.argv.includes(
+  '--optional-navigation-failure-only',
+)
 const footerPreviewAsset =
   /\/assets\/Footer(?:WorldPreview|PixelWordmark)-[^/]+\.js$/
+const navigationAsset = /\/assets\/NavigationPanels-[^/]+\.js$/
 let releaseStory
 const storyGate = new Promise((resolve) => {
   releaseStory = resolve
@@ -86,6 +90,11 @@ const server = createServer(async (request, response) => {
   try {
     if (holdStory && /\/assets\/HomeStory-/.test(path)) await storyGate
     if (failFooter && footerPreviewAsset.test(path)) {
+      response.writeHead(503)
+      response.end('Temporarily unavailable')
+      return
+    }
+    if (failNavigation && navigationAsset.test(path)) {
       response.writeHead(503)
       response.end('Temporarily unavailable')
       return
@@ -610,6 +619,7 @@ async function checkAboutSections(label) {
     ),
     'about-team',
   )
+  await until('!!document.querySelector(".footer-identity .soup-bowl")')
   assert.equal(
     await evaluate(`(() => {
       const about = document.querySelector('.join-bowl .soup-bowl');
@@ -810,7 +820,66 @@ try {
       { name: 'prefers-reduced-motion', value: 'reduce' },
     ],
   })
-  if (failFooter) {
+  if (failNavigation) {
+    await rect(1440, 900)
+    await open('#/')
+    const moveTo = async (selector) => {
+      const point = await evaluate(
+        `(()=>{const r=document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`,
+      )
+      await command('Input.dispatchMouseEvent', {
+        type: 'mouseMoved',
+        ...point,
+      })
+    }
+    await moveTo('.products-trigger')
+    await until(
+      `!!document.querySelector('#products-menu.navigation-recovery a[href="#/projects"]')`,
+    )
+    await moveTo('#products-menu a[href="#/projects"]')
+    await delay(220)
+    assert.ok(
+      await evaluate(
+        `!!document.querySelector('#products-menu.navigation-recovery')`,
+      ),
+      'Pointer entry keeps the recovery menu open',
+    )
+    await evaluate(
+      `document.querySelector('#products-menu a[href="#/projects"]').focus();true`,
+    )
+    await moveTo('.hero-headline')
+    await delay(220)
+    assert.ok(
+      await evaluate(
+        `document.activeElement?.closest('#products-menu.navigation-recovery') !== null`,
+      ),
+      'Pointer departure does not remove a keyboard-focused recovery link',
+    )
+    await evaluate(
+      `document.querySelector('#products-menu a[href="#/projects"]').click();true`,
+    )
+    await until(
+      `location.hash==='#/projects' && document.activeElement.id==='projects-title'`,
+    )
+    await rect(360, 800)
+    await evaluate(`document.querySelector('.mobile-menu-toggle').click();true`)
+    await until(
+      `!!document.querySelector('#mobile-navigation-panel:not([hidden]) .navigation-recovery a[href="#/about"]')`,
+    )
+    await evaluate(
+      `document.querySelector('#mobile-navigation-panel a[href="#/about"]').click();true`,
+    )
+    await until(
+      `location.hash==='#/about' && !!document.querySelector('.company-hero h1')`,
+    )
+    assert.ok(
+      failures.some((url) => navigationAsset.test(new URL(url).pathname)),
+      'A navigation chunk request must have failed',
+    )
+    console.log(
+      'Optional menu chunk failure preserves pointer and keyboard navigation',
+    )
+  } else if (failFooter) {
     await rect(1440, 900)
     await open('#/')
     await until(
@@ -4305,6 +4374,7 @@ try {
             String(fixture.projects.length),
           )
         }
+        await until('!!document.querySelector(".oyu-band")')
         assert.equal(
           await evaluate(`document.querySelectorAll('.oyu-band').length`),
           1,
@@ -4482,6 +4552,7 @@ try {
             0,
             'No redundant or decorative feature panels',
           )
+          await until('!!document.querySelector(".oyu-band")')
           assert.equal(
             await evaluate(`document.querySelectorAll('.oyu-band').length`),
             1,
@@ -5315,11 +5386,13 @@ try {
   assert.deepEqual(errors, [], 'Uncaught browser exceptions')
   assert.deepEqual(remote, [], 'Requests outside the local server')
   assert.deepEqual(
-    failFooter
-      ? failures.filter(
-          (url) => !footerPreviewAsset.test(new URL(url).pathname),
-        )
-      : failures,
+    failures.filter((url) => {
+      const path = new URL(url).pathname
+      return (
+        !(failFooter && footerPreviewAsset.test(path)) &&
+        !(failNavigation && navigationAsset.test(path))
+      )
+    }),
     [],
     'Failed requests',
   )

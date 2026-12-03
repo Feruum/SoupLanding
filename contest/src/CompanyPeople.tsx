@@ -6,6 +6,7 @@ import { CommunityIcon } from './CommunityIcon'
 import { safeHref } from './model'
 import type { Company } from './model'
 import type { Person, TeamShowcaseData } from './showcase-data'
+import './BowlArtwork.css'
 import './CompanyPeople.css'
 import { AboutAscii } from './AboutEditorial'
 
