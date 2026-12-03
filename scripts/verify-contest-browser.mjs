@@ -74,6 +74,9 @@ const types = {
   '.wasm': 'application/wasm',
 }
 const holdStory = process.argv.includes('--startup-critical-only')
+const failFooter = process.argv.includes('--optional-footer-failure-only')
+const footerPreviewAsset =
+  /\/assets\/Footer(?:WorldPreview|PixelWordmark)-[^/]+\.js$/
 let releaseStory
 const storyGate = new Promise((resolve) => {
   releaseStory = resolve
@@ -82,6 +85,11 @@ const server = createServer(async (request, response) => {
   const path = new URL(request.url, 'http://127.0.0.1').pathname
   try {
     if (holdStory && /\/assets\/HomeStory-/.test(path)) await storyGate
+    if (failFooter && footerPreviewAsset.test(path)) {
+      response.writeHead(503)
+      response.end('Temporarily unavailable')
+      return
+    }
     if (path === '/site.json') {
       const body = Buffer.from(JSON.stringify(data))
       response.writeHead(200, {
@@ -802,7 +810,34 @@ try {
       { name: 'prefers-reduced-motion', value: 'reduce' },
     ],
   })
-  if (holdStory) {
+  if (failFooter) {
+    await rect(1440, 900)
+    await open('#/')
+    await until(
+      `!!document.querySelector('.lazy-section-error') || document.getElementById('root')?.children.length === 0`,
+    )
+    assert.ok(
+      await evaluate(
+        `!!document.querySelector('.hero-headline') && !!document.querySelector('.site-footer .footer-columns')`,
+      ),
+      'The page and footer navigation survive an unavailable decorative chunk',
+    )
+    await evaluate(
+      `document.querySelector('.hero-actions .primary').click();true`,
+    )
+    await until(
+      `location.hash === '#/projects' && document.activeElement.id === 'projects-title'`,
+    )
+    await evaluate(`location.hash = '#/projects/soup-wall'; true`)
+    await until(`!!document.querySelector('.product-page h1')`)
+    assert.ok(
+      failures.some((url) => footerPreviewAsset.test(new URL(url).pathname)),
+      'A decorative module request must have failed',
+    )
+    console.log(
+      'Optional footer chunk failure leaves core content and navigation available',
+    )
+  } else if (holdStory) {
     await rect(360, 800)
     await command('Page.navigate', { url: base })
     await until(
@@ -5279,7 +5314,15 @@ try {
   }
   assert.deepEqual(errors, [], 'Uncaught browser exceptions')
   assert.deepEqual(remote, [], 'Requests outside the local server')
-  assert.deepEqual(failures, [], 'Failed requests')
+  assert.deepEqual(
+    failFooter
+      ? failures.filter(
+          (url) => !footerPreviewAsset.test(new URL(url).pathname),
+        )
+      : failures,
+    [],
+    'Failed requests',
+  )
   console.log(
     holdStory ||
       process.argv.includes('--local-navigation-only') ||

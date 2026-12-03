@@ -719,20 +719,22 @@ function Footer({
         }
       >
         {decoration.ready && (
-          <Suspense
-            fallback={
-              <div
-                className="footer-decoration-placeholder"
-                aria-hidden="true"
-              />
-            }
-          >
-            {world ? (
-              <FooterWorldPreview key={pageKey} />
-            ) : (
-              <FooterPixelWordmark key={pageKey} name={company.name} />
-            )}
-          </Suspense>
+          <LazySectionBoundary label="footer illustration">
+            <Suspense
+              fallback={
+                <div
+                  className="footer-decoration-placeholder"
+                  aria-hidden="true"
+                />
+              }
+            >
+              {world ? (
+                <FooterWorldPreview key={pageKey} />
+              ) : (
+                <FooterPixelWordmark key={pageKey} name={company.name} />
+              )}
+            </Suspense>
+          </LazySectionBoundary>
         )}
       </div>
       <div className="footer-bottom wrap">
