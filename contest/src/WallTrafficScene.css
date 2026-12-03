@@ -16,7 +16,6 @@
   --wall-type: #e0bd85;
   display: block;
   padding: 0;
-  background: var(--wall-canvas);
 }
 :root[data-theme='light'] .product-hero-stage--wall {
   --wall-canvas: #f4efe7;
@@ -51,6 +50,11 @@
   position: relative;
   z-index: 1;
   padding: 18px clamp(16px, 2.8vw, 36px) 0;
+  color: var(--fg);
+  font-weight: 500;
+}
+.product-snapshot--wall > .snapshot-heading small {
+  color: var(--fg);
 }
 .wall-traffic-scene {
   position: relative;

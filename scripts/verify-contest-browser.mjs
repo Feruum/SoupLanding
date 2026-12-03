@@ -471,6 +471,12 @@ async function checkProductSnapshot(project, width) {
       'RAM and VRAM labels stay inside the mobile scene',
     )
   } else if (project.id === 'soup-wall') {
+    assert.ok(
+      await evaluate(
+        `(()=>{const stage=document.querySelector('.product-hero-stage');return !!stage.querySelector('.product-stage-art') && getComputedStyle(stage).backgroundImage.includes('radial-gradient')})()`,
+      ),
+      'Wall shares the product pixel and gradient backdrop',
+    )
     assert.equal(
       await evaluate(
         `document.querySelectorAll('.product-snapshot .snapshot-policy').length`,
@@ -3320,7 +3326,9 @@ try {
       [360, 800, true, '#/', '.oyu-band'],
       [1440, 900, false, '#/projects/soup-cli', '.product-stage-art'],
       [1440, 900, false, '#/projects/layer-streaming', '.product-stage-art'],
+      [1440, 900, false, '#/projects/soup-wall', '.product-stage-art'],
       [1440, 900, false, '#/projects/soup-zero', '.product-stage-art'],
+      [360, 800, true, '#/projects/soup-wall', '.product-stage-art'],
       [360, 800, true, '#/projects/layer-streaming', '.product-stage-art'],
     ]) {
       await rect(width, height)

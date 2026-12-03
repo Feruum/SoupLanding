@@ -466,7 +466,7 @@ export default function ProjectPage({
           className={`product-hero-stage${scene.kind !== 'terminal' ? ' product-hero-stage--snapshot' : ''}${scene.kind === 'shield' ? ' product-hero-stage--wall' : ''}`}
           aria-label={scene.title}
         >
-          {scene.kind !== 'shield' && <ProductStageArtwork />}
+          <ProductStageArtwork />
           {scene.kind === 'terminal' ? (
             <LazySectionBoundary key={project.id} label="illustration">
               <Suspense
